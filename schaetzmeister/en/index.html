@@ -89,7 +89,7 @@
     footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--text-2); font-size: 14px; }
     footer a { margin-right: 4px; }
   </style>
-  <link rel="stylesheet" href="../../site.css?v=1381e435">
+  <link rel="stylesheet" href="../../site.css?v=ffde5398">
   <script>(function(){var d=document.documentElement,c="",l;try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}var p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
 </head>
 <body>
@@ -123,6 +123,7 @@
   <div class="wrap">
     <a class="brand" href="#"><img src="../img/icon.png" alt="">Estimaster</a>
     <nav class="links">
+      <a href="#try">Try it</a>
       <a href="#preview">Preview</a>
       <a href="#features">Features</a>
       <a href="#privacy">Privacy</a>
@@ -136,7 +137,7 @@
   <div class="hero">
     <div>
       <h1>How good are you<br><span>at estimating?</span></h1>
-      <p class="lead">How heavy is a Ferrari F40? How tall is the Eiffel Tower? Five new questions every day – the closer you get to the real number, the more points you score. Compare yourself with everyone or challenge your friends.</p>
+      <p class="lead">How heavy is a Ferrari F40? How tall is the Eiffel Tower? There are five new questions every day. The closer you get to the real number, the more points you score. Compare yourself with everyone or challenge your friends.</p>
       <div class="badges">
         <span class="badge">Free &amp; ad-free</span>
         <span class="badge">2,500+ questions with sources</span>
@@ -144,19 +145,26 @@
         <span class="badge">12 languages</span>
       </div>
       <a class="cta" href="#soon">Coming soon to Google Play</a>
+      <a class="cta-try" href="#try">Try it in your browser</a>
       <span class="cta-note">Currently in closed testing. Android first.</span>
     </div>
     <div class="phone"><img src="../img/en/dark_02_start.png" alt="Estimaster home screen with the daily challenge"></div>
   </div>
 
+  <section id="try">
+    <h2>Try it out</h2>
+    <p class="sub">Five questions, just like the daily challenge. Just take a guess, the closer you are, the more points you get. Play as often as you like.</p>
+    <div id="smDemo"></div>
+  </section>
+
   <section id="preview">
     <h2>Take a look</h2>
-    <p class="sub">This is what Estimaster looks like – pick an area on the left.</p>
+    <p class="sub">This is what Estimaster looks like. Pick an area on the left.</p>
     <div class="tour">
       <div class="tour-list" role="tablist" aria-label="Areas of the app">
-        <button class="tour-item" role="tab" aria-selected="true" data-img="../img/en/light_03_frage.png"><strong>Estimate</strong><span>One question, one number. With a slider or the keyboard – no multiple choice.</span></button>
+        <button class="tour-item" role="tab" aria-selected="true" data-img="../img/en/light_03_frage.png"><strong>Estimate</strong><span>One question, one number. You guess with a slider or the keyboard, there’s no multiple choice.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/dark_04_aufloesung.png"><strong>Reveal</strong><span>How close were you? Points, deviation and the source of the correct value.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/light_05_ergebnis.png"><strong>Daily result</strong><span>Up to 5,000 points a day – with streak, records and your rank.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/light_05_ergebnis.png"><strong>Daily result</strong><span>Up to 5,000 points a day, plus your streak, records and rank.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/light_08_spielen.png"><strong>Game modes</strong><span>Endless, by category, blitz round or “Higher or lower?”.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/light_09b_rangliste_heute.png"><strong>Leaderboards</strong><span>Today, the week and the weekly league with all players.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/dark_09e_freunde.png"><strong>Friends &amp; duels</strong><span>Share your friend code and compete against each other.</span></button>
@@ -167,17 +175,17 @@
 
   <section id="features">
     <h2>More than a quiz</h2>
-    <p class="sub">When estimating, it doesn't matter whether you know – only how close you get.</p>
+    <p class="sub">You don’t need to know the answer. All that counts is how close you get.</p>
     <div class="grid">
-      <div class="card"><div class="ico">📅</div><h3>Daily challenge</h3><p>The same five questions for everyone every day – from five different categories.</p></div>
-      <div class="card"><div class="ico">🎯</div><h3>Fair points</h3><p>Up to 1,000 points per question – the closer you are, the more you get. A spot-on guess is a bullseye.</p></div>
-      <div class="card"><div class="ico">📚</div><h3>2,500+ questions</h3><p>Geography, animals, tech, sports, history and more. Every number with a source, many with a photo.</p></div>
-      <div class="card"><div class="ico">⚡</div><h3>Game modes</h3><p>Endless mode with categories and difficulty, blitz round and “Higher or lower?”.</p></div>
-      <div class="card"><div class="ico">🏆</div><h3>Leaderboards &amp; league</h3><p>Compare yourself daily and weekly – and see how everyone else estimated.</p></div>
-      <div class="card"><div class="ico">⚔️</div><h3>Duels</h3><p>Five questions, one code: send it to your friends and see who estimates better.</p></div>
-      <div class="card"><div class="ico">🔥</div><h3>Streaks &amp; achievements</h3><p>Keep going with daily streaks, streak protection, records and badges.</p></div>
-      <div class="card"><div class="ico">📤</div><h3>Share without spoilers</h3><p>Your result image never gives away the answers – perfect for the group chat.</p></div>
-      <div class="card"><div class="ico">🌍</div><h3>12 languages</h3><p>English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Bulgarian and Chinese.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Daily challenge</h3><p>Every day, everyone gets the same five questions from five different categories.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Fair points</h3><p>Up to 1,000 points per question. The closer you are, the more you get, and a spot-on guess is a bullseye.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="M15 5.5l4-1 3 14.5-4 1z"/></svg></div><h3>2,500+ questions</h3><p>Geography, animals, tech, sports, history and more. Every number with a source, many with a photo.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Game modes</h3><p>Endless mode with categories and difficulty, blitz round and “Higher or lower?”.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg></div><h3>Leaderboards &amp; league</h3><p>Compare yourself daily and weekly and see how everyone else guessed.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.6A5 5 0 0 1 21 19.5"/></svg></div><h3>Duels</h3><p>Five questions, one code: send it to your friends and see who estimates better.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1 2.5 2.5 2.7 4.5C12 9.5 12.3 6 12 3z"/></svg></div><h3>Streaks &amp; achievements</h3><p>Keep going with daily streaks, streak protection, records and badges.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></div><h3>Share without spoilers</h3><p>Your result image never gives away the answers, so it’s safe for the group chat.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><h3>12 languages</h3><p>English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Bulgarian and Chinese.</p></div>
     </div>
   </section>
 
@@ -185,11 +193,11 @@
     <div>
       <p class="score">1,000</p>
       <h2>How scoring works</h2>
-      <p class="sub">What counts is the ratio between your estimate and the correct value. If you're 10% off, you get 800 points – and under 1% deviation it's a bullseye.</p>
+      <p class="sub">What counts is the ratio between your estimate and the correct value. If you're 10% off, you get 800 points. Under 1% off, it’s a bullseye.</p>
       <ul class="checks">
         <li>Twice as much or half as much gives the same points.</li>
         <li>Big and small numbers are equally fair.</li>
-        <li>Every value has a source – you can report wrong questions.</li>
+        <li>Every value has a source, and you can report mistakes.</li>
       </ul>
     </div>
     <div class="phone"><img src="../img/en/dark_04_aufloesung.png" alt="Reveal of a question with points and deviation"></div>
@@ -202,9 +210,9 @@
       <p class="sub">Estimaster works without an account and without internet. Playing online is optional.</p>
       <ul class="checks">
         <li><strong>Without an account:</strong> your progress stays on your phone.</li>
-        <li><strong>Online account (16+):</strong> just a player name – no email, no password. Servers in the EU.</li>
+        <li><strong>Online account (16+):</strong> just a player name, no email and no password. The servers are in the EU.</li>
         <li>No ads, no trackers, no selling of data.</li>
-        <li>Delete your account in the app at any time – or <a href="konto-loeschen.html">find out how here</a>.</li>
+        <li>You can delete your account in the app at any time. <a href="konto-loeschen.html">Here’s how</a>.</li>
       </ul>
     </div>
   </section>
@@ -213,7 +221,7 @@
     <h2>FAQ</h2>
     <details><summary>How much does Estimaster cost?</summary><p>Nothing. The app is free, with no ads and no in-app purchases.</p></details>
     <details><summary>Where do the numbers come from?</summary><p>From public sources such as Wikidata. Every question shows its source and date, photos show author and license. If you find a mistake, report the question right in the app.</p></details>
-    <details><summary>Do I need an account or internet?</summary><p>No. You can play completely offline. For leaderboards, friends and duels, players aged 16+ create an online account – with just a player name.</p></details>
+    <details><summary>Do I need an account or internet?</summary><p>No, you can play completely offline. For leaderboards, friends and duels, players aged 16+ can create an online account. A player name is all it takes.</p></details>
     <details><summary>Which languages are available?</summary><p>12 languages. The app picks your phone's language automatically, and you can change it at any time in the settings. Players of all languages share the same leaderboards and duels.</p></details>
     <details><summary>Is there an iPhone version?</summary><p>The Android version comes first.</p></details>
     <details><summary>How can I contact you?</summary><p>Via the <a href="../../kontakt.html">contact form</a> or by email to planer.apps.dev@gmail.com.</p></details>
@@ -243,7 +251,9 @@
     shot.alt = 'Preview: ' + b.querySelector('strong').textContent;
   }));
 </script>
-<script src="../../i18n.js?v=e72a63bd" defer></script>
+<script src="../demo-fragen.js" defer></script>
+<script src="../demo.js" defer></script>
+<script src="../../i18n.js?v=e0ca1721" defer></script>
 <script src="../../site.js?v=781e4605" defer></script>
 </body>
 </html>

@@ -1,0 +1,170 @@
+(function () {
+  var box = document.getElementById('smDemo');
+  if (!box || !window.SM_DEMO) return;
+  var en = (document.documentElement.lang || 'de').toLowerCase().indexOf('en') === 0;
+  var L = en ? 'en' : 'de';
+  var nf = function (v, dec) { return new Intl.NumberFormat(en ? 'en-US' : 'de-DE', { maximumFractionDigits: dec }).format(v); };
+  var T = en ? {
+    q: 'Question {i} of 5', pts: 'points', guess: 'Your estimate', go: 'Estimate', next: 'Next question', last: 'See result',
+    right: 'Correct answer', yours: 'Your estimate', high: 'too high', low: 'too low', bull: 'Perfect landing!',
+    src: 'Source', again: 'Play another round', app: 'Get the app', total: 'Your result', of: 'of 5,000 points',
+    empty: 'Please enter a number.', neg: 'Please enter a number greater than 0.'
+  } : {
+    q: 'Frage {i} von 5', pts: 'Punkte', guess: 'Deine Schätzung', go: 'Schätzen', next: 'Nächste Frage', last: 'Zum Ergebnis',
+    right: 'Richtig', yours: 'Deine Schätzung', high: 'zu hoch', low: 'zu niedrig', bull: 'Punktlandung!',
+    src: 'Quelle', again: 'Neue Runde spielen', app: 'Zur App', total: 'Dein Ergebnis', of: 'von 5.000 Punkten',
+    empty: 'Bitte gib eine Zahl ein.', neg: 'Bitte gib eine Zahl größer als 0 ein.'
+  };
+  var CAT = {
+    autos: ['Autos & Fahrzeuge', 'Cars & vehicles'], technik: ['Technik', 'Technology'], natur: ['Tiere & Natur', 'Animals & nature'],
+    geografie: ['Geografie', 'Geography'], wissen: ['Allgemeinwissen', 'General knowledge'], wohnen: ['Bauwerke & Wohnen', 'Buildings & living'],
+    sport: ['Sport', 'Sports'], geschichte: ['Geschichte & Rekorde', 'History & records']
+  };
+  var K = Math.log(1000 / 800) / Math.log(1.1);
+  function points(g, a) { if (!(g > 0) || !(a > 0)) return 0; return Math.min(1000, Math.round(1000 * Math.exp(-K * Math.abs(Math.log(g / a))))); }
+  function verdict(p) {
+    var v = [[980, 'Volltreffer!', 'Bullseye!'], [900, 'Fast perfekt!', 'Almost perfect!'], [800, 'Treffer!', 'Hit!'],
+      [600, 'Gut geschätzt', 'Good guess'], [400, 'Ganz ordentlich', 'Not bad'], [200, 'Daneben', 'Off'], [0, 'Weit daneben', 'Way off']];
+    for (var i = 0; i < v.length; i++) if (p >= v[i][0]) return v[i][en ? 2 : 1];
+  }
+  function message(t) {
+    var m = [[4500, 'Legendär! Du bist der Schätzmeister.', 'Legendary! You are the Estimaster.'],
+      [4000, 'Heute bist du ein echter Schätzmeister!', 'Today you are a true Estimaster!'],
+      [3000, 'Starke Runde, gutes Gespür!', 'Strong round, good instinct!'], [2000, 'Solide geschätzt.', 'Solid estimating.'],
+      [1000, 'Da geht noch was.', 'There is room for more.'], [0, 'Nächste Runde wird besser!', 'The next round will be better!']];
+    for (var i = 0; i < m.length; i++) if (t >= m[i][0]) return m[i][en ? 2 : 1];
+  }
+  function parse(s) {
+    s = String(s).replace(/[\s ']/g, '');
+    if (!s) return NaN;
+    if (en) {
+      if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
+      else s = s.replace(',', '.');
+    } else {
+      if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+      else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    }
+    return /^\d*\.?\d+$/.test(s) ? parseFloat(s) : NaN;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var all = window.SM_DEMO, seen = {}, round = [], idx = 0, total = 0, results = [], started = false;
+
+  function newRound() {
+    var free = all.map(function (q, i) { return i; }).filter(function (i) { return !seen[i]; });
+    if (free.length < 5) { seen = {}; free = all.map(function (q, i) { return i; }); }
+    for (var i = free.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = free[i]; free[i] = free[j]; free[j] = t; }
+    var cats = {}, pick = [];
+    free.forEach(function (i) { if (pick.length < 5 && !cats[all[i].cat]) { cats[all[i].cat] = 1; pick.push(i); } });
+    free.forEach(function (i) { if (pick.length < 5 && pick.indexOf(i) < 0) pick.push(i); });
+    pick.forEach(function (i) { seen[i] = 1; });
+    round = pick.map(function (i) { return all[i]; });
+    idx = 0; total = 0; results = [];
+    ask();
+  }
+
+  function head(answered) {
+    var dots = '';
+    for (var i = 0; i < 5; i++) dots += '<i class="' + (i < idx || (answered && i === idx) ? 'done' : i === idx ? 'now' : '') + '"></i>';
+    return '<div class="smd-top"><span>' + T.q.replace('{i}', idx + 1) + '</span><span class="smd-dots">' + dots + '</span><b>' + nf(total, 0) + ' ' + T.pts + '</b></div>';
+  }
+
+  function ask() {
+    var q = round[idx];
+    box.innerHTML = head() +
+      '<div class="smd-cat">' + esc(CAT[q.cat] ? CAT[q.cat][en ? 1 : 0] : q.cat) + '</div>' +
+      '<h3 class="smd-q">' + esc(q.q[L]) + '</h3>' +
+      '<form class="smd-form" novalidate><label class="smd-in"><input inputmode="decimal" autocomplete="off" placeholder="' + T.guess + '" aria-label="' + T.guess + '">' +
+      (q.u[L] ? '<span>' + esc(q.u[L]) + '</span>' : '') + '</label><button type="submit">' + T.go + '</button></form>' +
+      '<p class="smd-err" role="status"></p>';
+    var form = box.querySelector('form'), input = box.querySelector('input');
+    if (started) input.focus({ preventScroll: true });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var g = parse(input.value);
+      if (isNaN(g)) { box.querySelector('.smd-err').textContent = T.empty; return; }
+      if (g <= 0) { box.querySelector('.smd-err').textContent = T.neg; return; }
+      started = true;
+      reveal(q, g);
+    });
+  }
+
+  function reveal(q, g) {
+    var p = points(g, q.a), dev = (g - q.a) / q.a * 100;
+    total += p;
+    results.push({ q: q, g: g, p: p });
+    var u = q.u[L] ? ' ' + esc(q.u[L]) : '';
+    var devTxt = Math.abs(dev) < 1 ? T.bull : nf(Math.abs(dev), Math.abs(dev) < 10 ? 1 : 0) + (en ? '% ' : ' % ') + (dev > 0 ? T.high : T.low);
+    box.innerHTML = head(true) +
+      '<h3 class="smd-q small">' + esc(q.q[L]) + '</h3>' +
+      '<div class="smd-res"><div class="smd-pts"><b>' + nf(p, 0) + '</b> ' + T.pts + '<span>' + verdict(p) + '</span></div>' +
+      '<div class="smd-meter"><i style="width:' + (p / 10) + '%"></i></div>' +
+      '<div class="smd-vals"><div><small>' + T.right + '</small><b>' + nf(q.a, q.dec) + u + '</b></div>' +
+      '<div><small>' + T.yours + '</small><b>' + nf(g, 3) + u + '</b><em>' + devTxt + '</em></div></div>' +
+      (q.ex[L] ? '<p class="smd-ex">' + esc(q.ex[L]) + '</p>' : '') +
+      (q.src ? '<p class="smd-src">' + T.src + ': ' + esc(q.src) + '</p>' : '') +
+      '<button type="button" class="smd-next">' + (idx < 4 ? T.next : T.last) + '</button></div>';
+    var btn = box.querySelector('.smd-next');
+    btn.focus({ preventScroll: true });
+    btn.addEventListener('click', function () { idx++; if (idx < 5) ask(); else end(); });
+  }
+
+  function end() {
+    var list = results.map(function (r) {
+      return '<li><span>' + esc(r.q.q[L]) + '</span><b>' + nf(r.p, 0) + '</b></li>';
+    }).join('');
+    box.innerHTML = '<div class="smd-end"><small>' + T.total + '</small><div class="smd-sum">' + nf(total, 0) + '</div>' +
+      '<div class="smd-of">' + T.of + '</div><p class="smd-msg">' + message(total) + '</p><ol>' + list + '</ol>' +
+      '<div class="smd-btns"><button type="button" class="smd-again">' + T.again + '</button><a href="#bald" class="smd-app">' + T.app + '</a></div></div>';
+    var soon = document.getElementById('bald') || document.getElementById('soon');
+    if (soon) box.querySelector('.smd-app').setAttribute('href', '#' + soon.id);
+    box.querySelector('.smd-again').addEventListener('click', newRound);
+    box.querySelector('.smd-again').focus({ preventScroll: true });
+  }
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.cta-try{display:inline-flex;align-items:center;margin:0 0 0 10px;padding:14px 20px;border-radius:14px;border:1px solid var(--border);' +
+    'color:var(--text);text-decoration:none;font-weight:700;transition:border-color .15s,background .15s}' +
+    '.cta-try:hover{border-color:var(--accent);background:var(--muted)}' +
+    '@media (max-width:560px){.cta-try{margin:10px 0 0}}' +
+    '.smd{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:26px;max-width:720px;box-shadow:0 30px 70px -40px rgba(0,0,0,.7)}' +
+    '.smd-top{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--text-2);font-weight:600;margin-bottom:20px}' +
+    '.smd-top b{margin-left:auto;color:var(--accent);font-size:15px}' +
+    '.smd-dots{display:flex;gap:6px}.smd-dots i{width:9px;height:9px;border-radius:50%;background:var(--muted)}' +
+    '.smd-dots i.done{background:var(--accent)}.smd-dots i.now{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}' +
+    '.smd-cat{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}' +
+    '.smd-q{font-size:clamp(21px,3vw,27px);line-height:1.3;margin:0 0 22px}.smd-q.small{font-size:18px;color:var(--text-2);font-weight:600;margin-bottom:16px}' +
+    '.smd-form{display:flex;gap:10px;flex-wrap:wrap}' +
+    '.smd-in{flex:1 1 240px;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:0 16px}' +
+    '.smd-in:focus-within{border-color:var(--accent)}' +
+    '.smd-in input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-family:inherit;font-size:22px;font-weight:700;line-height:1;padding:15px 0}' +
+    '.smd-in span{color:var(--text-2);font-weight:700;white-space:nowrap}' +
+    '.smd button,.smd .smd-app{border:0;border-radius:14px;padding:14px 22px;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;cursor:pointer;text-decoration:none;' +
+    'background:linear-gradient(90deg,var(--accent),var(--accent-2,var(--accent)));color:var(--on-accent,#1A1300)}' +
+    '.smd button:focus-visible,.smd .smd-app:focus-visible{outline:2px solid var(--text);outline-offset:2px}' +
+    '.smd-err{min-height:1.3em;margin:10px 0 0;color:#FF8A7A;font-size:14px}' +
+    '.smd-pts{display:flex;align-items:baseline;gap:8px;color:var(--text-2);font-weight:600}' +
+    '.smd-pts b{font-size:48px;line-height:1;color:var(--accent);letter-spacing:-.02em}' +
+    '.smd-pts span{margin-left:auto;font-size:18px;font-weight:800;color:var(--text)}' +
+    '.smd-meter{height:8px;border-radius:99px;background:var(--muted);margin:14px 0 20px;overflow:hidden}' +
+    '.smd-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent-2,var(--accent)),var(--accent));animation:smd-grow .7s ease-out}' +
+    '@keyframes smd-grow{from{width:0}}' +
+    '.smd-vals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}' +
+    '.smd-vals div{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px 14px}' +
+    '.smd-vals small{display:block;color:var(--text-2);font-size:13px}.smd-vals b{font-size:19px}' +
+    '.smd-vals em{display:block;font-style:normal;font-size:13px;color:var(--text-2);margin-top:2px}' +
+    '.smd-ex{margin:0 0 6px;color:var(--text)}.smd-src{margin:0 0 18px;font-size:13px;color:var(--text-2)}' +
+    '.smd-end{text-align:center}.smd-end small{color:var(--text-2);font-weight:600}' +
+    '.smd-sum{font-size:64px;font-weight:800;line-height:1.1;color:var(--accent);letter-spacing:-.03em}' +
+    '.smd-of{color:var(--text-2)}.smd-msg{font-size:20px;font-weight:700;margin:14px 0 18px}' +
+    '.smd-end ol{list-style:none;padding:0;margin:0 0 22px;text-align:left;display:grid;gap:6px}' +
+    '.smd-end li{display:flex;gap:12px;justify-content:space-between;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:14px}' +
+    '.smd-end li span{color:var(--text-2)}.smd-end li b{color:var(--accent);white-space:nowrap}' +
+    '.smd-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}' +
+    '.smd .smd-app{background:var(--muted);color:var(--text)}' +
+    '@media (max-width:560px){.smd{padding:20px;border-radius:20px}.smd-vals{grid-template-columns:1fr}.smd-pts b{font-size:40px}.smd-form button{flex:1 1 100%}}';
+  document.head.appendChild(css);
+  box.classList.add('smd');
+  newRound();
+})();

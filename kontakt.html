@@ -6,7 +6,7 @@
   <title>Kontakt – Planer-Apps</title>
   <meta name="description" content="Schreib uns: Fragen, Fehler oder Ideen zu AzubiPlaner, SchulPlaner und Schätzmeister.">
   <link rel="icon" href="img/azubiplaner.png">
-  <link rel="stylesheet" href="site.css?v=1381e435">
+  <link rel="stylesheet" href="site.css?v=ffde5398">
   
   <style>
     :root {
@@ -84,7 +84,7 @@
   <main class="wrap">
     <span class="eyebrow">Kontakt</span>
     <h1>Schreib uns.</h1>
-    <p class="sub">Fragen, Fehler oder Ideen? Schreib uns – wir antworten per E-Mail. Lieber direkt per Mail:
+    <p class="sub">Du hast eine Frage, einen Fehler gefunden oder eine Idee? Schreib uns, wir antworten per E-Mail. Oder direkt per Mail an:
       <a href="mailto:planer.apps.dev@gmail.com">planer.apps.dev@gmail.com</a></p>
 
     <form id="contact" novalidate>
@@ -99,7 +99,7 @@
       <label>Name <span class="hint">(freiwillig)</span>
         <input name="name" maxlength="80" autocomplete="name">
       </label>
-      <label>Deine E-Mail-Adresse <span class="hint">– damit wir antworten können</span>
+      <label>Deine E-Mail-Adresse <span class="hint">(damit wir antworten können)</span>
         <input name="email" type="email" maxlength="200" required autocomplete="email">
       </label>
       <label>Nachricht
@@ -131,14 +131,14 @@
         if (form.website.value) { show(true, 'Danke! Deine Nachricht ist angekommen.'); return; }
         var email = form.email.value.trim(), message = form.message.value.trim();
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { show(false, 'Bitte prüfe deine E-Mail-Adresse.'); return; }
-        if (message.length < 10) { show(false, T('Bitte schreib etwas mehr – noch {n} Zeichen.', { n: 10 - message.length })); return; }
+        if (message.length < 10) { show(false, T('Bitte schreib etwas mehr (noch {n} Zeichen).', { n: 10 - message.length })); return; }
         btn.disabled = true; btn.textContent = T('Wird gesendet …');
         fetch(URL, {
           method: 'POST',
           headers: { 'apikey': KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
           body: JSON.stringify({ app: form.app.value, name: form.name.value.trim() || null, email: email, message: message })
         }).then(function (r) {
-          if (r.ok) { form.reset(); show(true, 'Danke! Deine Nachricht ist angekommen – wir melden uns per E-Mail.'); }
+          if (r.ok) { form.reset(); show(true, 'Danke! Deine Nachricht ist angekommen. Wir melden uns per E-Mail.'); }
           else { return r.json().then(function (j) { throw new Error(j && j.message ? j.message : r.status); }); }
         }).catch(function (err) {
           var m = String(err && err.message || '');
@@ -148,7 +148,7 @@
       });
     })();
   </script>
-<script src="i18n.js?v=e72a63bd" defer></script>
+<script src="i18n.js?v=e0ca1721" defer></script>
 <script src="site.js?v=781e4605" defer></script>
 </body>
 </html>

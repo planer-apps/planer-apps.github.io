@@ -13,6 +13,13 @@ html.pa-sm:root, html.pa-sm:root[data-theme] {
 }
 .theme-btn, #themeBtn, .pa-theme { display: none !important; }
 
+.card .ico, .val-card .ic { color: var(--accent); }
+.card .ico svg, .val-card .ic svg, .chip i svg {
+  width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.chip i { color: #0E1A2B; }
+.chip i svg { width: 16px; height: 16px; stroke-width: 2.2; }
+
 .pa-bar {
   position: sticky; top: 0; z-index: 50;
   background: linear-gradient(90deg, #0B1524, #0E2433 60%, #0F3240);

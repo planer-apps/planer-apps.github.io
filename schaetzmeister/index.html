@@ -88,7 +88,7 @@
     footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--text-2); font-size: 14px; }
     footer a { margin-right: 4px; }
   </style>
-  <link rel="stylesheet" href="../site.css?v=1381e435">
+  <link rel="stylesheet" href="../site.css?v=ffde5398">
   <script>(function(){var d=document.documentElement,c="",l;try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}var p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
 </head>
 <body>
@@ -122,6 +122,7 @@
   <div class="wrap">
     <a class="brand" href="#"><img src="img/icon.png" alt="">Schätzmeister</a>
     <nav class="links">
+      <a href="#probieren">Ausprobieren</a>
       <a href="#vorschau">Vorschau</a>
       <a href="#funktionen">Funktionen</a>
       <a href="#datenschutz">Daten</a>
@@ -135,7 +136,7 @@
   <div class="hero">
     <div>
       <h1>Wie gut kannst du<br><span>wirklich schätzen?</span></h1>
-      <p class="lead">Wie schwer ist ein Ferrari F40? Wie hoch ist die Zugspitze? Jeden Tag fünf neue Fragen – je näher du an der echten Zahl liegst, desto mehr Punkte. Vergleich dich mit allen oder fordere deine Freunde heraus.</p>
+      <p class="lead">Wie schwer ist ein Ferrari F40? Wie hoch ist die Zugspitze? Jeden Tag gibt es fünf neue Fragen. Je näher du an der echten Zahl liegst, desto mehr Punkte bekommst du. Vergleich dich mit allen oder fordere deine Freunde heraus.</p>
       <div class="badges">
         <span class="badge">Kostenlos &amp; ohne Werbung</span>
         <span class="badge">Über 2.500 Fragen mit Quelle</span>
@@ -143,19 +144,26 @@
         <span class="badge">12 Sprachen</span>
       </div>
       <a class="cta" href="#bald">Bald im Google Play Store</a>
+      <a class="cta-try" href="#probieren">Jetzt im Browser ausprobieren</a>
       <span class="cta-note">Aktuell im geschlossenen Test. Zuerst für Android.</span>
     </div>
     <div class="phone"><img src="img/dark_02_start.png" alt="Startseite des Schätzmeisters mit der Tageschallenge"></div>
   </div>
 
+  <section id="probieren">
+    <h2>Probier es aus</h2>
+    <p class="sub">Fünf Fragen wie in der Tageschallenge. Schätz einfach drauflos, je näher du dran bist, desto mehr Punkte gibt es. Du kannst so oft spielen, wie du willst.</p>
+    <div id="smDemo"></div>
+  </section>
+
   <section id="vorschau">
     <h2>Klick dich durch</h2>
-    <p class="sub">So sieht der Schätzmeister aus – wähle links einen Bereich.</p>
+    <p class="sub">So sieht der Schätzmeister aus. Wähl links einen Bereich aus.</p>
     <div class="tour">
       <div class="tour-list" role="tablist" aria-label="Bereiche der App">
-        <button class="tour-item" role="tab" aria-selected="true" data-img="img/light_03_frage.png"><strong>Schätzen</strong><span>Eine Frage, eine Zahl. Mit Regler oder Tastatur – ganz ohne Auswahlantworten.</span></button>
+        <button class="tour-item" role="tab" aria-selected="true" data-img="img/light_03_frage.png"><strong>Schätzen</strong><span>Eine Frage, eine Zahl. Du schätzt mit Regler oder Tastatur, Antworten zum Ankreuzen gibt es nicht.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_04_aufloesung.png"><strong>Auflösung</strong><span>Wie nah warst du? Punkte, Abweichung und die Quelle des richtigen Werts.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_05_ergebnis.png"><strong>Tagesergebnis</strong><span>Bis zu 5.000 Punkte am Tag – mit Serie, Rekorden und deinem Rang.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_05_ergebnis.png"><strong>Tagesergebnis</strong><span>Bis zu 5.000 Punkte am Tag, dazu deine Serie, Rekorde und dein Rang.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_08_spielen.png"><strong>Spielmodi</strong><span>Endlos, nach Kategorie, Blitzrunde oder „Höher oder tiefer?“.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_09b_rangliste_heute.png"><strong>Ranglisten</strong><span>Heute, die Woche und die Wochenliga mit allen Spielern.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_09e_freunde.png"><strong>Freunde &amp; Duelle</strong><span>Freundescode teilen und gegeneinander antreten.</span></button>
@@ -166,17 +174,17 @@
 
   <section id="funktionen">
     <h2>Mehr als ein Quiz</h2>
-    <p class="sub">Beim Schätzen zählt nicht, ob du es weißt – sondern wie nah du rankommst.</p>
+    <p class="sub">Du musst die Antwort nicht wissen. Es zählt nur, wie nah du rankommst.</p>
     <div class="grid">
-      <div class="card"><div class="ico">📅</div><h3>Tageschallenge</h3><p>Jeden Tag dieselben fünf Fragen für alle – aus fünf verschiedenen Kategorien.</p></div>
-      <div class="card"><div class="ico">🎯</div><h3>Faire Punkte</h3><p>Bis zu 1.000 Punkte pro Frage – je näher du dran bist, desto mehr. Ein Treffer auf den Punkt ist eine Punktlandung.</p></div>
-      <div class="card"><div class="ico">📚</div><h3>Über 2.500 Fragen</h3><p>Geografie, Tiere, Technik, Sport, Geschichte und mehr. Jede Zahl mit Quelle, viele mit Foto.</p></div>
-      <div class="card"><div class="ico">⚡</div><h3>Spielmodi</h3><p>Endlosmodus mit Kategorien und Schwierigkeit, Blitzrunde und „Höher oder tiefer?“.</p></div>
-      <div class="card"><div class="ico">🏆</div><h3>Ranglisten &amp; Liga</h3><p>Vergleich dich täglich und wöchentlich – und sieh, wie alle anderen geschätzt haben.</p></div>
-      <div class="card"><div class="ico">⚔️</div><h3>Duelle</h3><p>Fünf Fragen, ein Code: Schick ihn deinen Freunden und schau, wer besser schätzt.</p></div>
-      <div class="card"><div class="ico">🔥</div><h3>Serien &amp; Erfolge</h3><p>Bleib dran mit Tagesserie, Serien-Schutz, Rekorden und Abzeichen.</p></div>
-      <div class="card"><div class="ico">📤</div><h3>Teilen ohne Spoiler</h3><p>Deine Ergebnisgrafik verrät keine Lösungen – perfekt für den Gruppenchat.</p></div>
-      <div class="card"><div class="ico">🌍</div><h3>12 Sprachen</h3><p>Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Türkisch, Ukrainisch, Bulgarisch und Chinesisch.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Tageschallenge</h3><p>Jeden Tag bekommen alle dieselben fünf Fragen aus fünf verschiedenen Kategorien.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Faire Punkte</h3><p>Bis zu 1.000 Punkte pro Frage. Je näher du dran bist, desto mehr gibt es. Wer genau trifft, landet eine Punktlandung.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="M15 5.5l4-1 3 14.5-4 1z"/></svg></div><h3>Über 2.500 Fragen</h3><p>Geografie, Tiere, Technik, Sport, Geschichte und mehr. Jede Zahl mit Quelle, viele mit Foto.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Spielmodi</h3><p>Endlosmodus mit Kategorien und Schwierigkeit, Blitzrunde und „Höher oder tiefer?“.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg></div><h3>Ranglisten &amp; Liga</h3><p>Vergleich dich täglich und wöchentlich und schau, wie die anderen geschätzt haben.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.6A5 5 0 0 1 21 19.5"/></svg></div><h3>Duelle</h3><p>Fünf Fragen, ein Code: Schick ihn deinen Freunden und schau, wer besser schätzt.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1 2.5 2.5 2.7 4.5C12 9.5 12.3 6 12 3z"/></svg></div><h3>Serien &amp; Erfolge</h3><p>Bleib dran mit Tagesserie, Serien-Schutz, Rekorden und Abzeichen.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></div><h3>Teilen ohne Spoiler</h3><p>Deine Ergebnisgrafik verrät keine Lösungen. Ideal für den Gruppenchat.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><h3>12 Sprachen</h3><p>Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Türkisch, Ukrainisch, Bulgarisch und Chinesisch.</p></div>
     </div>
   </section>
 
@@ -184,11 +192,11 @@
     <div>
       <p class="score">1.000</p>
       <h2>So wird gezählt</h2>
-      <p class="sub">Gezählt wird das Verhältnis zwischen deiner Schätzung und dem richtigen Wert. Liegst du 10 % daneben, gibt es 800 Punkte – und unter 1 % Abweichung ist es eine Punktlandung.</p>
+      <p class="sub">Gezählt wird das Verhältnis zwischen deiner Schätzung und dem richtigen Wert. Liegst du 10 % daneben, gibt es 800 Punkte. Unter 1 % Abweichung ist es eine Punktlandung.</p>
       <ul class="checks">
         <li>Doppelt so viel oder halb so viel ergibt gleich viele Punkte.</li>
         <li>Große und kleine Zahlen sind gleich fair.</li>
-        <li>Jeder Wert mit Quelle – falsche Fragen kannst du melden.</li>
+        <li>Jeder Wert hat eine Quelle. Fehler kannst du direkt melden.</li>
       </ul>
     </div>
     <div class="phone"><img src="img/dark_04_aufloesung.png" alt="Auflösung einer Frage mit Punkten und Abweichung"></div>
@@ -201,9 +209,9 @@
       <p class="sub">Schätzmeister läuft ohne Konto und ohne Internet. Online mitspielen ist freiwillig.</p>
       <ul class="checks">
         <li><strong>Ohne Konto:</strong> dein Spielstand bleibt auf deinem Handy.</li>
-        <li><strong>Online-Konto (ab 16):</strong> nur ein Spielername – keine E-Mail, kein Passwort. Server in der EU.</li>
+        <li><strong>Online-Konto (ab 16):</strong> nur ein Spielername, keine E-Mail und kein Passwort. Die Server stehen in der EU.</li>
         <li>Keine Werbung, keine Tracker, kein Verkauf von Daten.</li>
-        <li>Konto jederzeit in der App löschen – oder <a href="konto-loeschen.html">hier erfahren, wie</a>.</li>
+        <li>Dein Konto kannst du jederzeit in der App löschen. <a href="konto-loeschen.html">So geht’s</a>.</li>
       </ul>
     </div>
   </section>
@@ -212,7 +220,7 @@
     <h2>Häufige Fragen</h2>
     <details><summary>Was kostet der Schätzmeister?</summary><p>Nichts. Die App ist kostenlos, ohne Werbung und ohne Käufe in der App.</p></details>
     <details><summary>Woher kommen die Zahlen?</summary><p>Aus öffentlichen Quellen wie Wikidata. Bei jeder Frage stehen Quelle und Stand, bei Fotos Urheber und Lizenz. Findest du einen Fehler, melde die Frage direkt in der App.</p></details>
-    <details><summary>Brauche ich ein Konto oder Internet?</summary><p>Nein. Du kannst komplett offline spielen. Für Ranglisten, Freunde und Duelle legst du ab 16 Jahren ein Online-Konto an – nur mit einem Spielernamen.</p></details>
+    <details><summary>Brauche ich ein Konto oder Internet?</summary><p>Nein, du kannst komplett offline spielen. Für Ranglisten, Freunde und Duelle kannst du ab 16 Jahren ein Online-Konto anlegen. Dafür reicht ein Spielername.</p></details>
     <details><summary>Welche Sprachen gibt es?</summary><p>12 Sprachen. Die App nimmt automatisch die Sprache deines Handys, du kannst sie aber jederzeit in den Einstellungen ändern. Alle Sprachen spielen in denselben Ranglisten und Duellen.</p></details>
     <details><summary>Gibt es die App fürs iPhone?</summary><p>Zuerst erscheint die Android-Version.</p></details>
     <details><summary>Wie erreiche ich euch?</summary><p>Über das <a href="../kontakt.html">Kontaktformular</a> oder per E-Mail an planer.apps.dev@gmail.com.</p></details>
@@ -242,7 +250,9 @@
     shot.alt = 'Vorschau: ' + b.querySelector('strong').textContent;
   }));
 </script>
-<script src="../i18n.js?v=e72a63bd" defer></script>
+<script src="demo-fragen.js" defer></script>
+<script src="demo.js" defer></script>
+<script src="../i18n.js?v=e0ca1721" defer></script>
 <script src="../site.js?v=781e4605" defer></script>
 </body>
 </html>

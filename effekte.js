@@ -48,29 +48,6 @@
     hero.addEventListener('pointerleave', function () { drin = false; zx = zy = 0; spot.classList.remove('an'); los(); });
   }
 
-  function zaehler() {
-    $$('.stat b, .score').forEach(function (el) {
-      var text = el.textContent, m = text.match(/\d[\d.,]*/);
-      if (!m) return;
-      var ziel = parseInt(m[0].replace(/\D/g, ''), 10), fertig = false;
-      var start = ziel === 0 ? 99 : 0, dauer = ziel > 0 && ziel < 10 ? 900 : 1500;
-      function setze(v) { el.textContent = text.replace(m[0], zahl(v)); }
-      setze(start);
-      sichtbar(el, function (da) {
-        if (!da || fertig) return;
-        fertig = true;
-        var t0 = null;
-        requestAnimationFrame(function s(t) {
-          if (t0 === null) t0 = t;
-          var p = Math.min(1, (t - t0) / dauer), e = 1 - Math.pow(1 - p, 4);
-          setze(Math.round(start + (ziel - start) * e));
-          if (p < 1) requestAnimationFrame(s); else { el.textContent = text; el.classList.add('fx-fertig'); }
-        });
-        setTimeout(function () { el.textContent = text; }, dauer + 1500);
-      }, { threshold: .6 });
-    });
-  }
-
   function story() {
     var tour = document.querySelector('.tour');
     if (!tour) return;
@@ -335,48 +312,7 @@
     root.classList.remove('fx-warten');
   }
 
-  function testfenster() {
-    var offen = /[?&]effekte\b/.test(location.search);
-    try { if (offen) sessionStorage.setItem('pa_fx_test', '1'); else offen = sessionStorage.getItem('pa_fx_test') === '1'; } catch (e) {}
-    if (!offen) return;
-    var me = document.querySelector('script[src*="effekte.js"]'), wurzel = me.src.replace(/effekte\.js.*$/, '');
-    var app = wurzel + 'azubiplaner/index.html', spiel = wurzel + 'schaetzmeister/' + (en ? 'en/' : '') + 'index.html', start = wurzel + 'index.html';
-    var L = [['licht', 'Lichtschein und 3D-Handys', start, '.hero'], ['zaehler', 'Zahlen zählen hoch', start, '.stats'], ['story', 'Scroll-Story', app, '#vorschau'], ['karten', 'Leuchtende Karten', app, '#funktionen'],
-      ['roller', 'Zahlen-Roller', spiel, '.fx-rolle'], ['aufloesung', 'Spannende Auflösung', spiel, '#smDemo'], ['seiten', 'Weiche Seitenwechsel', wurzel + 'kontakt.html', 'h1'],
-      ['helfer', 'Kleine Helfer', app, '#download'], ['hintergrund', 'Lebendiger Hintergrund', start, '.hero'], ['woerter', 'Überschriften Wort für Wort', app, '#funktionen h2']];
-    var d = document.createElement('div'); d.className = 'fx-test'; d.setAttribute('lang', 'de');
-    d.innerHTML = '<div class="kopf"><span>Effekte testen</span><button type="button" class="klein">Kleiner</button><button type="button" class="weg">Beenden</button></div>' +
-      '<p>Gilt nur in deinem Browser. Besucher sehen weder dieses Fenster noch deine Änderungen.' + (fx.ruhig ? ' <b>Achtung: Dein Gerät hat „Bewegung reduzieren“ an, deshalb sind alle Effekte aus.</b>' : '') + '</p>';
-    var eigene = {}; try { eigene = JSON.parse(localStorage.getItem('pa_fx2') || '{}') || {}; } catch (e) {}
-    function geh(sel) { var z = document.querySelector(sel); if (z) scrollTo({ top: Math.max(0, z.getBoundingClientRect().top + scrollY - 130), behavior: 'auto' }); }
-    L.forEach(function (l, i) {
-      var r = document.createElement('div'); r.className = 'r';
-      r.innerHTML = '<span></span><button type="button">Zeigen</button><button type="button" role="switch"></button>';
-      r.children[0].textContent = (i + 1) + '. ' + l[1];
-      r.children[1].addEventListener('click', function () { try { sessionStorage.setItem('pa_fx_ziel', l[3]); sessionStorage.setItem('pa_fx_zu', '1'); } catch (e) {} if (location.href.split(/[?#]/)[0] === l[2]) location.reload(); else location.href = l[2]; });
-      var s = r.children[2]; s.setAttribute('aria-label', l[1]); s.setAttribute('aria-checked', String(fx.gewaehlt(l[0])));
-      s.addEventListener('click', function () {
-        eigene[l[0]] = s.getAttribute('aria-checked') !== 'true';
-        s.setAttribute('aria-checked', String(eigene[l[0]]));
-        try { localStorage.setItem('pa_fx2', JSON.stringify(eigene)); } catch (e) {}
-        setTimeout(function () { location.reload(); }, 280);
-      });
-      d.appendChild(r);
-    });
-    var kl = d.querySelector('.klein'), zu = false; try { zu = sessionStorage.getItem('pa_fx_zu') === '1'; } catch (e) {}
-    function zeig() { d.classList.toggle('zu', zu); kl.textContent = zu ? 'Größer' : 'Kleiner'; }
-    kl.addEventListener('click', function () { zu = !zu; try { sessionStorage.setItem('pa_fx_zu', zu ? '1' : '0'); } catch (e) {} zeig(); }); zeig();
-    d.querySelector('.weg').addEventListener('click', function () {
-      try { sessionStorage.removeItem('pa_fx_test'); localStorage.removeItem('pa_fx2'); } catch (e) {}
-      location.href = location.href.split(/[?#]/)[0];
-    });
-    document.body.appendChild(d);
-    var ziel = null; try { ziel = sessionStorage.getItem('pa_fx_ziel'); sessionStorage.removeItem('pa_fx_ziel'); } catch (e) {}
-    if (ziel) { history.scrollRestoration = 'manual'; var hin = function () { root.style.scrollBehavior = 'auto'; geh(ziel); root.style.scrollBehavior = ''; }; if (document.readyState === 'complete') hin(); else addEventListener('load', hin); }
-  }
-
-  var alle = { hintergrund: hintergrund, licht: licht, story: story, woerter: woerter, zaehler: zaehler, karten: karten, roller: roller, helfer: helfer };
+  var alle = { hintergrund: hintergrund, licht: licht, story: story, woerter: woerter, karten: karten, roller: roller, helfer: helfer };
   for (var k in alle) if (fx.an(k)) try { alle[k](); } catch (e) { if (window.console) console.error('Effekt ' + k, e); }
   root.classList.remove('fx-warten');
-  testfenster();
 })();

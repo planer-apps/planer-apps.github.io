@@ -133,7 +133,7 @@ window.PA_EN = {
   "Startseite des Schätzmeisters": "Estimaster home screen",
   "Noten im SchulPlaner": "Grades in SchulPlaner",
   "Startseite des SchulPlaners": "SchulPlaner home screen",
-  "Planer-Apps – Apps für Schule und Ausbildung": "Planer-Apps – apps for school and training",
+  "Planer-Apps: Apps für Schule und Ausbildung": "Planer-Apps: apps for school and training",
   "Planer-Apps: AzubiPlaner für Auszubildende, das Schätzspiel Schätzmeister und bald der SchulPlaner. Ohne Tracking, die Planer werbefrei.":
     "Planer-Apps: AzubiPlaner for apprentices, the estimation game Estimaster and soon SchulPlaner. No tracking, the planners are ad-free.",
   "Nur auf Deutsch": "German only",
@@ -161,7 +161,7 @@ window.PA_EN = {
   "Bitte schreib etwas mehr – noch {n} Zeichen.": "Please write a little more – {n} more characters.",
   "Das hat leider nicht geklappt. Bitte schreib uns direkt an planer.apps.dev@gmail.com.":
     "Sorry, that didn’t work. Please write to us directly at planer.apps.dev@gmail.com.",
-  "Kontakt – Planer-Apps": "Contact – Planer-Apps",
+  "Kontakt | Planer-Apps": "Contact | Planer-Apps",
   "Schreib uns: Fragen, Fehler oder Ideen zu AzubiPlaner, SchulPlaner und Schätzmeister.":
     "Write to us: questions, bugs or ideas about AzubiPlaner, SchulPlaner and Estimaster.",
 
@@ -336,7 +336,7 @@ window.PA_EN = {
   "Vorschau: Schätzen": "Preview: Estimate",
   "Auflösung einer Frage mit Punkten und Abweichung": "Answer to a question with points and deviation",
   "Wochenliga im Schätzmeister": "Weekly league in Schätzmeister",
-  "Schätzmeister – Wie gut kannst du wirklich schätzen?": "Schätzmeister – how well can you really estimate?",
+  "Schätzmeister: Wie gut kannst du wirklich schätzen?": "Estimaster: how well can you really estimate?",
   "Schätzmeister: das tägliche Schätzspiel mit über 2.500 Fragen, Ranglisten und Duellen mit Freunden. Kostenlos und ohne Werbung.":
     "Schätzmeister: the daily estimation game with 2,500+ questions, leaderboards and duels with friends. Free and without ads.",
 
@@ -372,6 +372,55 @@ window.PA_EN = {
   "Woche, Monat, Ausbildungsjahr oder die ganze Ausbildung. Auf Wunsch auch als PDF.": "Week, month, training year or the whole apprenticeship. Also as a PDF if you like.",
   "Im Querformat und auf großen Bildschirmen rutscht die Navigation an den Rand. So bleibt alles gut lesbar.": "In landscape and on large screens the navigation moves to the side, so everything stays easy to read.",
   "Beim ersten Start legst du fest, wo deine Daten liegen. Ändern kannst du das jederzeit.": "When you first open the app, you choose where your data is stored. You can change that at any time.",
+
+  "Der Schätzmeister wird gerade von Google geprüft": "Estimaster is currently being reviewed by Google",
+  "Über 3.000 Fragen": "3,000+ questions",
+  "Über 3.000 Fragen mit Bild": "3,000+ questions with pictures",
+  "Neue Spielmodi & Bilder-Modus": "New game modes & picture mode",
+  "Live-Duell in Echtzeit": "Live duel in real time",
+  "Partymodus an einem Handy": "Party mode on one phone",
+
+  "Jetzt bei Google Play": "Get it on Google Play",
+  "Der AzubiPlaner ist jetzt bei Google Play": "AzubiPlaner is now on Google Play",
+  "Berichtsheft, Noten, Klausuren.": "Report book, grades, exams.",
+  "Kostenlos": "Free",
+  "Noten & Wunschnote pro Fach": "Grades & target grade per subject",
+  "Klausuren mit Erinnerungen": "Exams with reminders",
+  "Stundenplan mit 45 oder 90 Minuten": "Timetable with 45 or 90 minute periods",
+  "Kostenlos und ohne Werbung. Für Android, zurzeit nur in Deutschland.": "Free and without ads. For Android, currently available in Germany only.",
+  "Kostenlos und ohne Werbung. Für Android, zurzeit nur in Deutschland. iPhone und eine Web-Version sind geplant.":
+    "Free and without ads. For Android, currently available in Germany only. iPhone and a web version are planned.",
+  "AzubiPlaner: Ausbildung im Griff": "AzubiPlaner: your apprenticeship under control",
+  "Download": "Download",
+  "Startseite des AzubiPlaners mit dem heutigen Tag, Prüfungs-Countdown und nächster Klausur":
+    "AzubiPlaner home screen with today, exam countdown and next exam",
+  "Was heute ansteht: Schule oder Arbeit, Aufgaben, nächste Klausur.": "What’s on today: school or work, tasks, next exam.",
+  "Stundenplan": "Timetable",
+  "Mit deinen Stundenzeiten: Einzelstunden (45 Minuten) oder Blöcke (90 Minuten).": "With your school’s period times: single periods (45 minutes) or blocks (90 minutes).",
+  "Klausuren & Prüfungen": "Tests & exams",
+  "Mit Countdown, Lernzielen und Erinnerungen vorher.": "With countdown, study goals and reminders beforehand.",
+  "Schnitt, Tendenz und welche Note du für deine Wunschnote noch brauchst.": "Average, trend and which grade you still need for your target grade.",
+  "Überstunden und Urlaubstage immer im Blick.": "Overtime and vacation days always in view.",
+  "Neu": "New",
+  "Trag die Stundenzeiten deiner Berufsschule ein: Einzelstunden (45 Minuten) oder Blöcke (90 Minuten).":
+    "Enter your vocational school’s period times: single periods (45 minutes) or blocks (90 minutes).",
+  "Tests, Klausuren und Prüfungen mit Erinnerung 1 Woche, 3 Tage und 1 Tag vorher oder an eigenen Tagen. Dazu Countdown und Lernziele.":
+    "Tests, exams and final exams with reminders 1 week, 3 days and 1 day before, or on days you choose. Plus a countdown and study goals.",
+  "Fächer und Lernfelder mit Schnitt. Leg pro Fach eine Wunschnote fest, und die App zeigt dir, welche Note du noch brauchst.":
+    "Subjects and learning fields with averages. Set a target grade for each subject, and the app shows you which grade you still need.",
+  "Überstunden und Urlaubstage im Blick. Wirst du im Urlaub krank, zählen diese Tage nicht als Urlaubstage.":
+    "Overtime and vacation days in view. If you get sick on vacation, those days don’t count as vacation days.",
+  "Netto-Rechner": "Net pay calculator",
+  "Was von deiner Vergütung übrig bleibt, berechnet mit deiner Krankenkasse.": "What’s left of your training allowance, calculated with your health insurance.",
+  "Für Termine, Aufgaben und Klausuren, dazu sonntags ein Blick auf die Woche. Nur wenige Hinweise, und jeder lässt sich einzeln abschalten.":
+    "For appointments, tasks and exams, plus a look at the week ahead on Sundays. Only a few notifications, and each one can be turned off.",
+  "Den AzubiPlaner gibt es für Android im Google Play Store, zurzeit nur in Deutschland. Eine Version fürs iPhone und eine Web-Version für den PC sind geplant.":
+    "AzubiPlaner is available for Android on Google Play, currently in Germany only. An iPhone version and a web version for PCs are planned.",
+  "Jetzt herunterladen": "Download now",
+  "Hol dir den AzubiPlaner im Google Play Store und hab deine Ausbildung ab heute im Griff.":
+    "Get AzubiPlaner on Google Play and take control of your apprenticeship starting today.",
+  "© AzubiPlaner · Karte: Natural Earth (gemeinfrei) · Google Play und das Google Play-Logo sind Marken von Google LLC.":
+    "© AzubiPlaner · Map: Natural Earth (public domain) · Google Play and the Google Play logo are trademarks of Google LLC.",
 
   "← Planer-Apps": "← Planer-Apps",
   "← Schätzmeister": "← Schätzmeister",

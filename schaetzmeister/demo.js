@@ -163,10 +163,11 @@
     '.smd-cat{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}' +
     '.smd-q{font-size:clamp(21px,3vw,27px);line-height:1.3;margin:0 0 22px}.smd-q.small{font-size:18px;color:var(--text-2);font-weight:600;margin-bottom:16px}' +
     '.smd-form{display:flex;gap:10px;flex-wrap:wrap}' +
-    '.smd-in{flex:1 1 240px;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:0 16px}' +
+    '.smd-in{flex:1 1 240px;min-width:0;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:0 16px}' +
     '.smd-in:focus-within{border-color:var(--accent)}' +
     '.smd-in input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-family:inherit;font-size:22px;font-weight:700;line-height:1;padding:15px 0}' +
     '.smd-in span{color:var(--text-2);font-weight:700;white-space:nowrap}' +
+    '@media (max-width:560px){.smd-in span{white-space:normal;max-width:45%;text-align:right;font-size:14px;line-height:1.2;overflow-wrap:anywhere}}' +
     '.smd button,.smd .smd-app{border:0;border-radius:14px;padding:14px 22px;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;cursor:pointer;text-decoration:none;' +
     'background:linear-gradient(90deg,var(--accent),var(--accent-2,var(--accent)));color:var(--on-accent,#1A1300)}' +
     '.smd button:focus-visible,.smd .smd-app:focus-visible{outline:2px solid var(--text);outline-offset:2px}' +

@@ -4,8 +4,8 @@
   <link rel="alternate" hreflang="de" href="../../schaetzmeister/">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Estimaster – How good are you at estimating?</title>
-  <meta name="description" content="Estimaster: the daily estimation game with over 2,500 questions, leaderboards and duels with friends. Free and ad-free, in 12 languages.">
+  <title>Estimaster: How good are you at estimating?</title>
+  <meta name="description" content="Estimaster: the daily estimation game with over 3,000 questions, leaderboards and duels with friends. Free and ad-free, in 12 languages.">
   <link rel="icon" href="../img/icon.png">
   
   <style>
@@ -74,6 +74,8 @@
     .card .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; background: var(--muted); }
     .card h3 { margin: 0 0 6px; font-size: 19px; }
     .card p { margin: 0; color: var(--text-2); font-size: 16px; }
+    .card .new { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--on-accent); background: var(--accent); padding: 2px 8px; border-radius: 99px; vertical-align: 3px; }
 
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
     @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
@@ -140,13 +142,13 @@
       <p class="lead">How heavy is a Ferrari F40? How tall is the Eiffel Tower? There are five new questions every day. The closer you get to the real number, the more points you score. Compare yourself with everyone or challenge your friends.</p>
       <div class="badges">
         <span class="badge">Free &amp; ad-free</span>
-        <span class="badge">2,500+ questions with sources</span>
+        <span class="badge">3,000+ questions with sources</span>
         <span class="badge">Works offline</span>
         <span class="badge">12 languages</span>
       </div>
       <a class="cta" href="#soon">Coming soon to Google Play</a>
       <a class="cta-try" href="#try">Try it in your browser</a>
-      <span class="cta-note">Currently in closed testing. Android first.</span>
+      <span class="cta-note">Currently being reviewed by Google. Android first.</span>
     </div>
     <div class="phone"><img src="../img/en/dark_02_start.png" alt="Estimaster home screen with the daily challenge"></div>
   </div>
@@ -165,9 +167,9 @@
         <button class="tour-item" role="tab" aria-selected="true" data-img="../img/en/light_03_frage.png"><strong>Estimate</strong><span>One question, one number. You guess with a slider or the keyboard, there’s no multiple choice.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/dark_04_aufloesung.png"><strong>Reveal</strong><span>How close were you? Points, deviation and the source of the correct value.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/light_05_ergebnis.png"><strong>Daily result</strong><span>Up to 5,000 points a day, plus your streak, records and rank.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/light_08_spielen.png"><strong>Game modes</strong><span>Endless, by category, blitz round or “Higher or lower?”.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/light_08_spielen.png"><strong>Game modes</strong><span>Endless, by category, blitz round, “Higher or lower?”, “Which is more expensive?”, “In which year?” and picture mode.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/light_09b_rangliste_heute.png"><strong>Leaderboards</strong><span>Today, the week and the weekly league with all players.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/dark_09e_freunde.png"><strong>Friends &amp; duels</strong><span>Share your friend code and compete against each other.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="../img/en/dark_09e_freunde.png"><strong>Friends &amp; duels</strong><span>Invite friends by link or QR code and compete against each other, even live in real time.</span></button>
       </div>
       <div class="phone"><img id="tourShot" src="../img/en/light_03_frage.png" alt="Preview: Estimate"></div>
     </div>
@@ -179,10 +181,16 @@
     <div class="grid">
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Daily challenge</h3><p>Every day, everyone gets the same five questions from five different categories.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Fair points</h3><p>Up to 1,000 points per question. The closer you are, the more you get, and a spot-on guess is a bullseye.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="M15 5.5l4-1 3 14.5-4 1z"/></svg></div><h3>2,500+ questions</h3><p>Geography, animals, tech, sports, history and more. Every number with a source, many with a photo.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Game modes</h3><p>Endless mode with categories and difficulty, blitz round and “Higher or lower?”.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="M15 5.5l4-1 3 14.5-4 1z"/></svg></div><h3>3,000+ questions</h3><p>Geography, animals, tech, sports, history and more. Every number with a source, every question with a picture.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Game modes<span class="new">New</span></h3><p>Endless mode with categories and difficulty, blitz round, “Higher or lower?” and new: “Which is more expensive?”, “In which year?” and picture mode.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg></div><h3>Leaderboards &amp; league</h3><p>Compare yourself daily and weekly and see how everyone else guessed.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.6A5 5 0 0 1 21 19.5"/></svg></div><h3>Duels</h3><p>Five questions, one code: send it to your friends and see who estimates better.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.6A5 5 0 0 1 21 19.5"/></svg></div><h3>Duels &amp; live duel<span class="new">New</span></h3><p>Invite friends by link or QR code and see who estimates better. New: the live duel in real time.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="4" cy="9" r="2"/><circle cx="20" cy="9" r="2"/><path d="M1 17a3 3 0 0 1 6 0M17 17a3 3 0 0 1 6 0"/></svg></div><h3>Party mode<span class="new">New</span></h3><p>Several people play on one phone. Perfect for game night.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h4"/></svg></div><h3>Theme weeks<span class="new">New</span></h3><p>Every now and then, a week with a special theme and matching questions.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Your estimator type<span class="new">New</span></h3><p>How do you estimate? The app reveals your personal estimator type.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9M8 3l3 4M16 3l-3 4"/></svg></div><h3>Exciting reveal<span class="new">New</span></h3><p>With a drumroll, you find out how close you got to the real number.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3>Widget<span class="new">New</span></h3><p>Estimaster right on your home screen.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4M12 17h.01"/></svg></div><h3>Terms explained<span class="new">New</span></h3><p>Unfamiliar word or unit? Tap “?” and the app explains it.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1 2.5 2.5 2.7 4.5C12 9.5 12.3 6 12 3z"/></svg></div><h3>Streaks &amp; achievements</h3><p>Keep going with daily streaks, streak protection, records and badges.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></div><h3>Share without spoilers</h3><p>Your result image never gives away the answers, so it’s safe for the group chat.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><h3>12 languages</h3><p>English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Bulgarian and Chinese.</p></div>
@@ -222,6 +230,7 @@
     <details><summary>How much does Estimaster cost?</summary><p>Nothing. The app is free, with no ads and no in-app purchases.</p></details>
     <details><summary>Where do the numbers come from?</summary><p>From public sources such as Wikidata. Every question shows its source and date, photos show author and license. If you find a mistake, report the question right in the app.</p></details>
     <details><summary>Do I need an account or internet?</summary><p>No, you can play completely offline. For leaderboards, friends and duels, players aged 16+ can create an online account. A player name is all it takes.</p></details>
+    <details><summary>Can we play together?</summary><p>Yes. In party mode, several people play on one phone. With an online account, you can invite friends by link or QR code and challenge them to a duel, even live in real time.</p></details>
     <details><summary>Which languages are available?</summary><p>12 languages. The app picks your phone's language automatically, and you can change it at any time in the settings. Players of all languages share the same leaderboards and duels.</p></details>
     <details><summary>Is there an iPhone version?</summary><p>The Android version comes first.</p></details>
     <details><summary>How can I contact you?</summary><p>Via the <a href="../../kontakt.html">contact form</a> or by email to planer.apps.dev@gmail.com.</p></details>
@@ -230,7 +239,7 @@
   <section id="soon">
     <div class="card" style="text-align:center; padding:40px 24px">
       <h2>Coming soon</h2>
-      <p class="sub" style="margin:0 auto">Estimaster is currently in testing and will be available on Google Play soon.</p>
+      <p class="sub" style="margin:0 auto">Estimaster is currently being reviewed by Google and will be available on Google Play soon.</p>
     </div>
   </section>
 </main>
@@ -253,7 +262,7 @@
 </script>
 <script src="../demo-fragen.js" defer></script>
 <script src="../demo.js" defer></script>
-<script src="../../i18n.js?v=e0ca1721" defer></script>
+<script src="../../i18n.js?v=b3186a5e" defer></script>
 <script src="../../site.js?v=781e4605" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AzubiPlaner – Ausbildung im Griff</title>
+  <title>AzubiPlaner: Ausbildung im Griff</title>
   <meta name="description" content="AzubiPlaner: Berufsschule, Betrieb, Berichtsheft, Noten und Prüfungen in einer App für Auszubildende. Werbefrei.">
   <link rel="icon" href="img/icon.png">
   
@@ -53,17 +53,14 @@
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cta { background: var(--teal-bright); color: var(--navy); } }
     .cta-note { display: block; margin-top: 10px; font-size: 14px; color: var(--text-2); }
     
-    .phone { position: relative; width: min(320px, 78vw); margin: 0 auto; border-radius: 48px; padding: 12px;
-      background: linear-gradient(145deg, #6B778A 0%, #2B3445 20%, #161C27 50%, #2B3445 80%, #5A6679 100%);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 0 0 4px #0A0E15, 0 0 0 1px rgba(0, 0, 0, .35),
-        0 34px 70px -24px rgba(14, 26, 43, .55), 0 0 80px -20px color-mix(in srgb, var(--accent) 45%, transparent); }
+    .phone { width: min(330px, 80vw); margin: 0 auto; }
+    .phone img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1920; border-radius: 24px; background: var(--muted);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 34px 70px -24px rgba(0, 0, 0, .7), 0 0 80px -24px color-mix(in srgb, var(--accent) 45%, transparent); }
     
-    .phone::before { content: ""; position: absolute; z-index: 2; top: 23px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%;
-      background: radial-gradient(circle, #1C2638 0 22%, #05070B 32%); box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .55); }
-    .phone::after { content: ""; position: absolute; right: -3px; top: 22%; width: 4px; height: 70px; border-radius: 0 4px 4px 0;
-      background: linear-gradient(90deg, #3A4455, #7A879B); box-shadow: 0 90px 0 -0px #5A6679; }
-    .phone img { display: block; width: 100%; border-radius: 37px; aspect-ratio: 1080 / 2340; object-fit: cover; background: var(--muted);
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, .6); }
+    .play { display: inline-block; border-radius: 12px; transition: transform .15s; }
+    .play:hover { transform: translateY(-2px); }
+    .play:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .play img { display: block; height: 60px; width: auto; }
     @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 40px; } }
 
     section { padding: 56px 0; }
@@ -86,8 +83,14 @@
     .card .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; background: var(--muted); }
     .card h3 { margin: 0 0 6px; font-size: 19px; }
     .card p { margin: 0; color: var(--text-2); font-size: 16px; }
+    .card .new { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--navy); background: var(--teal-bright); padding: 2px 8px; border-radius: 99px; vertical-align: 3px; }
+    .dl { text-align: center; padding: 44px 24px; }
+    .dl .icon { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 14px; }
+    .dl p.sub { margin: 0 auto 24px; }
+    .dl .cta-note { margin-top: 14px; }
 
-    .wide img { width: 100%; border-radius: 18px; border: 1px solid var(--border); display: block; }
+    .wide img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); display: block; }
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
     @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
     ul.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
@@ -138,6 +141,7 @@
       <a href="#funktionen">Funktionen</a>
       <a href="#datenschutz">Daten</a>
       <a href="#fragen">Fragen</a>
+      <a href="#download">Download</a>
     </nav>
   </div>
 </header>
@@ -153,10 +157,10 @@
         <span class="badge">Hell &amp; dunkel</span>
         <span class="badge">Auch offline</span>
       </div>
-      <a class="cta" href="#bald">Bald im Google Play Store</a>
-      <span class="cta-note">Gerade im Test. Zuerst für Android, iPhone und eine Web-Version sind geplant.</span>
+      <a class="play" href="https://play.google.com/store/apps/details?id=de.azubiplaner.app" target="_blank" rel="noopener"><img src="img/google-play-de.png" data-en-src="img/google-play-en.png" alt="Jetzt bei Google Play" width="646" height="192"></a>
+      <span class="cta-note">Kostenlos und ohne Werbung. Für Android, zurzeit nur in Deutschland. iPhone und eine Web-Version sind geplant.</span>
     </div>
-    <div class="phone"><img id="heroShot" src="img/dark_01_heute.png" alt="Startseite des AzubiPlaners mit dem heutigen Tag, Prüfungs-Countdown und Aufgaben"></div>
+    <div class="phone"><img id="heroShot" src="img/01_startseite_dunkel.jpg" alt="Startseite des AzubiPlaners mit dem heutigen Tag, Prüfungs-Countdown und nächster Klausur" width="720" height="1280"></div>
   </div>
 
   <section id="vorschau">
@@ -164,14 +168,17 @@
     <p class="sub">So sieht der AzubiPlaner aus. Wähl links einen Bereich aus.</p>
     <div class="tour">
       <div class="tour-list" role="tablist" aria-label="Bereiche der App">
-        <button class="tour-item" role="tab" aria-selected="true" data-img="img/light_01_heute.png"><strong>Heute</strong><span>Was heute ansteht: Schule oder Arbeit, Aufgaben, nächste Prüfung.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_03_kalender.png"><strong>Kalender</strong><span>Feiertage und Schulferien sind schon drin. Berufsschule fällt in den Ferien automatisch aus.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_26_plan_assistent.png"><strong>Plan-Assistent</strong><span>Schule und Arbeit im Wechsel, Blockunterricht oder Urlaub. Gleich für mehrere Wochen auf einmal.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_21_fach_verlauf_wunschnote.png"><strong>Noten</strong><span>Schnitt, Tendenz und was du für deine Wunschnote noch brauchst.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_17_berichtsheft.png"><strong>Berichtsheft</strong><span>Woche für Woche ausfüllen und als PDF abgeben.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_12_lernen.png"><strong>Lernkarten</strong><span>Wiederhol, was dir schwerfällt. Die Lern-Serie hält dich dran.</span></button>
+        <button class="tour-item" role="tab" aria-selected="true" data-img="img/01_startseite_hell.jpg"><strong>Heute</strong><span>Was heute ansteht: Schule oder Arbeit, Aufgaben, nächste Klausur.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/04_kalender_dunkel.jpg"><strong>Kalender</strong><span>Feiertage und Schulferien sind schon drin. Berufsschule fällt in den Ferien automatisch aus.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/09_stundenplan_hell.jpg"><strong>Stundenplan</strong><span>Mit deinen Stundenzeiten: Einzelstunden (45 Minuten) oder Blöcke (90 Minuten).</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/08_pruefungen_dunkel.jpg"><strong>Klausuren &amp; Prüfungen</strong><span>Mit Countdown, Lernzielen und Erinnerungen vorher.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/07_fach_wunschnote_hell.jpg"><strong>Noten</strong><span>Schnitt, Tendenz und welche Note du für deine Wunschnote noch brauchst.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/02_berichtsheft_dunkel.jpg"><strong>Berichtsheft</strong><span>Woche für Woche ausfüllen und als PDF abgeben.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/10_zeitkonto_hell.jpg"><strong>Zeitkonto &amp; Urlaub</strong><span>Überstunden und Urlaubstage immer im Blick.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/16_plan_assistent_dunkel.jpg"><strong>Plan-Assistent</strong><span>Schule und Arbeit im Wechsel, Blockunterricht oder Urlaub. Gleich für mehrere Wochen auf einmal.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/14_lernkarten_hell.jpg"><strong>Lernkarten</strong><span>Wiederhol, was dir schwerfällt. Die Lern-Serie hält dich dran.</span></button>
       </div>
-      <div class="phone"><img id="tourShot" src="img/light_01_heute.png" alt="Vorschau des gewählten Bereichs"></div>
+      <div class="phone"><img id="tourShot" src="img/01_startseite_hell.jpg" alt="Vorschau des gewählten Bereichs" width="720" height="1280"></div>
     </div>
   </section>
 
@@ -181,10 +188,13 @@
     <div class="grid">
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Kalender &amp; Plan-Assistent</h3><p>Schule, Arbeit, Urlaub, Krankheit und Termine. Mit Vorlagen wie „Mo, Mi, Fr Schule“ oder wechselnden Wochen.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Handy-Kalender</h3><p>Auf Wunsch landen alle Termine im Kalender deines Handys. Umgekehrt siehst du deine anderen Kalender in der App.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><h3>Noten &amp; Prüfungen</h3><p>Fächer, Lernfelder, Wunschnote, Countdown bis zur Prüfung und Lernziele zum Abhaken.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Stundenplan<span class="new">Neu</span></h3><p>Trag die Stundenzeiten deiner Berufsschule ein: Einzelstunden (45 Minuten) oder Blöcke (90 Minuten).</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Klausuren &amp; Prüfungen<span class="new">Neu</span></h3><p>Tests, Klausuren und Prüfungen mit Erinnerung 1 Woche, 3 Tage und 1 Tag vorher oder an eigenen Tagen. Dazu Countdown und Lernziele.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><h3>Noten &amp; Wunschnote<span class="new">Neu</span></h3><p>Fächer und Lernfelder mit Schnitt. Leg pro Fach eine Wunschnote fest, und die App zeigt dir, welche Note du noch brauchst.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/></svg></div><h3>Berichtsheft</h3><p>Einträge mit Vorschlägen, Abteilung und Stunden. Am Ende als fertiges PDF.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></div><h3>Zeitkonto &amp; Netto</h3><p>Überstunden, Urlaubstage und ein Netto-Rechner für deine Vergütung mit deiner Krankenkasse.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div><h3>Erinnerungen</h3><p>Für Termine, Aufgaben und Prüfungen, dazu sonntags ein Blick auf die Woche. Nur wenige Hinweise, und jeder lässt sich einzeln abschalten.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></div><h3>Zeitkonto &amp; Urlaub</h3><p>Überstunden und Urlaubstage im Blick. Wirst du im Urlaub krank, zählen diese Tage nicht als Urlaubstage.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2M4 12h16"/></svg></div><h3>Netto-Rechner</h3><p>Was von deiner Vergütung übrig bleibt, berechnet mit deiner Krankenkasse.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div><h3>Erinnerungen</h3><p>Für Termine, Aufgaben und Klausuren, dazu sonntags ein Blick auf die Woche. Nur wenige Hinweise, und jeder lässt sich einzeln abschalten.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/></svg></div><h3>Lernkarten</h3><p>Eigene Karten anlegen, wiederholen und dranbleiben.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg></div><h3>Rückblick</h3><p>Woche, Monat, Ausbildungsjahr oder die ganze Ausbildung. Auf Wunsch auch als PDF.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3>Widgets</h3><p>Heute, nächste Prüfung, Aufgaben und mehr direkt auf dem Startbildschirm.</p></div>
@@ -201,11 +211,11 @@
         <li>Bundesland einfach auf der Karte antippen</li>
       </ul>
     </div>
-    <div class="wide"><img src="img/light_29_tablet_heute.png" alt="AzubiPlaner auf einem Tablet im Querformat"></div>
+    <div class="wide"><img src="img/tablet_startseite_hell.jpg" alt="AzubiPlaner auf einem Tablet im Querformat" width="1600" height="900" loading="lazy"></div>
   </section>
 
   <section id="datenschutz" class="split">
-    <div class="phone"><img src="img/light_27_bundesland_karte.png" alt="Auswahl des Bundeslands auf einer Deutschlandkarte"></div>
+    <div class="phone"><img src="img/17_bundesland_karte_hell.jpg" alt="Auswahl des Bundeslands auf einer Deutschlandkarte" width="720" height="1280" loading="lazy"></div>
     <div>
       <h2>Deine Daten, deine Wahl</h2>
       <p class="sub">Beim ersten Start legst du fest, wo deine Daten liegen. Ändern kannst du das jederzeit.</p>
@@ -222,20 +232,23 @@
     <h2>Häufige Fragen</h2>
     <details><summary>Was kostet der AzubiPlaner?</summary><p>Die App ist kostenlos und werbefrei.</p></details>
     <details><summary>Für welche Ausbildungen ist die App?</summary><p>Für alle dualen Ausbildungen in Deutschland. Du wählst deinen Beruf aus der Liste aller Ausbildungsberufe oder trägst ihn selbst ein.</p></details>
-    <details><summary>Gibt es die App fürs iPhone oder den PC?</summary><p>Zuerst erscheint die Android-Version. Eine Version fürs iPhone und eine Web-Version für den PC sind geplant.</p></details>
+    <details><summary>Gibt es die App fürs iPhone oder den PC?</summary><p>Den AzubiPlaner gibt es für Android im Google Play Store, zurzeit nur in Deutschland. Eine Version fürs iPhone und eine Web-Version für den PC sind geplant.</p></details>
     <details><summary>Muss ich ein Konto anlegen?</summary><p>Nein. Du kannst alles nur auf deinem Handy speichern. Ein Konto brauchst du nur, wenn du deine Daten auf mehreren Geräten nutzen möchtest.</p></details>
   </section>
 
-  <section id="bald">
-    <div class="card" style="text-align:center; padding:40px 24px">
-      <h2>Bald verfügbar</h2>
-      <p class="sub" style="margin:0 auto">Der AzubiPlaner ist gerade im Test und erscheint demnächst im Google Play Store.</p>
+  <section id="download">
+    <div class="card dl">
+      <img class="icon" src="img/icon.png" alt="" width="72" height="72">
+      <h2>Jetzt herunterladen</h2>
+      <p class="sub">Hol dir den AzubiPlaner im Google Play Store und hab deine Ausbildung ab heute im Griff.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=de.azubiplaner.app" target="_blank" rel="noopener"><img src="img/google-play-de.png" data-en-src="img/google-play-en.png" alt="Jetzt bei Google Play" width="646" height="192" loading="lazy"></a>
+      <span class="cta-note">Kostenlos und ohne Werbung. Für Android, zurzeit nur in Deutschland. iPhone und eine Web-Version sind geplant.</span>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap"><a href="../impressum.html">Impressum</a> · <a href="../index.html">Alle Apps</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="konto-loeschen.html">Konto löschen</a><br>© AzubiPlaner · Karte: Natural Earth (gemeinfrei)</div>
+  <div class="wrap"><a href="../impressum.html">Impressum</a> · <a href="../index.html">Alle Apps</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="konto-loeschen.html">Konto löschen</a><br>© AzubiPlaner · Karte: Natural Earth (gemeinfrei) · Google Play und das Google Play-Logo sind Marken von Google LLC.</div>
 </footer>
 
 <script>
@@ -248,7 +261,7 @@
     shot.alt = 'Vorschau: ' + b.querySelector('strong').textContent;
   }));
 </script>
-<script src="../i18n.js?v=e0ca1721" defer></script>
+<script src="../i18n.js?v=b3186a5e" defer></script>
 <script src="../site.js?v=781e4605" defer></script>
 </body>
 </html>

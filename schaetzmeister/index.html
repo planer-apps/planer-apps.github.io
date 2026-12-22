@@ -1,10 +1,10 @@
 <!doctype html>
-<html class="pa-sm" data-pa-pagelang="de" data-pa-alt="einladung/index.html" data-pa-pagelang="de" data-pa-alt="en/index.html" lang="de" data-theme="dark">
+<html class="pa-sm" data-pa-pagelang="de" data-pa-alt="en/index.html" lang="de" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Schätzmeister – Wie gut kannst du wirklich schätzen?</title>
-  <meta name="description" content="Schätzmeister: das tägliche Schätzspiel mit über 2.500 Fragen, Ranglisten und Duellen mit Freunden. Kostenlos und ohne Werbung.">
+  <title>Schätzmeister: Wie gut kannst du wirklich schätzen?</title>
+  <meta name="description" content="Schätzmeister: das tägliche Schätzspiel mit über 3.000 Fragen, Ranglisten und Duellen mit Freunden. Kostenlos und ohne Werbung.">
   <link rel="icon" href="img/icon.png">
   
   <style>
@@ -73,6 +73,8 @@
     .card .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; background: var(--muted); }
     .card h3 { margin: 0 0 6px; font-size: 19px; }
     .card p { margin: 0; color: var(--text-2); font-size: 16px; }
+    .card .new { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--on-accent); background: var(--accent); padding: 2px 8px; border-radius: 99px; vertical-align: 3px; }
 
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
     @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
@@ -139,13 +141,13 @@
       <p class="lead">Wie schwer ist ein Ferrari F40? Wie hoch ist die Zugspitze? Jeden Tag gibt es fünf neue Fragen. Je näher du an der echten Zahl liegst, desto mehr Punkte bekommst du. Vergleich dich mit allen oder fordere deine Freunde heraus.</p>
       <div class="badges">
         <span class="badge">Kostenlos &amp; ohne Werbung</span>
-        <span class="badge">Über 2.500 Fragen mit Quelle</span>
+        <span class="badge">Über 3.000 Fragen mit Quelle</span>
         <span class="badge">Auch offline</span>
         <span class="badge">12 Sprachen</span>
       </div>
       <a class="cta" href="#bald">Bald im Google Play Store</a>
       <a class="cta-try" href="#probieren">Jetzt im Browser ausprobieren</a>
-      <span class="cta-note">Aktuell im geschlossenen Test. Zuerst für Android.</span>
+      <span class="cta-note">Wird gerade von Google geprüft. Zuerst für Android.</span>
     </div>
     <div class="phone"><img src="img/dark_02_start.png" alt="Startseite des Schätzmeisters mit der Tageschallenge"></div>
   </div>
@@ -164,9 +166,9 @@
         <button class="tour-item" role="tab" aria-selected="true" data-img="img/light_03_frage.png"><strong>Schätzen</strong><span>Eine Frage, eine Zahl. Du schätzt mit Regler oder Tastatur, Antworten zum Ankreuzen gibt es nicht.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_04_aufloesung.png"><strong>Auflösung</strong><span>Wie nah warst du? Punkte, Abweichung und die Quelle des richtigen Werts.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_05_ergebnis.png"><strong>Tagesergebnis</strong><span>Bis zu 5.000 Punkte am Tag, dazu deine Serie, Rekorde und dein Rang.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_08_spielen.png"><strong>Spielmodi</strong><span>Endlos, nach Kategorie, Blitzrunde oder „Höher oder tiefer?“.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_08_spielen.png"><strong>Spielmodi</strong><span>Endlos, nach Kategorie, Blitzrunde, „Höher oder tiefer?“, „Was ist teurer?“, „In welchem Jahr?“ und Bilder-Modus.</span></button>
         <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_09b_rangliste_heute.png"><strong>Ranglisten</strong><span>Heute, die Woche und die Wochenliga mit allen Spielern.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_09e_freunde.png"><strong>Freunde &amp; Duelle</strong><span>Freundescode teilen und gegeneinander antreten.</span></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_09e_freunde.png"><strong>Freunde &amp; Duelle</strong><span>Freunde per Link oder QR-Code einladen und gegeneinander antreten, auch live in Echtzeit.</span></button>
       </div>
       <div class="phone"><img id="tourShot" src="img/light_03_frage.png" alt="Vorschau: Schätzen"></div>
     </div>
@@ -178,10 +180,16 @@
     <div class="grid">
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Tageschallenge</h3><p>Jeden Tag bekommen alle dieselben fünf Fragen aus fünf verschiedenen Kategorien.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Faire Punkte</h3><p>Bis zu 1.000 Punkte pro Frage. Je näher du dran bist, desto mehr gibt es. Wer genau trifft, landet eine Punktlandung.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="M15 5.5l4-1 3 14.5-4 1z"/></svg></div><h3>Über 2.500 Fragen</h3><p>Geografie, Tiere, Technik, Sport, Geschichte und mehr. Jede Zahl mit Quelle, viele mit Foto.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Spielmodi</h3><p>Endlosmodus mit Kategorien und Schwierigkeit, Blitzrunde und „Höher oder tiefer?“.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="M15 5.5l4-1 3 14.5-4 1z"/></svg></div><h3>Über 3.000 Fragen</h3><p>Geografie, Tiere, Technik, Sport, Geschichte und mehr. Jede Zahl mit Quelle, jede Frage mit Bild.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Spielmodi<span class="new">Neu</span></h3><p>Endlosmodus mit Kategorien und Schwierigkeit, Blitzrunde, „Höher oder tiefer?“ und neu: „Was ist teurer?“, „In welchem Jahr?“ und der Bilder-Modus.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg></div><h3>Ranglisten &amp; Liga</h3><p>Vergleich dich täglich und wöchentlich und schau, wie die anderen geschätzt haben.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.6A5 5 0 0 1 21 19.5"/></svg></div><h3>Duelle</h3><p>Fünf Fragen, ein Code: Schick ihn deinen Freunden und schau, wer besser schätzt.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.6A5 5 0 0 1 21 19.5"/></svg></div><h3>Duelle &amp; Live-Duell<span class="new">Neu</span></h3><p>Lade Freunde per Link oder QR-Code ein und schau, wer besser schätzt. Neu: das Live-Duell in Echtzeit.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="4" cy="9" r="2"/><circle cx="20" cy="9" r="2"/><path d="M1 17a3 3 0 0 1 6 0M17 17a3 3 0 0 1 6 0"/></svg></div><h3>Partymodus<span class="new">Neu</span></h3><p>Mehrere Leute spielen an einem Handy. Perfekt für den Spieleabend.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h4"/></svg></div><h3>Themenwochen<span class="new">Neu</span></h3><p>Immer wieder Wochen mit einem besonderen Thema und passenden Fragen.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Dein Schätz-Typ<span class="new">Neu</span></h3><p>Wie schätzt du eigentlich? Die App verrät dir deinen persönlichen Schätz-Typ.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9M8 3l3 4M16 3l-3 4"/></svg></div><h3>Spannende Auflösung<span class="new">Neu</span></h3><p>Mit Trommelwirbel erfährst du, wie nah du an der richtigen Zahl warst.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3>Widget<span class="new">Neu</span></h3><p>Der Schätzmeister direkt auf deinem Startbildschirm.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4M12 17h.01"/></svg></div><h3>Fachwörter erklärt<span class="new">Neu</span></h3><p>Unklares Wort oder ungewohnte Einheit? Ein Tipp auf „?“ erklärt es dir.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1 2.5 2.5 2.7 4.5C12 9.5 12.3 6 12 3z"/></svg></div><h3>Serien &amp; Erfolge</h3><p>Bleib dran mit Tagesserie, Serien-Schutz, Rekorden und Abzeichen.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></div><h3>Teilen ohne Spoiler</h3><p>Deine Ergebnisgrafik verrät keine Lösungen. Ideal für den Gruppenchat.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><h3>12 Sprachen</h3><p>Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Türkisch, Ukrainisch, Bulgarisch und Chinesisch.</p></div>
@@ -221,6 +229,7 @@
     <details><summary>Was kostet der Schätzmeister?</summary><p>Nichts. Die App ist kostenlos, ohne Werbung und ohne Käufe in der App.</p></details>
     <details><summary>Woher kommen die Zahlen?</summary><p>Aus öffentlichen Quellen wie Wikidata. Bei jeder Frage stehen Quelle und Stand, bei Fotos Urheber und Lizenz. Findest du einen Fehler, melde die Frage direkt in der App.</p></details>
     <details><summary>Brauche ich ein Konto oder Internet?</summary><p>Nein, du kannst komplett offline spielen. Für Ranglisten, Freunde und Duelle kannst du ab 16 Jahren ein Online-Konto anlegen. Dafür reicht ein Spielername.</p></details>
+    <details><summary>Können wir zusammen spielen?</summary><p>Ja. Im Partymodus spielen mehrere Leute an einem Handy. Mit Online-Konto kannst du Freunde per Link oder QR-Code einladen und sie zum Duell herausfordern, auch live in Echtzeit.</p></details>
     <details><summary>Welche Sprachen gibt es?</summary><p>12 Sprachen. Die App nimmt automatisch die Sprache deines Handys, du kannst sie aber jederzeit in den Einstellungen ändern. Alle Sprachen spielen in denselben Ranglisten und Duellen.</p></details>
     <details><summary>Gibt es die App fürs iPhone?</summary><p>Zuerst erscheint die Android-Version.</p></details>
     <details><summary>Wie erreiche ich euch?</summary><p>Über das <a href="../kontakt.html">Kontaktformular</a> oder per E-Mail an planer.apps.dev@gmail.com.</p></details>
@@ -229,7 +238,7 @@
   <section id="bald">
     <div class="card" style="text-align:center; padding:40px 24px">
       <h2>Bald verfügbar</h2>
-      <p class="sub" style="margin:0 auto">Der Schätzmeister ist gerade im Test und erscheint demnächst im Google Play Store.</p>
+      <p class="sub" style="margin:0 auto">Der Schätzmeister wird gerade von Google geprüft und erscheint bald im Google Play Store.</p>
     </div>
   </section>
 </main>
@@ -252,7 +261,7 @@
 </script>
 <script src="demo-fragen.js" defer></script>
 <script src="demo.js" defer></script>
-<script src="../i18n.js?v=e0ca1721" defer></script>
+<script src="../i18n.js?v=b3186a5e" defer></script>
 <script src="../site.js?v=781e4605" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Planer-Apps – Apps für Schule und Ausbildung</title>
+  <title>Planer-Apps: Apps für Schule und Ausbildung</title>
   <meta name="description" content="Planer-Apps: AzubiPlaner für Auszubildende, das Schätzspiel Schätzmeister und bald der SchulPlaner. Ohne Tracking, die Planer werbefrei.">
   <meta name="theme-color" content="#0B1524">
   <link rel="icon" href="img/azubiplaner.png">
@@ -133,6 +133,16 @@
     .chip.two { right: -2%; top: 58%; animation-delay: -2s; } .chip.two i { background: #DDE8FF; }
     .chip.three { left: 4%; bottom: 6%; animation-delay: -4s; } .chip.three i { background: #FFEFD2; }
     @keyframes float { 50% { transform: translateY(-10px); } }
+    
+    .ph.shot { padding: 0; background: none; border-radius: 20px; box-shadow: 0 40px 80px -24px rgba(0, 0, 0, .8); }
+    .ph.shot::before, .ph.shot::after { display: none; }
+    .ph.shot img { aspect-ratio: 1080 / 1920; border-radius: 20px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1); }
+    .fan .ph.shot { width: 270px; } .fan .ph.shot.c { width: 300px; }
+    
+    .play { display: inline-flex; border-radius: 12px; transition: transform .15s; }
+    .play:hover { transform: translateY(-2px); }
+    .play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .play img { display: block; height: 54px; width: auto; }
     .hero-fade { position: absolute; left: 0; right: 0; bottom: -1px; height: 90px; background: linear-gradient(transparent, var(--bg)); z-index: 1; pointer-events: none; }
 
     @media (max-width: 920px) {
@@ -140,11 +150,14 @@
       .hnav { bottom: 40px; }
       .fan { height: 470px; }
       .ph { width: 196px; } .ph.c { width: 214px; }
+      .fan .ph.shot { width: 220px; } .fan .ph.shot.c { width: 244px; }
     }
     @media (max-width: 520px) {
       .fan { height: 400px; }
       .ph { width: 160px; border-radius: 30px; padding: 7px; } .ph img { border-radius: 24px; } .ph.c { width: 180px; }
       .ph::before { top: 14px; width: 8px; height: 8px; margin-left: -4px; }
+      .fan .ph.shot { width: 172px; } .fan .ph.shot.c { width: 196px; }
+      .play img { height: 48px; }
       .chip { font-size: 12px; padding: 8px 10px; } .chip i { width: 24px; height: 24px; font-size: 13px; }
       .chip.one { left: 0; } .chip.two { right: 0; }
     }
@@ -177,6 +190,11 @@
     .app .go { margin-top: auto; align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; font-weight: 800; text-decoration: none;
       color: var(--text); background: var(--muted); padding: 13px 20px; border-radius: 14px; transition: gap .2s, background .2s; }
     .app .go:hover { gap: 16px; background: color-mix(in srgb, var(--c) 22%, var(--muted)); }
+    .app .go-row { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .app .go-row .go { margin-top: 0; }
+    .app .store-note { margin: 12px 0 0; color: var(--text-2); font-size: 14px; }
+    .app .stage .ph.shot { width: 250px; }
+    @media (max-width: 900px) { .app .stage .ph.shot { width: 205px; } }
     .app .stage { position: relative; min-height: 440px; overflow: hidden; background: radial-gradient(120% 90% at 30% 10%, color-mix(in srgb, var(--c) 55%, #0B1524), #0B1524 70%); }
     .app .stage .ph { width: 220px; }
     .app .stage .ph.s1 { transform: translate(-82%, -38%) rotate(-6deg); }
@@ -266,19 +284,19 @@
     <div class="slide on" style="--hc:#2CC9B0; --hc2:#7FE3D3; --hc3:#8FB8FF; --hglow:rgba(44,201,176,.7)" role="group" aria-roledescription="Folie" aria-label="1 von 3: AzubiPlaner">
       <div class="wrap">
         <div>
-          <span class="pill"><b>Neu</b> Der AzubiPlaner ist im Test</span>
-          <h1>Berichtsheft, Noten, Prüfungen.<br><span class="grad">Alles im Griff.</span></h1>
+          <span class="pill"><b>Neu</b> Der AzubiPlaner ist jetzt bei Google Play</span>
+          <h1>Berichtsheft, Noten, Klausuren.<br><span class="grad">Alles im Griff.</span></h1>
           <p class="sub">Berufsschule und Betrieb in einer App, vom ersten Berichtsheft bis zur Abschlussprüfung. Ohne Werbung und ohne Tracking.</p>
           <div class="btns">
             <a class="btn primary" href="azubiplaner/index.html">Zum AzubiPlaner <span aria-hidden="true">→</span></a>
-            <a class="btn ghost" href="#apps">Alle Apps</a>
+            <a class="play" href="https://play.google.com/store/apps/details?id=de.azubiplaner.app" target="_blank" rel="noopener"><img src="azubiplaner/img/google-play-de.png" data-en-src="azubiplaner/img/google-play-en.png" alt="Jetzt bei Google Play" width="646" height="192"></a>
           </div>
-          <div class="trust"><span>Werbefrei</span><span>Kein Tracking</span><span>Geht ohne Konto</span></div>
+          <div class="trust"><span>Kostenlos</span><span>Werbefrei</span><span>Kein Tracking</span><span>Geht ohne Konto</span></div>
         </div>
         <div class="fan" aria-hidden="true">
-          <div class="ph l"><img src="azubiplaner/img/dark_07_noten.png" alt=""></div>
-          <div class="ph c"><img src="azubiplaner/img/light_01_heute.png" alt=""></div>
-          <div class="ph r"><img src="azubiplaner/img/dark_10_pruefungen.png" alt=""></div>
+          <div class="ph shot l"><img src="azubiplaner/img/06_noten_dunkel.jpg" alt=""></div>
+          <div class="ph shot c"><img src="azubiplaner/img/01_startseite_hell.jpg" alt=""></div>
+          <div class="ph shot r"><img src="azubiplaner/img/08_pruefungen_dunkel.jpg" alt=""></div>
           <div class="chip one"><i>✓</i><span>Berichtsheft fertig<small>als PDF exportiert</small></span></div>
           <div class="chip two"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><span>Notenschnitt 1,8<small>Wunschnote in Reichweite</small></span></div>
           <div class="chip three"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1 2.5 2.5 2.7 4.5C12 9.5 12.3 6 12 3z"/></svg></i><span>12 Tage Lern-Serie<small>weiter so!</small></span></div>
@@ -289,14 +307,14 @@
     <div class="slide" style="--hc:#FFC53D; --hc2:#FF9F1C; --hc3:#B9A6FF; --hglow:rgba(255,197,61,.6)" role="group" aria-roledescription="Folie" aria-label="2 von 3: Schätzmeister">
       <div class="wrap">
         <div>
-          <span class="pill"><b>Neu</b> Der Schätzmeister ist im Test</span>
+          <span class="pill"><b>Neu</b> Der Schätzmeister wird gerade von Google geprüft</span>
           <h1>Wie gut kannst&nbsp;du<br><span class="grad">wirklich schätzen?</span></h1>
           <p class="sub">Wie hoch, wie alt, wie viele? Jeden Tag gibt es neue Fragen, und je näher du an der echten Zahl liegst, desto mehr Punkte bekommst du. Spiel allein, in der Liga oder gegen deine Freunde.</p>
           <div class="btns">
             <a class="btn primary" href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Zum Schätzmeister <span aria-hidden="true">→</span></a>
             <a class="btn ghost" href="schaetzmeister/index.html#probieren" data-en-href="schaetzmeister/en/index.html#try">Jetzt ausprobieren</a>
           </div>
-          <div class="trust"><span>Über 2.500 Fragen</span><span>Tageschallenge</span><span>12 Sprachen</span></div>
+          <div class="trust"><span>Über 3.000 Fragen</span><span>Tageschallenge</span><span>12 Sprachen</span></div>
         </div>
         <div class="fan" aria-hidden="true">
           <div class="ph l"><img src="schaetzmeister/img/light_03_frage.png" data-en-src="schaetzmeister/img/en/light_03_frage.png" alt="" loading="lazy"></div>
@@ -370,15 +388,19 @@
         <div class="top"><img src="img/azubiplaner.png" alt=""><div><h3>AzubiPlaner<span class="soon pa-en">Nur auf Deutsch</span></h3><span class="for">Für Auszubildende</span></div></div>
         <p class="what">Berufsschule und Betrieb in einer App. Vom Berichtsheft bis zur Abschlussprüfung ist alles drin.</p>
         <ul class="feats">
-          <li>Berichtsheft als PDF</li><li>Noten &amp; Wunschnote</li>
-          <li>Prüfungsplan mit Lernplan</li><li>Zeitkonto &amp; Urlaub</li>
-          <li>Lernkarten mit Bildern</li><li>Plan-Assistent für Blockunterricht</li>
+          <li>Berichtsheft als PDF</li><li>Noten &amp; Wunschnote pro Fach</li>
+          <li>Klausuren mit Erinnerungen</li><li>Zeitkonto &amp; Urlaub</li>
+          <li>Stundenplan mit 45 oder 90 Minuten</li><li>Plan-Assistent für Blockunterricht</li>
         </ul>
-        <a class="go" href="azubiplaner/index.html">Zum AzubiPlaner</a>
+        <div class="go-row">
+          <a class="go" href="azubiplaner/index.html">Zum AzubiPlaner</a>
+          <a class="play" href="https://play.google.com/store/apps/details?id=de.azubiplaner.app" target="_blank" rel="noopener"><img src="azubiplaner/img/google-play-de.png" data-en-src="azubiplaner/img/google-play-en.png" alt="Jetzt bei Google Play" width="646" height="192" loading="lazy"></a>
+        </div>
+        <p class="store-note">Kostenlos und ohne Werbung. Für Android, zurzeit nur in Deutschland.</p>
       </div>
       <div class="stage">
-        <div class="ph s1"><img src="azubiplaner/img/dark_17_berichtsheft.png" alt="Berichtsheft im AzubiPlaner" loading="lazy"></div>
-        <div class="ph s2"><img src="azubiplaner/img/light_01_heute.png" alt="Startseite des AzubiPlaners" loading="lazy"></div>
+        <div class="ph shot s1"><img src="azubiplaner/img/02_berichtsheft_dunkel.jpg" alt="Berichtsheft im AzubiPlaner" loading="lazy"></div>
+        <div class="ph shot s2"><img src="azubiplaner/img/01_startseite_hell.jpg" alt="Startseite des AzubiPlaners" loading="lazy"></div>
       </div>
     </article>
 
@@ -387,9 +409,9 @@
         <div class="top"><img src="img/schaetzmeister.png" alt=""><div><h3>Schätzmeister<span class="soon sm-langs">12 Sprachen</span></h3><span class="for">Das Schätzspiel für zwischendurch</span></div></div>
         <p class="what">Wie hoch, wie alt, wie viele? Schätz so genau du kannst. Je näher du dran bist, desto mehr Punkte gibt es.</p>
         <ul class="feats">
-          <li>Über 2.500 Fragen</li><li>Tageschallenge</li>
-          <li>Blitzrunde &amp; Höher oder tiefer</li><li>Ligen &amp; Ranglisten</li>
-          <li>Gegen Freunde spielen</li><li>Erfolge und Serien</li>
+          <li>Über 3.000 Fragen mit Bild</li><li>Tageschallenge</li>
+          <li>Neue Spielmodi &amp; Bilder-Modus</li><li>Ligen &amp; Ranglisten</li>
+          <li>Live-Duell in Echtzeit</li><li>Partymodus an einem Handy</li>
         </ul>
         <p class="langs"><b>12 Sprachen:</b> Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Türkisch, Ukrainisch, Bulgarisch und Chinesisch</p>
         <a class="go" href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Zum Schätzmeister</a>
@@ -454,7 +476,7 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=e0ca1721" defer></script>
+<script src="i18n.js?v=b3186a5e" defer></script>
 <script src="site.js?v=781e4605" defer></script>
 <script>
   (function () {

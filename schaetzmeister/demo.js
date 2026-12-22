@@ -8,11 +8,13 @@
     q: 'Question {i} of 5', pts: 'points', guess: 'Your estimate', go: 'Estimate', next: 'Next question', last: 'See result',
     right: 'Correct answer', yours: 'Your estimate', high: 'too high', low: 'too low', bull: 'Perfect landing!',
     src: 'Source', again: 'Play another round', app: 'Get the app', total: 'Your result', of: 'of 5,000 points',
+    sus: 'The correct answer is …', skip: 'Tap to skip',
     empty: 'Please enter a number.', neg: 'Please enter a number greater than 0.'
   } : {
     q: 'Frage {i} von 5', pts: 'Punkte', guess: 'Deine Schätzung', go: 'Schätzen', next: 'Nächste Frage', last: 'Zum Ergebnis',
     right: 'Richtig', yours: 'Deine Schätzung', high: 'zu hoch', low: 'zu niedrig', bull: 'Punktlandung!',
     src: 'Quelle', again: 'Neue Runde spielen', app: 'Zur App', total: 'Dein Ergebnis', of: 'von 5.000 Punkten',
+    sus: 'Die richtige Antwort ist …', skip: 'Tippen zum Überspringen',
     empty: 'Bitte gib eine Zahl ein.', neg: 'Bitte gib eine Zahl größer als 0 ein.'
   };
   var CAT = {
@@ -112,11 +114,43 @@
       if (isNaN(g)) { box.querySelector('.smd-err').textContent = T.empty; return; }
       if (g <= 0) { box.querySelector('.smd-err').textContent = T.neg; return; }
       started = true;
-      reveal(q, g);
+      if (window.paFx && paFx.an('aufloesung')) suspense(q, g); else reveal(q, g);
     });
   }
 
-  function reveal(q, g) {
+  function suspense(q, g) {
+    var u = q.u[L] ? ' ' + esc(q.u[L]) : '', fertig = false, t0 = null, start = q.a / 1000;
+    box.innerHTML = head() + '<h3 class="smd-q small">' + esc(q.q[L]) + '</h3>' +
+      '<button type="button" class="smd-sus"><small>' + T.sus + '</small><b aria-hidden="true"></b><span>' + u + '</span>' +
+      '<em>' + T.yours + ': ' + nf(g, 3) + u + '</em><i>' + T.skip + '</i></button>';
+    var btn = box.querySelector('.smd-sus'), z = btn.querySelector('b');
+    function ende() { if (fertig) return; fertig = true; clearTimeout(netz); reveal(q, g, true); }
+    var netz = setTimeout(ende, 2600);
+    btn.addEventListener('click', ende);
+    btn.focus({ preventScroll: true });
+    requestAnimationFrame(function s(t) {
+      if (fertig) return;
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / 1700), v = start * Math.pow(q.a / start, 1 - Math.pow(1 - p, 4));
+      z.textContent = nf(p < 1 ? v : q.a, p < 1 && v >= 100 ? 0 : q.dec);
+      z.style.transform = 'scale(' + (1 + 0.04 * Math.sin(p * Math.PI * 10) * (1 - p)).toFixed(3) + ')';
+      if (p < 1) requestAnimationFrame(s); else setTimeout(ende, 350);
+    });
+  }
+
+  function hoch(el, ziel, dauer) {
+    var t0 = null;
+    el.textContent = '0';
+    requestAnimationFrame(function s(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dauer);
+      el.textContent = nf(Math.round(ziel * (1 - Math.pow(1 - p, 3))), 0);
+      if (p < 1) requestAnimationFrame(s);
+    });
+    setTimeout(function () { el.textContent = nf(ziel, 0); }, dauer + 400);
+  }
+
+  function reveal(q, g, spannend) {
     var p = points(g, q.a), dev = (g - q.a) / q.a * 100;
     total += p;
     results.push({ q: q, g: g, p: p });
@@ -133,6 +167,10 @@
       '<button type="button" class="smd-next">' + (idx < 4 ? T.next : T.last) + '</button></div>';
     var btn = box.querySelector('.smd-next');
     btn.focus({ preventScroll: true });
+    if (spannend) {
+      hoch(box.querySelector('.smd-pts b'), p, 800);
+      if (Math.abs(dev) < 1 && window.paKonfetti) window.paKonfetti(box);
+    }
     btn.addEventListener('click', function () { idx++; if (idx < 5) ask(); else end(); });
   }
 
@@ -171,6 +209,11 @@
     '.smd button,.smd .smd-app{border:0;border-radius:14px;padding:14px 22px;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;cursor:pointer;text-decoration:none;' +
     'background:linear-gradient(90deg,var(--accent),var(--accent-2,var(--accent)));color:var(--on-accent,#1A1300)}' +
     '.smd button:focus-visible,.smd .smd-app:focus-visible{outline:2px solid var(--text);outline-offset:2px}' +
+    '.smd .smd-sus{display:block;width:100%;padding:24px 20px 18px;text-align:center;background:var(--bg);color:var(--text);border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);border-radius:18px}' +
+    '.smd-sus small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}' +
+    '.smd-sus b{display:block;min-height:1.15em;margin:12px 0 2px;font-size:clamp(34px,8vw,56px);line-height:1.15;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}' +
+    '.smd-sus span{color:var(--text-2);font-size:18px}.smd-sus em{display:block;margin-top:14px;font-style:normal;font-weight:600;font-size:15px;color:var(--text-2)}' +
+    '.smd-sus i{display:block;margin-top:8px;font-style:normal;font-weight:500;font-size:13px;color:var(--text-2)}' +
     '.smd-err{min-height:1.3em;margin:10px 0 0;color:#FF8A7A;font-size:14px}' +
     '.smd-pts{display:flex;align-items:baseline;gap:8px;color:var(--text-2);font-weight:600}' +
     '.smd-pts b{font-size:48px;line-height:1;color:var(--accent);letter-spacing:-.02em}' +

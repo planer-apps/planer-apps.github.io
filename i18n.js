@@ -375,6 +375,10 @@ window.PA_EN = {
 
   "✓ Gesendet": "✓ Sent",
 
+  "Scroll dich durch": "Scroll through",
+  "Scroll einfach weiter. Das Handy zeigt dir immer den passenden Bereich.": "Just keep scrolling. The phone always shows the matching screen.",
+  "Nach oben": "Back to top",
+
   "Seite nicht gefunden | Planer-Apps": "Page not found | Planer-Apps",
   "Diese Seite gibt es nicht. Hier geht es zurück zu allen Planer-Apps.": "This page doesn’t exist. Here’s the way back to all Planer apps.",
   "Diese Seite gibt es nicht.": "This page doesn’t exist.",

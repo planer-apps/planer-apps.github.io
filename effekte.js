@@ -34,8 +34,11 @@
     }
     function los() { if (!laeuft) { laeuft = true; requestAnimationFrame(schritt); } }
     hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      zx = (e.clientX - r.left) / r.width - .5; zy = Math.max(-.5, Math.min(.5, (e.clientY - r.top) / r.height - .5));
+      var handy = hero.querySelector('.slide.on .fan') || hero.querySelector(':scope > .phone');
+      if (handy) {
+        var r = handy.getBoundingClientRect(), bz = handy.classList.contains('fan') ? 256 : handy.offsetWidth;
+        zx = .5 * Math.tanh((e.clientX - r.left - r.width / 2) / (bz * .6)); zy = .5 * Math.tanh((e.clientY - r.top - r.height / 2) / (r.height * .6));
+      }
       var q = ebene.getBoundingClientRect(); lx = e.clientX - q.left; ly = e.clientY - q.top;
       if (!drin) { drin = true; sx = lx; sy = ly; spot.classList.add('an'); }
       var folie = hero.querySelector('.slide.on');
@@ -61,7 +64,7 @@
           if (t0 === null) t0 = t;
           var p = Math.min(1, (t - t0) / dauer), e = 1 - Math.pow(1 - p, 4);
           setze(Math.round(start + (ziel - start) * e));
-          if (p < 1) requestAnimationFrame(s); else { el.textContent = text; el.style.display = 'inline-block'; el.classList.add('fx-fertig'); }
+          if (p < 1) requestAnimationFrame(s); else { el.textContent = text; el.classList.add('fx-fertig'); }
         });
         setTimeout(function () { el.textContent = text; }, dauer + 1500);
       }, { threshold: .6 });
@@ -70,12 +73,13 @@
 
   function story() {
     var tour = document.querySelector('.tour');
-    if (!tour || sm) return;
+    if (!tour) return;
     var punkte = $$('.tour-item', tour), liste = tour.querySelector('.tour-list'), handy = tour.querySelector('.phone'), bild = handy.querySelector('img'), akt = -1;
     var h = tour.parentNode.querySelector('h2'), sub = tour.parentNode.querySelector('p.sub');
-    if (h) h.textContent = T('Scroll dich durch');
-    if (sub) sub.textContent = T('Scroll einfach weiter. Das Handy zeigt dir immer den passenden Bereich.');
+    if (h) h.textContent = en ? 'Scroll through' : 'Scroll dich durch';
+    if (sub) sub.textContent = en ? 'Just keep scrolling. The phone always shows the matching screen.' : 'Scroll einfach weiter. Das Handy zeigt dir immer den passenden Bereich.';
     tour.classList.add('fx-tour');
+    var halter = document.createElement('div'); halter.className = 'fx-halter'; tour.appendChild(halter); halter.appendChild(handy);
     var linie = document.createElement('div'); linie.className = 'fx-linie'; liste.appendChild(linie);
     var stapel = document.createElement('div'); stapel.className = 'fx-stapel'; stapel.setAttribute('aria-hidden', 'true');
     var bilder = punkte.map(function (p, i) {
@@ -83,7 +87,10 @@
       stapel.appendChild(b); return b;
     });
     handy.appendChild(stapel);
-    sichtbar(tour, function (da) { if (da) punkte.forEach(function (p, i) { if (!bilder[i].getAttribute('src')) bilder[i].src = p.getAttribute('data-img'); }); }, { rootMargin: '900px 0px' });
+    sichtbar(tour, function (da) { if (da) punkte.forEach(function (p, i) {
+      if (!bilder[i].getAttribute('src')) bilder[i].src = p.getAttribute('data-img');
+      if (bilder[i].decode) bilder[i].decode().catch(function () {});
+    }); }, { rootMargin: '900px 0px' });
     function pruefe() {
       var r = liste.getBoundingClientRect();
       if (r.bottom < -200 || r.top > innerHeight + 200) return;
@@ -340,7 +347,7 @@
     var d = document.createElement('div'); d.className = 'fx-test'; d.setAttribute('lang', 'de');
     d.innerHTML = '<div class="kopf"><span>Effekte testen</span><button type="button" class="klein">Kleiner</button><button type="button" class="weg">Beenden</button></div>' +
       '<p>Gilt nur in deinem Browser. Besucher sehen weder dieses Fenster noch deine Änderungen.' + (fx.ruhig ? ' <b>Achtung: Dein Gerät hat „Bewegung reduzieren“ an, deshalb sind alle Effekte aus.</b>' : '') + '</p>';
-    var eigene = {}; try { eigene = JSON.parse(localStorage.getItem('pa_fx') || '{}') || {}; } catch (e) {}
+    var eigene = {}; try { eigene = JSON.parse(localStorage.getItem('pa_fx2') || '{}') || {}; } catch (e) {}
     function geh(sel) { var z = document.querySelector(sel); if (z) scrollTo({ top: Math.max(0, z.getBoundingClientRect().top + scrollY - 130), behavior: 'auto' }); }
     L.forEach(function (l, i) {
       var r = document.createElement('div'); r.className = 'r';
@@ -351,7 +358,7 @@
       s.addEventListener('click', function () {
         eigene[l[0]] = s.getAttribute('aria-checked') !== 'true';
         s.setAttribute('aria-checked', String(eigene[l[0]]));
-        try { localStorage.setItem('pa_fx', JSON.stringify(eigene)); } catch (e) {}
+        try { localStorage.setItem('pa_fx2', JSON.stringify(eigene)); } catch (e) {}
         setTimeout(function () { location.reload(); }, 280);
       });
       d.appendChild(r);
@@ -360,7 +367,7 @@
     function zeig() { d.classList.toggle('zu', zu); kl.textContent = zu ? 'Größer' : 'Kleiner'; }
     kl.addEventListener('click', function () { zu = !zu; try { sessionStorage.setItem('pa_fx_zu', zu ? '1' : '0'); } catch (e) {} zeig(); }); zeig();
     d.querySelector('.weg').addEventListener('click', function () {
-      try { sessionStorage.removeItem('pa_fx_test'); localStorage.removeItem('pa_fx'); } catch (e) {}
+      try { sessionStorage.removeItem('pa_fx_test'); localStorage.removeItem('pa_fx2'); } catch (e) {}
       location.href = location.href.split(/[?#]/)[0];
     });
     document.body.appendChild(d);

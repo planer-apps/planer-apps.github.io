@@ -1,7 +1,7 @@
 (function () {
   var AN = {
     licht: true,
-    zaehler: true,
+    zaehler: false,
     story: true,
     karten: true,
     roller: true,
@@ -12,7 +12,7 @@
     woerter: true       // 10 Überschriften Wort für Wort
   };
   var root = document.documentElement, eigene = {};
-  try { eigene = JSON.parse(localStorage.getItem('pa_fx') || '{}') || {}; } catch (e) {}
+  try { eigene = JSON.parse(localStorage.getItem('pa_fx2') || '{}') || {}; } catch (e) {}
   var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.paFx = {
     ruhig: ruhig,

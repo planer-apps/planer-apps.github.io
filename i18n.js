@@ -375,9 +375,16 @@ window.PA_EN = {
 
   "✓ Gesendet": "✓ Sent",
 
-  "Scroll dich durch": "Scroll through",
-  "Scroll einfach weiter. Das Handy zeigt dir immer den passenden Bereich.": "Just keep scrolling. The phone always shows the matching screen.",
   "Nach oben": "Back to top",
+  "Dazu dein Ausbildungsfortschritt in Prozent, dein Notenschnitt und offene Aufgaben zum Abhaken. Welche Bereiche du siehst, legst du selbst fest.": "Plus your training progress in percent, your grade average and open tasks to tick off. You decide which sections you see.",
+  "Als Monat, Woche oder Tag. Auf Wunsch landen deine Termine auch im Kalender deines Handys.": "By month, week or day. If you like, your events also appear in your phone’s calendar.",
+  "Auch mit A/B-Wochen. Deine Fächer nutzt du gleich weiter: bei den Noten und als Vorschlag im Berichtsheft.": "With A/B weeks too. Your subjects are reused for your grades and as suggestions in the report book.",
+  "Ist der Termin vorbei, denkt die App auch an die Note, die noch fehlt.": "Once the date has passed, the app also remembers the grade that’s still missing.",
+  "Als Note oder in Punkten von 0 bis 15, jeweils halb, einfach oder doppelt gewichtet. Ein Diagramm zeigt deinen Verlauf.": "As a grade or in points from 0 to 15, each weighted half, single or double. A chart shows how you’re doing over time.",
+  "Vorschläge zum Antippen sparen Tipparbeit. Einträge vom letzten Arbeitstag übernimmst du mit einem Tipp.": "Suggestions to tap save you typing. Copy entries from your last working day with a single tap.",
+  "Pausen werden automatisch abgezogen. Feiertage, Urlaub und Krankheit senken dein Soll von selbst.": "Breaks are deducted automatically. Public holidays, vacation and sick days lower your target hours by themselves.",
+  "Fällt ein Schultag auf einen Feiertag oder in die Ferien, lässt die App ihn einfach weg.": "If a school day falls on a public holiday or in the school holidays, the app simply leaves it out.",
+  "Karten, die du kannst, kommen in immer größeren Abständen wieder. Viele Karten auf einmal importierst du aus einer Textdatei.": "Cards you know come back at longer and longer intervals. Import many cards at once from a text file.",
 
   "Seite nicht gefunden | Planer-Apps": "Page not found | Planer-Apps",
   "Diese Seite gibt es nicht. Hier geht es zurück zu allen Planer-Apps.": "This page doesn’t exist. Here’s the way back to all Planer apps.",

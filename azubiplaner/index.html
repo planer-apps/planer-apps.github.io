@@ -63,9 +63,16 @@
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cta { background: var(--teal-bright); color: var(--navy); } }
     .cta-note { display: block; margin-top: 10px; font-size: 14px; color: var(--text-2); }
     
-    .phone { width: min(330px, 80vw); margin: 0 auto; }
-    .phone img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1920; border-radius: 24px; background: var(--muted);
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 34px 70px -24px rgba(0, 0, 0, .7), 0 0 80px -24px color-mix(in srgb, var(--accent) 45%, transparent); }
+    .phone { position: relative; width: min(320px, 78vw); margin: 0 auto; border-radius: 48px; padding: 12px;
+      background: linear-gradient(145deg, #6B778A 0%, #2B3445 20%, #161C27 50%, #2B3445 80%, #5A6679 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 0 0 4px #0A0E15, 0 0 0 1px rgba(0, 0, 0, .35),
+        0 34px 70px -24px rgba(0, 0, 0, .7), 0 0 80px -20px color-mix(in srgb, var(--accent) 50%, transparent); }
+    .phone::before { content: ""; position: absolute; z-index: 2; top: 21px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+      background: radial-gradient(circle, #1C2638 0 22%, #05070B 32%); box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .55); }
+    .phone::after { content: ""; position: absolute; right: -3px; top: 22%; width: 4px; height: 70px; border-radius: 0 4px 4px 0;
+      background: linear-gradient(90deg, #3A4455, #7A879B); box-shadow: 0 90px 0 0 #5A6679; }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 37px; aspect-ratio: 1080 / 2340; object-fit: cover; background: var(--muted);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .6); }
     
     .play { display: inline-block; border-radius: 12px; transition: transform .15s; }
     .play:hover { transform: translateY(-2px); }
@@ -82,6 +89,7 @@
     .tour-item { text-align: left; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 16px; padding: 16px 18px; font: inherit; cursor: pointer; transition: border-color .15s, transform .15s; }
     .tour-item strong { display: block; font-size: 18px; }
     .tour-item span { color: var(--text-2); font-size: 15px; }
+    .tour-item small { display: block; margin-top: 6px; color: var(--text-2); font-size: 14px; opacity: .85; }
     .tour-item[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
     .tour-item:hover { transform: translateY(-1px); }
     @media (max-width: 860px) { .tour { grid-template-columns: 1fr; } .tour .phone { order: -1; } }
@@ -114,8 +122,8 @@
     footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--text-2); font-size: 14px; }
   </style>
   <link rel="stylesheet" href="../site.css?v=46820f2c">
-  <link rel="stylesheet" href="../effekte.css?v=3f4b02a2">
-  <script src="../effekte-schalter.js?v=e1a7eafd"></script>
+  <link rel="stylesheet" href="../effekte.css?v=f9b2d9c0">
+  <script src="../effekte-schalter.js?v=8f8c0ea5"></script>
   <script>(function(){var d=document.documentElement,c="",l;try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}var p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
 </head>
 <body>
@@ -149,9 +157,9 @@
   <div class="wrap">
     <a class="brand" href="#"><img src="img/icon.png" alt="">AzubiPlaner</a>
     <nav class="links">
-      <a href="#vorschau">Vorschau</a>
       <a href="#funktionen">Funktionen</a>
       <a href="#datenschutz">Daten</a>
+      <a href="#vorschau">Vorschau</a>
       <a href="#fragen">Fragen</a>
       <a href="#download">Download</a>
     </nav>
@@ -172,27 +180,8 @@
       <a class="play" href="https://play.google.com/store/apps/details?id=de.azubiplaner.app" target="_blank" rel="noopener"><img src="img/google-play-de.png" data-en-src="img/google-play-en.png" alt="Jetzt bei Google Play" width="646" height="192"></a>
       <span class="cta-note">Kostenlos und ohne Werbung. Für Android, zurzeit nur in Deutschland. iPhone und eine Web-Version sind geplant.</span>
     </div>
-    <div class="phone"><img id="heroShot" src="img/01_startseite_dunkel.jpg" alt="Startseite des AzubiPlaners mit dem heutigen Tag, Prüfungs-Countdown und nächster Klausur" width="720" height="1280"></div>
+    <div class="phone"><img id="heroShot" src="img/app_heute_dunkel.jpg" alt="Startseite des AzubiPlaners mit dem heutigen Tag, Prüfungs-Countdown und nächster Klausur" width="720" height="1560"></div>
   </div>
-
-  <section id="vorschau">
-    <h2>Klick dich durch</h2>
-    <p class="sub">So sieht der AzubiPlaner aus. Wähl links einen Bereich aus.</p>
-    <div class="tour">
-      <div class="tour-list" role="tablist" aria-label="Bereiche der App">
-        <button class="tour-item" role="tab" aria-selected="true" data-img="img/01_startseite_hell.jpg"><strong>Heute</strong><span>Was heute ansteht: Schule oder Arbeit, Aufgaben, nächste Klausur.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/04_kalender_dunkel.jpg"><strong>Kalender</strong><span>Feiertage und Schulferien sind schon drin. Berufsschule fällt in den Ferien automatisch aus.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/09_stundenplan_hell.jpg"><strong>Stundenplan</strong><span>Mit deinen Stundenzeiten: Einzelstunden (45 Minuten) oder Blöcke (90 Minuten).</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/08_pruefungen_dunkel.jpg"><strong>Klausuren &amp; Prüfungen</strong><span>Mit Countdown, Lernzielen und Erinnerungen vorher.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/07_fach_wunschnote_hell.jpg"><strong>Noten</strong><span>Schnitt, Tendenz und welche Note du für deine Wunschnote noch brauchst.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/02_berichtsheft_dunkel.jpg"><strong>Berichtsheft</strong><span>Woche für Woche ausfüllen und als PDF abgeben.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/10_zeitkonto_hell.jpg"><strong>Zeitkonto &amp; Urlaub</strong><span>Überstunden und Urlaubstage immer im Blick.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/16_plan_assistent_dunkel.jpg"><strong>Plan-Assistent</strong><span>Schule und Arbeit im Wechsel, Blockunterricht oder Urlaub. Gleich für mehrere Wochen auf einmal.</span></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/14_lernkarten_hell.jpg"><strong>Lernkarten</strong><span>Wiederhol, was dir schwerfällt. Die Lern-Serie hält dich dran.</span></button>
-      </div>
-      <div class="phone"><img id="tourShot" src="img/01_startseite_hell.jpg" alt="Vorschau des gewählten Bereichs" width="720" height="1280"></div>
-    </div>
-  </section>
 
   <section id="funktionen">
     <h2>Alles, was im Azubi-Alltag zählt</h2>
@@ -227,7 +216,7 @@
   </section>
 
   <section id="datenschutz" class="split">
-    <div class="phone"><img src="img/17_bundesland_karte_hell.jpg" alt="Auswahl des Bundeslands auf einer Deutschlandkarte" width="720" height="1280" loading="lazy"></div>
+    <div class="phone"><img src="img/app_bundesland_hell.jpg" alt="Auswahl des Bundeslands auf einer Deutschlandkarte" width="720" height="1560" loading="lazy"></div>
     <div>
       <h2>Deine Daten, deine Wahl</h2>
       <p class="sub">Beim ersten Start legst du fest, wo deine Daten liegen. Ändern kannst du das jederzeit.</p>
@@ -237,6 +226,25 @@
         <li><strong>Automatische Sicherung</strong> in eine Datei deiner Wahl, z. B. in deinem Cloud-Speicher.</li>
         <li>Keine Werbung, kein Verkauf von Daten.</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="vorschau">
+    <h2>Klick dich durch</h2>
+    <p class="sub">So sieht der AzubiPlaner aus. Wähl links einen Bereich aus.</p>
+    <div class="tour">
+      <div class="tour-list" role="tablist" aria-label="Bereiche der App">
+        <button class="tour-item" role="tab" aria-selected="true" data-img="img/app_heute_hell.jpg"><strong>Heute</strong><span>Was heute ansteht: Schule oder Arbeit, Aufgaben, nächste Klausur.</span><small>Dazu dein Ausbildungsfortschritt in Prozent, dein Notenschnitt und offene Aufgaben zum Abhaken. Welche Bereiche du siehst, legst du selbst fest.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/app_kalender_dunkel.jpg"><strong>Kalender</strong><span>Feiertage und Schulferien sind schon drin. Berufsschule fällt in den Ferien automatisch aus.</span><small>Als Monat, Woche oder Tag. Auf Wunsch landen deine Termine auch im Kalender deines Handys.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/app_stundenplan_hell.jpg"><strong>Stundenplan</strong><span>Mit deinen Stundenzeiten: Einzelstunden (45 Minuten) oder Blöcke (90 Minuten).</span><small>Auch mit A/B-Wochen. Deine Fächer nutzt du gleich weiter: bei den Noten und als Vorschlag im Berichtsheft.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/app_klausuren_dunkel.jpg"><strong>Klausuren &amp; Prüfungen</strong><span>Mit Countdown, Lernzielen und Erinnerungen vorher.</span><small>Ist der Termin vorbei, denkt die App auch an die Note, die noch fehlt.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/app_wunschnote_hell.jpg"><strong>Noten</strong><span>Schnitt, Tendenz und welche Note du für deine Wunschnote noch brauchst.</span><small>Als Note oder in Punkten von 0 bis 15, jeweils halb, einfach oder doppelt gewichtet. Ein Diagramm zeigt deinen Verlauf.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/app_berichtsheft_dunkel.jpg"><strong>Berichtsheft</strong><span>Woche für Woche ausfüllen und als PDF abgeben.</span><small>Vorschläge zum Antippen sparen Tipparbeit. Einträge vom letzten Arbeitstag übernimmst du mit einem Tipp.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/app_zeitkonto_hell.jpg"><strong>Zeitkonto &amp; Urlaub</strong><span>Überstunden und Urlaubstage immer im Blick.</span><small>Pausen werden automatisch abgezogen. Feiertage, Urlaub und Krankheit senken dein Soll von selbst.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/app_plan_assistent_dunkel.jpg"><strong>Plan-Assistent</strong><span>Schule und Arbeit im Wechsel, Blockunterricht oder Urlaub. Gleich für mehrere Wochen auf einmal.</span><small>Fällt ein Schultag auf einen Feiertag oder in die Ferien, lässt die App ihn einfach weg.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/app_lernkarten_hell.jpg"><strong>Lernkarten</strong><span>Wiederhol, was dir schwerfällt. Die Lern-Serie hält dich dran.</span><small>Karten, die du kannst, kommen in immer größeren Abständen wieder. Viele Karten auf einmal importierst du aus einer Textdatei.</small></button>
+      </div>
+      <div class="phone"><img id="tourShot" src="img/app_heute_hell.jpg" alt="Vorschau des gewählten Bereichs" width="720" height="1560"></div>
     </div>
   </section>
 
@@ -273,8 +281,8 @@
     shot.alt = 'Vorschau: ' + b.querySelector('strong').textContent;
   }));
 </script>
-<script src="../i18n.js?v=07a10c43" defer></script>
+<script src="../i18n.js?v=5b3e6f72" defer></script>
 <script src="../site.js?v=f7de5fd3" defer></script>
-<script src="../effekte.js?v=d2efd7a3" defer></script>
+<script src="../effekte.js?v=ac56670a" defer></script>
 </body>
 </html>

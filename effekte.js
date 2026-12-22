@@ -17,8 +17,22 @@
     return function () { if (wartet) return; wartet = true; requestAnimationFrame(function () { wartet = false; f(); }); };
   }
 
+  function dicke() {
+    $$('.fan .ph', hero).concat($$(':scope > .phone', hero)).forEach(function (h) {
+      var teil = document.createDocumentFragment();
+      [50, 74, 94, 100, 90, 74, 52, 28].forEach(function (hell, i) {
+        var e = document.createElement('i');
+        e.className = 'fx-dick' + (i === 7 ? ' hinten' : ''); e.setAttribute('aria-hidden', 'true');
+        e.style.setProperty('--e', i + 1); e.style.setProperty('--m', hell + '%');
+        teil.insertBefore(e, teil.firstChild);
+      });
+      h.insertBefore(teil, h.firstChild);
+    });
+  }
   function licht() {
-    if (!hero || !maus) return;
+    if (!hero) return;
+    dicke();
+    if (!maus) return;
     var handys = $$('.fan', hero).concat($$(':scope > .phone', hero)), spot = document.createElement('div');
     spot.className = 'fx-spot'; spot.setAttribute('aria-hidden', 'true');
     var ebene = document.createElement('div'), wirt = hero.querySelector('.slides') ? hero : document.body;

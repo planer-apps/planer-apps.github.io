@@ -5,18 +5,32 @@
   background: radial-gradient(circle, color-mix(in srgb, var(--fx-c, #2CC9B0) 34%, transparent), color-mix(in srgb, var(--fx-c, #2CC9B0) 10%, transparent) 40%, transparent 68%); }
 .fx-spot.an { opacity: 1; }
 .fx-licht .hero > .wrap, .fx-licht .slide > .wrap, .fx-licht main > .hero { perspective: 1300px; }
+
+@media (min-width: 921px) { .fx-licht .hero > .wrap, .fx-licht .slide > .wrap, .fx-licht main > .hero { perspective-origin: 76% 50%; }
+  .fx-licht .hero .fan .chip.one { left: 3%; } }   
 .fx-licht .hero .fan { perspective: none; transform-style: preserve-3d; }
 .fx-licht .hero .fan .ph.c { translate: 0 0 70px; }
 .fx-licht .hero .fan .chip { translate: 0 0 130px; }
 .fx-licht main > .hero { position: relative; }
 .fx-licht main > .hero .phone { transform-style: preserve-3d; }
 
+.fx-licht .hero .fan .ph { transform-style: preserve-3d; }
+.fx-licht .hero .fan .ph, .fx-licht main > .hero .phone { --metall: #A7B3C4; --kante: #1B2230; --schritt: -3px; }
+.fx-licht.pa-sm main > .hero .phone { --metall: #A9A4CC; --kante: #1A1733; }
+.fx-licht .hero .fx-dick { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; transform: translateZ(calc(var(--e) * var(--schritt)));
+  background: color-mix(in srgb, var(--metall) var(--m), var(--kante)); }
+.fx-licht .hero .fan .ph { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 0 0 3px #0A0E15; }
+.fx-licht .hero .fan .fx-dick.hinten { box-shadow: 0 40px 80px -24px rgba(0, 0, 0, .8); }
+.fx-licht main > .hero .phone { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 0 0 4px #0A0E15; }
+.fx-licht main > .hero .fx-dick.hinten { box-shadow: 0 34px 70px -24px rgba(0, 0, 0, .7), 0 0 80px -20px color-mix(in srgb, var(--violet, var(--accent)) 50%, transparent); }
+.fx-licht .hero .fan .ph::after, .fx-licht main > .hero .phone::after { translate: 0 0 calc(var(--schritt) * 4); }
+.fx-licht main > .hero .phone::before, .fx-licht .hero .fan .ph::before { translate: 0 0 1px; }
+@media (max-width: 520px) { .fx-licht .hero .fan .ph { --schritt: -2.2px; } }
+
 @media (max-resolution: 1.9dppx) {
-  .fx-licht .hero .fan .ph { transform-style: preserve-3d; }
   .fx-licht main > .hero .phone img, .fx-licht .hero .fan .ph img { width: 200%; max-width: none; height: auto; margin: 0 -100% -216.667% 0; transform: scale(.5); transform-origin: 0 0; will-change: transform;
     border-radius: 12.5% / 5.77%; box-shadow: 0 0 0 2px rgba(0, 0, 0, .6); }
   .fx-licht .hero .fan .ph img { border-radius: 13.8% / 6.37%; }
-  .fx-licht main > .hero .phone::before, .fx-licht .hero .fan .ph::before { translate: 0 0 1px; }
 }
 @media (hover: none) {
   .fx-licht .slide.on .fan, .fx-licht main > .hero .phone { animation: fx-wiegen 9s ease-in-out infinite; }

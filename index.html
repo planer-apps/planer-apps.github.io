@@ -16,8 +16,8 @@
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="img/azubiplaner.png">
-  <link rel="stylesheet" href="site.css?v=46820f2c">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css?v=2b12b09b">
   
   <style>
     :root {
@@ -67,8 +67,8 @@
     .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border-radius: 999px; font-size: 14px; font-weight: 600;
       background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); color: #CFE9E4; margin-bottom: 22px; }
     .pill b { background: var(--hc); color: #0E1A2B; border-radius: 999px; padding: 3px 9px; font-size: 12px; }
-    .hero h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -.035em; margin: 0 0 20px; }
-    .hero h1 .grad { background: linear-gradient(100deg, var(--hc) 10%, var(--hc2) 45%, var(--hc3) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero h1, .hero h2 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -.035em; margin: 0 0 20px; }
+    .hero .grad { background: linear-gradient(100deg, var(--hc) 10%, var(--hc2) 45%, var(--hc3) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
     .slides { display: grid; touch-action: pan-y; }
     .slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(60px);
@@ -91,22 +91,25 @@
     .harr:hover { background: var(--dot, #2CC9B0); border-color: transparent; color: #0B1524; }
     .harr:active { transform: scale(.92); }
     .harr:focus-visible, .hdots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-    .hdots { display: flex; align-items: center; gap: 8px; }
-    .hdots button { position: relative; overflow: hidden; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; cursor: pointer;
-      background: rgba(255, 255, 255, .3); transition: width .35s ease, background .2s; }
-    .hdots button:hover { background: rgba(255, 255, 255, .55); }
-    .hdots button.on { width: 40px; background: rgba(255, 255, 255, .18); }
-    .hdots button.on::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--dot, #2CC9B0); transform-origin: left; animation: hfill var(--dur, 7s) linear forwards; }
+    
+    .hdots { display: flex; align-items: center; }
+    .hdots button { position: relative; width: 24px; height: 44px; padding: 0; border: 0; border-radius: 12px; cursor: pointer; background: none; transition: width .35s ease; }
+    .hdots button::before, .hdots button.on::after { content: ""; position: absolute; left: 8px; right: 8px; top: 18px; height: 8px; border-radius: 99px; }
+    .hdots button::before { background: rgba(255, 255, 255, .3); transition: background .2s; }
+    .hdots button:hover::before { background: rgba(255, 255, 255, .55); }
+    .hdots button.on { width: 56px; }
+    .hdots button.on::before { background: rgba(255, 255, 255, .18); }
+    .hdots button.on::after { background: var(--dot, #2CC9B0); animation: hfill var(--dur, 7s) linear forwards; }
     .hero.paused .hdots button.on::after { animation-play-state: paused; }
     .hero.still .hdots button.on::after { animation: none; }
     
     .hpause { width: 36px; height: 36px; margin-left: 4px; }
     .hpause svg { width: 16px; height: 16px; }
     .hpause .i-play { fill: currentColor; display: none; }
-    .hpause.play .i-play { display: block; } .hpause.play .i-pause { display: none; }
-    .hpause.play { background: var(--dot, #2CC9B0); border-color: transparent; color: #0B1524; }
+    .hpause.angehalten .i-play { display: block; } .hpause.angehalten .i-pause { display: none; }
+    .hpause.angehalten { background: var(--dot, #2CC9B0); border-color: transparent; color: #0B1524; }
     .hero.still .hpause { display: none; }
-    @keyframes hfill { from { transform: scaleX(0); } }
+    @keyframes hfill { from { clip-path: inset(0 100% 0 0 round 99px); } to { clip-path: inset(0 0 0 0 round 99px); } }
     .hero p.sub { font-size: 20px; color: #B7C3D3; margin: 0 0 30px; max-width: 30em; }
     .btns { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 14px; padding: 15px 22px; font-weight: 700; text-decoration: none; transition: transform .15s, box-shadow .15s, background .15s; }
@@ -124,7 +127,7 @@
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 0 0 3px #0A0E15, 0 40px 80px -24px rgba(0, 0, 0, .8);
       transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
     
-    .ph::before { content: ""; position: absolute; z-index: 2; top: 18px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+    .ph::before { content: ""; position: absolute; z-index: 2; left: 50%; border-radius: 50%; 
       background: radial-gradient(circle, #1C2638 0 22%, #05070B 32%); box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .55); }
     .ph::after { content: ""; position: absolute; right: -3px; top: 22%; width: 3px; height: 56px; border-radius: 0 3px 3px 0;
       background: linear-gradient(90deg, #3A4455, #7A879B); box-shadow: 0 74px 0 0 #5A6679; }
@@ -151,19 +154,20 @@
     .play img { display: block; height: 54px; width: auto; }
     .hero-fade { position: absolute; left: 0; right: 0; bottom: -1px; height: 90px; background: linear-gradient(transparent, var(--bg)); z-index: 1; pointer-events: none; }
 
+    @media (min-width: 921px) and (max-width: 1300px) { .chip.two { right: 56px; } }   
     @media (max-width: 920px) {
       .hero .wrap { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 100px; }
       .hnav { bottom: 40px; }
-      .fan { height: 470px; }
+      .fan { height: 470px; width: 88%; max-width: 560px; margin-inline: auto; }
+      .chip.one { left: 0; } .chip.two { right: 0; }   
       .ph { width: 196px; } .ph.c { width: 214px; }
     }
     @media (max-width: 520px) {
-      .fan { height: 400px; }
+      .fan { height: 400px; width: 100%; }
       .ph { width: 160px; border-radius: 30px; padding: 7px; } .ph img { border-radius: 24px; } .ph.c { width: 180px; }
-      .ph::before { top: 14px; width: 8px; height: 8px; margin-left: -4px; }
       .play img { height: 48px; }
       .chip { font-size: 12px; padding: 8px 10px; } .chip i { width: 24px; height: 24px; font-size: 13px; }
-      .chip.one { left: 0; } .chip.two { right: 0; }
+      .chip.one { left: 10px; } .chip.two { right: 16px; } .chip.three { left: 18px; }
     }
 
     .stats { position: relative; z-index: 2; margin-top: -30px; }
@@ -194,29 +198,32 @@
     .app .go { margin-top: auto; align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; font-weight: 800; text-decoration: none;
       color: var(--text); background: var(--muted); padding: 13px 20px; border-radius: 14px; transition: gap .2s, background .2s; }
     .app .go:hover { gap: 16px; background: color-mix(in srgb, var(--c) 22%, var(--muted)); }
+    .app .go.still, .app .go.still:hover { gap: 10px; background: none; border: 1px dashed var(--border); color: var(--text-2); cursor: default; }
     .app .go-row { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .app .go-row .go { margin-top: 0; }
     .app .store-note { margin: 12px 0 0; color: var(--text-2); font-size: 14px; }
-    .app .stage { position: relative; min-height: 440px; overflow: hidden; background: radial-gradient(120% 90% at 30% 10%, color-mix(in srgb, var(--c) 55%, #0B1524), #0B1524 70%); }
+    .app .stage { position: relative; min-height: 500px; overflow: hidden; background: radial-gradient(120% 90% at 30% 10%, color-mix(in srgb, var(--c) 55%, #0B1524), #0B1524 70%); }
     .app .stage .ph { width: 220px; }
     .app .stage .ph.s1 { transform: translate(-82%, -38%) rotate(-6deg); }
-    .app .stage .ph.s2 { transform: translate(-14%, -54%) rotate(5deg); z-index: 2; }
+    .app .stage .ph.s2 { transform: translate(-14%, -50%) rotate(5deg); z-index: 2; }
     .app:hover .stage .ph.s1 { transform: translate(-86%, -40%) rotate(-8deg); }
-    .app:hover .stage .ph.s2 { transform: translate(-10%, -57%) rotate(7deg); }
+    .app:hover .stage .ph.s2 { transform: translate(-10%, -52%) rotate(7deg); }
     .app.blue { --c: var(--blue); }
     .app.gold { --c: var(--amber); }
     @media (max-width: 900px) {
       .app { grid-template-columns: 1fr; } .app.flip .info { order: 0; }
-      .app .info { padding: 30px 24px 28px; } .app .stage { min-height: 380px; }
+      .app .info { padding: 30px 24px 28px; } .app .stage { min-height: 416px; }
       .app .stage .ph { width: 180px; }
     }
     @media (max-width: 440px) { .feats { grid-template-columns: 1fr; } }
+    .app .info, .app .top > div { min-width: 0; }
+    @media (max-width: 360px) { .app .info { padding: 26px 18px 24px; } .app h3 { font-size: 25px; } .app .top img { width: 50px; height: 50px; } }
 
     .app p.langs { margin: -8px 0 24px; color: var(--text-2); font-size: 14px; line-height: 1.5; }
     .app p.langs b { color: var(--text); }
     .soon.sm-langs { color: #3B2C8F; background: #E7E0FF; }
     .app .stage.sm { background: radial-gradient(110% 90% at 70% 0%, #4A37B8, #241B5A 55%, #150F38); }
-    .soon { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 800; color: #B27300; background: #FFEFD2; padding: 3px 9px; border-radius: 99px; vertical-align: 6px; }
+    .soon { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 800; color: #7A4B00; background: #FFEFD2; padding: 3px 9px; border-radius: 99px; vertical-align: 6px; }
 
     .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .val-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px 22px; transition: transform .2s, border-color .2s; }
@@ -237,7 +244,7 @@
 
     footer { margin-top: 96px; border-top: 1px solid var(--border); padding: 44px 0 52px; color: var(--text-2); font-size: 15px; }
     footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
-    footer h4 { margin: 0 0 12px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
+    footer h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
     footer a { color: var(--text-2); text-decoration: none; display: block; padding: 3px 0; }
     footer a:hover { color: var(--accent); }
     footer .brand { font-weight: 800; color: var(--text); font-size: 18px; margin-bottom: 8px; }
@@ -250,9 +257,13 @@
       html { scroll-behavior: auto; }
     }
   </style>
-  <link rel="stylesheet" href="effekte.css?v=481d2bdf">
+  
+  <noscript><style>.reveal { opacity: 1; transform: none; } .hnav { display: none; }</style></noscript>
+  <link rel="stylesheet" href="effekte.css?v=15893dc7">
   <script src="effekte-schalter.js?v=2afa4f3c"></script>
-  <script>(function(){var d=document.documentElement,c="",l;try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}var p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
+  <script>(function(){var d=document.documentElement,c="",l,p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else if(/(google|bing|yandex|duckduck|apple|petal)bot|google-inspectiontool|googleother|crawler|spider|slurp/i.test(navigator.userAgent))l=p||"de";else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
+  <link rel="canonical" href="https://planer-apps.github.io/">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 </head>
 <body>
 <nav class="pa-bar" aria-label="Planer-Apps">
@@ -281,7 +292,7 @@
   </div>
 </nav>
 
-<header class="hero" id="hero" data-s="0" aria-roledescription="Karussell" aria-label="Unsere Apps">
+<header class="hero" id="hero" data-s="0" role="region" aria-roledescription="Karussell" aria-label="Unsere Apps">
   <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
   <div class="slides" id="slides">
     
@@ -302,7 +313,7 @@
           <div class="ph c"><img src="azubiplaner/img/app_heute_hell.jpg" alt=""></div>
           <div class="ph r"><img src="azubiplaner/img/app_klausuren_dunkel.jpg" alt=""></div>
           <div class="chip one"><i>✓</i><span>Berichtsheft fertig<small>als PDF exportiert</small></span></div>
-          <div class="chip two"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><span>Notenschnitt 1,8<small>Wunschnote in Reichweite</small></span></div>
+          <div class="chip two"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><span>Notenschnitt 2,0<small>Wunschnote in Reichweite</small></span></div>
           <div class="chip three"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1 2.5 2.5 2.7 4.5C12 9.5 12.3 6 12 3z"/></svg></i><span>12 Tage Lern-Serie<small>weiter so!</small></span></div>
         </div>
       </div>
@@ -312,7 +323,7 @@
       <div class="wrap">
         <div>
           <span class="pill"><b>Neu</b> Der Schätzmeister wird gerade von Google geprüft</span>
-          <h1>Wie gut kannst&nbsp;du<br><span class="grad">wirklich schätzen?</span></h1>
+          <h2>Wie gut kannst&nbsp;du<br><span class="grad">wirklich schätzen?</span></h2>
           <p class="sub">Wie hoch, wie alt, wie viele? Jeden Tag gibt es neue Fragen, und je näher du an der echten Zahl liegst, desto mehr Punkte bekommst du. Spiel allein, in der Liga oder gegen deine Freunde.</p>
           <div class="btns">
             <a class="btn primary" href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Zum Schätzmeister <span aria-hidden="true">→</span></a>
@@ -321,12 +332,12 @@
           <div class="trust"><span>Über 3.000 Fragen</span><span>Tageschallenge</span><span>12 Sprachen</span></div>
         </div>
         <div class="fan" aria-hidden="true">
-          <div class="ph l"><img src="schaetzmeister/img/light_03_frage.png" data-en-src="schaetzmeister/img/en/light_03_frage.png" alt="" loading="lazy"></div>
-          <div class="ph c"><img src="schaetzmeister/img/dark_02_start.png" data-en-src="schaetzmeister/img/en/dark_02_start.png" alt="" loading="lazy"></div>
-          <div class="ph r"><img src="schaetzmeister/img/dark_09c_liga.png" data-en-src="schaetzmeister/img/en/dark_09c_liga.png" alt="" loading="lazy"></div>
+          <div class="ph l"><img src="schaetzmeister/img/light_03_frage.jpg" data-en-src="schaetzmeister/img/en/light_03_frage.jpg" alt="" loading="lazy"></div>
+          <div class="ph c"><img src="schaetzmeister/img/dark_02_start.jpg" data-en-src="schaetzmeister/img/en/dark_02_start.jpg" alt="" loading="lazy"></div>
+          <div class="ph r"><img src="schaetzmeister/img/dark_09c_liga.jpg" data-en-src="schaetzmeister/img/en/dark_09c_liga.jpg" alt="" loading="lazy"></div>
           <div class="chip one"><i style="background:#FFF1C9"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i><span>Volltreffer!<small>1.000 Punkte</small></span></div>
           <div class="chip two"><i style="background:#E7E0FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg></i><span>Liga-Aufstieg<small>Silber → Gold</small></span></div>
-          <div class="chip three"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1 2.5 2.5 2.7 4.5C12 9.5 12.3 6 12 3z"/></svg></i><span>7 Tage Serie<small>Tageschallenge</small></span></div>
+          <div class="chip three"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1 2.5 2.5 2.7 4.5C12 9.5 12.3 6 12 3z"/></svg></i><span>8 Tage Serie<small>Tageschallenge</small></span></div>
         </div>
       </div>
     </div>
@@ -335,7 +346,7 @@
       <div class="wrap">
         <div>
           <span class="pill"><b>Bald</b> Der SchulPlaner kommt bald</span>
-          <h1>Hausaufgaben und Noten.<br><span class="grad">Endlich an einem&nbsp;Ort.</span></h1>
+          <h2>Hausaufgaben und Noten.<br><span class="grad">Endlich an einem&nbsp;Ort.</span></h2>
           <p class="sub">Der Planer für Schülerinnen und Schüler: übersichtlich, offline und ohne Konto. Bald erhältlich.</p>
           <div class="btns">
             <a class="btn primary" href="#schulplaner">Mehr erfahren <span aria-hidden="true">→</span></a>
@@ -344,12 +355,12 @@
           <div class="trust"><span>Werbefrei</span><span>Kein Tracking</span><span>Ohne Konto</span></div>
         </div>
         <div class="fan" aria-hidden="true">
-          <div class="ph l"><img src="img/schulplaner_aufgaben.png" alt="" loading="lazy"></div>
-          <div class="ph c"><img src="img/schulplaner_heute_dunkel.png" alt="" loading="lazy"></div>
-          <div class="ph r"><img src="img/schulplaner_noten.png" alt="" loading="lazy"></div>
+          <div class="ph l"><img src="img/schulplaner_aufgaben.jpg" alt="" loading="lazy"></div>
+          <div class="ph c"><img src="img/schulplaner_heute_dunkel.jpg" alt="" loading="lazy"></div>
+          <div class="ph r"><img src="img/schulplaner_noten.jpg" alt="" loading="lazy"></div>
           <div class="chip one"><i>✓</i><span>Hausaufgabe erledigt<small>Mathe, S. 42</small></span></div>
           <div class="chip two"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span>A-Woche<small>Stundenplan passt sich an</small></span></div>
-          <div class="chip three"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></i><span>Noch 9 Tage<small>bis zu den Ferien</small></span></div>
+          <div class="chip three"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></i><span>Noch 36 Tage<small>bis zu den Ferien</small></span></div>
         </div>
       </div>
     </div>
@@ -421,8 +432,8 @@
         <a class="go" href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Zum Schätzmeister</a>
       </div>
       <div class="stage sm">
-        <div class="ph s1"><img src="schaetzmeister/img/light_03_frage.png" data-en-src="schaetzmeister/img/en/light_03_frage.png" alt="Eine Schätzfrage im Schätzmeister" loading="lazy"></div>
-        <div class="ph s2"><img src="schaetzmeister/img/dark_02_start.png" data-en-src="schaetzmeister/img/en/dark_02_start.png" alt="Startseite des Schätzmeisters" loading="lazy"></div>
+        <div class="ph s1"><img src="schaetzmeister/img/light_03_frage.jpg" data-en-src="schaetzmeister/img/en/light_03_frage.jpg" alt="Eine Schätzfrage im Schätzmeister" loading="lazy"></div>
+        <div class="ph s2"><img src="schaetzmeister/img/dark_02_start.jpg" data-en-src="schaetzmeister/img/en/dark_02_start.jpg" alt="Startseite des Schätzmeisters" loading="lazy"></div>
       </div>
     </article>
 
@@ -435,11 +446,11 @@
           <li>Noten je Halbjahr</li><li>Zeugnis-Übersicht</li>
           <li>Klassenarbeiten</li><li>Ferien-Countdown</li>
         </ul>
-        <span class="go" style="cursor:default">In Arbeit, kommt nach dem AzubiPlaner</span>
+        <span class="go still">Gerade in Arbeit</span>
       </div>
       <div class="stage">
-        <div class="ph s1"><img src="img/schulplaner_noten.png" alt="Noten im SchulPlaner" loading="lazy"></div>
-        <div class="ph s2"><img src="img/schulplaner_heute.png" alt="Startseite des SchulPlaners" loading="lazy"></div>
+        <div class="ph s1"><img src="img/schulplaner_noten.jpg" alt="Noten im SchulPlaner" loading="lazy"></div>
+        <div class="ph s2"><img src="img/schulplaner_heute.jpg" alt="Startseite des SchulPlaners" loading="lazy"></div>
       </div>
     </article>
   </section>
@@ -472,17 +483,17 @@
   <div class="wrap">
     <div class="cols">
       <div><div class="brand">Planer-Apps</div>Apps, die Schule und Ausbildung leichter machen. Ohne Tracking, die Planer werbefrei.</div>
-      <div><h4>Apps</h4><a href="azubiplaner/index.html">AzubiPlaner</a><a href="#schulplaner">SchulPlaner (bald)</a><a href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Schätzmeister</a></div>
-      <div><h4>Kontakt</h4><a href="kontakt.html">Kontaktformular</a><a href="mailto:planer.apps.dev@gmail.com">E-Mail schreiben</a></div>
-      <div><h4>Rechtliches</h4><a href="impressum.html">Impressum</a><a href="azubiplaner/datenschutz.html">Datenschutz</a><a href="azubiplaner/nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="schaetzmeister/datenschutz.html" data-en-href="schaetzmeister/en/datenschutz.html">Datenschutz Schätzmeister</a></div>
+      <div><h3>Apps</h3><a href="azubiplaner/index.html">AzubiPlaner</a><a href="#schulplaner">SchulPlaner (bald)</a><a href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Schätzmeister</a></div>
+      <div><h3>Kontakt</h3><a href="kontakt.html">Kontaktformular</a><a href="mailto:planer.apps.dev@gmail.com">E-Mail schreiben</a></div>
+      <div><h3>Rechtliches</h3><a href="impressum.html">Impressum</a><a href="azubiplaner/datenschutz.html">Datenschutz AzubiPlaner</a><a href="azubiplaner/nutzungsbedingungen.html">Bedingungen AzubiPlaner</a><a href="schaetzmeister/datenschutz.html" data-en-href="schaetzmeister/en/datenschutz.html">Datenschutz Schätzmeister</a><a href="schaetzmeister/nutzungsbedingungen.html" data-en-href="schaetzmeister/en/nutzungsbedingungen.html">Bedingungen Schätzmeister</a></div>
     </div>
     <div class="copy">© 2026 Planer-Apps · Google Play und das Google Play-Logo sind Marken von Google LLC.</div>
   </div>
 </footer>
 
-<script src="i18n.js?v=5b3e6f72" defer></script>
-<script src="site.js?v=f7de5fd3" defer></script>
-<script src="effekte.js?v=80733c7c" defer></script>
+<script src="i18n.js?v=db40ddb0" defer></script>
+<script src="site.js?v=0e957efb" defer></script>
+<script src="effekte.js?v=db658ae3" defer></script>
 <script>
   (function () {
     var hero = document.getElementById('hero'), slides = [].slice.call(hero.querySelectorAll('.slide')),
@@ -509,11 +520,11 @@
       cur = i; hero.setAttribute('data-s', i);
       restart();
     }
-    var held = false, remaining = DUR, startedAt = Date.now(), pauseBtn = document.getElementById('hPause');
+    var held = false, fokus = false, remaining = DUR, startedAt = Date.now(), pauseBtn = document.getElementById('hPause');
     function stop() { clearTimeout(timer); timer = null; remaining -= Date.now() - startedAt; startedAt = Date.now(); }
     function go() {
-      hero.classList.toggle('paused', held || document.hidden);
-      if (still || held || document.hidden || timer) return;
+      hero.classList.toggle('paused', held || fokus || document.hidden);
+      if (still || held || fokus || document.hidden || timer) return;
       startedAt = Date.now();
       timer = setTimeout(function () { timer = null; show(cur + 1, 1); }, Math.max(remaining, 0));
     }
@@ -524,8 +535,8 @@
     }
     pauseBtn.addEventListener('click', function () {
       held = !held;
-      if (held) stop();
-      pauseBtn.classList.toggle('play', held);
+      if (held && timer) stop();
+      pauseBtn.classList.toggle('angehalten', held);
       var lbl = held ? 'Automatisches Wechseln fortsetzen' : 'Automatisches Wechseln anhalten';
       pauseBtn.setAttribute('aria-label', window.paT ? window.paT(lbl) : lbl);
       pauseBtn.setAttribute('aria-pressed', held ? 'true' : 'false');
@@ -543,6 +554,9 @@
       if (document.hidden && timer) stop();
       go();
     });
+    var box = document.getElementById('slides');
+    box.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { fokus = true; if (timer) stop(); go(); } });
+    box.addEventListener('focusout', function () { if (fokus) { fokus = false; go(); } });
     var x0 = null, y0 = 0;
     hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     hero.addEventListener('touchend', function (e) {

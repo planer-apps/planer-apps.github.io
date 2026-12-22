@@ -114,7 +114,13 @@
     });
   });
   document.addEventListener('click', function (e) { menus.forEach(function (m) { if (m.open && !m.contains(e.target)) closeMenu(m); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menus.forEach(closeMenu); });
+  document.addEventListener('keydown', function (e) { 
+    if (e.key !== 'Escape') return;
+    menus.forEach(function (m) {
+      if (m.open && m.contains(document.activeElement)) m.querySelector('summary').focus();
+      closeMenu(m);
+    });
+  });
 
   window.paSwap = function (img, src) {
     if (img.getAttribute('src') === src) return;

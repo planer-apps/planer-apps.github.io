@@ -6,7 +6,7 @@
   var nf = function (v, dec) { return new Intl.NumberFormat(en ? 'en-US' : 'de-DE', { maximumFractionDigits: dec }).format(v); };
   var T = en ? {
     q: 'Question {i} of 5', pts: 'points', guess: 'Your estimate', go: 'Estimate', next: 'Next question', last: 'See result',
-    right: 'Correct answer', yours: 'Your estimate', high: 'too high', low: 'too low', bull: 'Perfect landing!',
+    right: 'Correct answer', yours: 'Your estimate', high: 'too high', low: 'too low', bull: 'Bullseye!',
     src: 'Source', again: 'Play another round', app: 'Get the app', total: 'Your result', of: 'of 5,000 points',
     sus: 'The correct answer is …', skip: 'Tap to skip',
     empty: 'Please enter a number.', neg: 'Please enter a number greater than 0.'
@@ -25,14 +25,14 @@
   var K = Math.log(1000 / 800) / Math.log(1.1);
   function points(g, a) { if (!(g > 0) || !(a > 0)) return 0; return Math.min(1000, Math.round(1000 * Math.exp(-K * Math.abs(Math.log(g / a))))); }
   function verdict(p) {
-    var v = [[980, 'Volltreffer!', 'Bullseye!'], [900, 'Fast perfekt!', 'Almost perfect!'], [800, 'Treffer!', 'Hit!'],
-      [600, 'Gut geschätzt', 'Good guess'], [400, 'Ganz ordentlich', 'Not bad'], [200, 'Daneben', 'Off'], [0, 'Weit daneben', 'Way off']];
+    var v = [[980, 'Volltreffer!', 'Direct hit!'], [900, 'Fast perfekt!', 'Almost perfect!'], [800, 'Treffer!', 'Hit!'],
+      [600, 'Gut geschätzt', 'Good estimate'], [400, 'Ganz ordentlich', 'Not bad'], [200, 'Daneben', 'Off the mark'], [0, 'Weit daneben', 'Way off']];
     for (var i = 0; i < v.length; i++) if (p >= v[i][0]) return v[i][en ? 2 : 1];
   }
   function message(t) {
     var m = [[4500, 'Legendär! Du bist der Schätzmeister.', 'Legendary! You are the Estimaster.'],
       [4000, 'Heute bist du ein echter Schätzmeister!', 'Today you are a true Estimaster!'],
-      [3000, 'Starke Runde, gutes Gespür!', 'Strong round, good instinct!'], [2000, 'Solide geschätzt.', 'Solid estimating.'],
+      [3000, 'Starke Runde, gutes Gespür!', 'Strong round, good instincts!'], [2000, 'Solide geschätzt.', 'Solid estimating.'],
       [1000, 'Da geht noch was.', 'There is room for more.'], [0, 'Nächste Runde wird besser!', 'The next round will be better!']];
     for (var i = 0; i < m.length; i++) if (t >= m[i][0]) return m[i][en ? 2 : 1];
   }
@@ -193,7 +193,7 @@
     'color:var(--text);text-decoration:none;font-weight:700;transition:border-color .15s,background .15s}' +
     '.cta-try:hover{border-color:var(--accent);background:var(--muted)}' +
     '@media (max-width:560px){.cta-try{margin:10px 0 0}}' +
-    '.smd{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:26px;max-width:720px;box-shadow:0 30px 70px -40px rgba(0,0,0,.7)}' +
+    '.smd{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:26px;box-shadow:0 30px 70px -40px rgba(0,0,0,.7)}' +
     '.smd-top{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--text-2);font-weight:600;margin-bottom:20px}' +
     '.smd-top b{margin-left:auto;color:var(--accent);font-size:15px}' +
     '.smd-dots{display:flex;gap:6px}.smd-dots i{width:9px;height:9px;border-radius:50%;background:var(--muted)}' +

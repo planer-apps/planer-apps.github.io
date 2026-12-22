@@ -126,7 +126,7 @@
     wahl.forEach(function (w) { SM_DEMO.forEach(function (q) { if (q.q.de.indexOf(w[0]) === 0 && fragen.length < 5) fragen.push({ q: q, g: w[1] }); }); });
     if (!fragen.length) return;
     var L = en ? 'en' : 'de', K = Math.log(1000 / 800) / Math.log(1.1), W = en
-      ? { k: 'How it works', g: 'Estimate', p: 'points', b: 'Perfect landing!' } : { k: 'So läuft es in der App', g: 'Schätzung', p: 'Punkte', b: 'Punktlandung!' };
+      ? { k: 'How it works', g: 'Estimate', p: 'points', b: 'Bullseye!' } : { k: 'So läuft es in der App', g: 'Schätzung', p: 'Punkte', b: 'Punktlandung!' };
     var d = document.createElement('div');
     d.className = 'fx-rolle'; d.setAttribute('aria-hidden', 'true');
     d.innerHTML = '<small></small><div class="f"></div><div class="z"><i style="font-style:normal"></i><span></span></div><div class="u"><em style="font-style:normal"></em><b></b></div>';

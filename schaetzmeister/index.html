@@ -103,10 +103,16 @@
     footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--text-2); font-size: 14px; }
     footer a { margin-right: 4px; }
   </style>
-  <link rel="stylesheet" href="../site.css?v=46820f2c">
-  <link rel="stylesheet" href="../effekte.css?v=481d2bdf">
+  <link rel="stylesheet" href="../site.css?v=2b12b09b">
+  <link rel="stylesheet" href="../effekte.css?v=15893dc7">
   <script src="../effekte-schalter.js?v=2afa4f3c"></script>
-  <script>(function(){var d=document.documentElement,c="",l;try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}var p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
+  <script>(function(){var d=document.documentElement,c="",l,p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else if(/(google|bing|yandex|duckduck|apple|petal)bot|google-inspectiontool|googleother|crawler|spider|slurp/i.test(navigator.userAgent))l=p||"de";else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
+  <link rel="canonical" href="https://planer-apps.github.io/schaetzmeister/">
+  <link rel="alternate" hreflang="de" href="https://planer-apps.github.io/schaetzmeister/">
+  <link rel="alternate" hreflang="en" href="https://planer-apps.github.io/schaetzmeister/en/">
+  <link rel="alternate" hreflang="x-default" href="https://planer-apps.github.io/schaetzmeister/en/">
+  <meta name="theme-color" content="#0B1524">
+  <link rel="apple-touch-icon" href="../img/schaetzmeister.png">
 </head>
 <body>
 <nav class="pa-bar" aria-label="Planer-Apps">
@@ -165,7 +171,7 @@
       </div>
       <span class="cta-note">Wird gerade von Google geprüft. Zuerst für Android.</span>
     </div>
-    <div class="phone"><img src="img/dark_02_start.png" alt="Startseite des Schätzmeisters mit der Tageschallenge"></div>
+    <div class="phone"><img src="img/dark_02_start.jpg" alt="Startseite des Schätzmeisters mit der Tageschallenge"></div>
   </div>
 
   <section id="probieren">
@@ -207,11 +213,11 @@
         <li>Jeder Wert hat eine Quelle. Fehler kannst du direkt melden.</li>
       </ul>
     </div>
-    <div class="phone"><img src="img/dark_04_aufloesung.png" alt="Auflösung einer Frage mit Punkten und Abweichung"></div>
+    <div class="phone"><img src="img/dark_04_aufloesung.jpg" alt="Auflösung einer Frage mit Punkten und Abweichung"></div>
   </section>
 
   <section id="datenschutz" class="split">
-    <div class="phone"><img src="img/dark_09c_liga.png" alt="Wochenliga im Schätzmeister"></div>
+    <div class="phone"><img src="img/dark_09c_liga.jpg" alt="Wochenliga im Schätzmeister"></div>
     <div>
       <h2>Spielen ohne Datensammeln</h2>
       <p class="sub">Schätzmeister läuft ohne Konto und ohne Internet. Online mitspielen ist freiwillig.</p>
@@ -226,17 +232,17 @@
 
   <section id="vorschau">
     <h2>Klick dich durch</h2>
-    <p class="sub">So sieht der Schätzmeister aus. Wähl links einen Bereich aus.</p>
+    <p class="sub">So sieht der Schätzmeister aus. Wähl einen Bereich aus.</p>
     <div class="tour">
       <div class="tour-list" role="tablist" aria-label="Bereiche der App">
-        <button class="tour-item" role="tab" aria-selected="true" data-img="img/light_03_frage.png"><strong>Schätzen</strong><span>Eine Frage, eine Zahl. Du schätzt mit Regler oder Tastatur, Antworten zum Ankreuzen gibt es nicht.</span><small>Mit den Knöpfen ÷10 und ×10 bist du schnell in der richtigen Größenordnung.</small></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_04_aufloesung.png"><strong>Auflösung</strong><span>Wie nah warst du? Punkte, Abweichung und die Quelle des richtigen Werts.</span><small>Erst rattert die richtige Zahl hoch, dann siehst du deine Punkte. Bei weniger als 1 % Abweichung regnet es Konfetti.</small></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_05_ergebnis.png"><strong>Tagesergebnis</strong><span>Bis zu 5.000 Punkte am Tag, dazu deine Serie, Rekorde und dein Rang.</span><small>Verpasst du mal einen Tag, rettet der Serien-Schutz einmal pro Woche deine Serie. Teilen kannst du dein Ergebnis ohne Spoiler.</small></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_08_spielen.png"><strong>Spielmodi</strong><span>Endlos, nach Kategorie, Blitzrunde, „Höher oder tiefer?“, „Was ist teurer?“, „In welchem Jahr?“ und Bilder-Modus.</span><small>In der Blitzrunde hast du 60 Sekunden für so viele Schätzungen wie möglich.</small></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_09b_rangliste_heute.png"><strong>Ranglisten</strong><span>Heute, die Woche und die Wochenliga mit allen Spielern.</span><small>In der Wochenliga geht es von Bronze über Silber und Gold bis zum Meister.</small></button>
-        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_09e_freunde.png"><strong>Freunde &amp; Duelle</strong><span>Freunde per Link oder QR-Code einladen und gegeneinander antreten, auch live in Echtzeit.</span><small>Im Duell bekommen beide dieselben Fragen. So ist es immer fair.</small></button>
+        <button class="tour-item" role="tab" aria-selected="true" data-img="img/light_03_frage.jpg"><strong>Schätzen</strong><span>Eine Frage, eine Zahl. Du schätzt mit Regler oder Tastatur, Antworten zum Ankreuzen gibt es nicht.</span><small>Mit den Knöpfen ÷10 und ×10 bist du schnell in der richtigen Größenordnung.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_04_aufloesung.jpg"><strong>Auflösung</strong><span>Wie nah warst du? Punkte, Abweichung und die Quelle des richtigen Werts.</span><small>Erst rattert die richtige Zahl hoch, dann siehst du deine Punkte. Bei weniger als 1 % Abweichung regnet es Konfetti.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_05_ergebnis.jpg"><strong>Tagesergebnis</strong><span>Bis zu 5.000 Punkte am Tag, dazu deine Serie, Rekorde und dein Rang.</span><small>Verpasst du mal einen Tag, rettet der Serien-Schutz einmal pro Woche deine Serie. Teilen kannst du dein Ergebnis ohne Spoiler.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_08_spielen.jpg"><strong>Spielmodi</strong><span>Endlos, nach Kategorie, Blitzrunde, „Höher oder tiefer?“, „Was ist teurer?“, „In welchem Jahr?“ und Bilder-Modus.</span><small>In der Blitzrunde hast du 60 Sekunden für so viele Schätzungen wie möglich.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_09b_rangliste_heute.jpg"><strong>Ranglisten</strong><span>Heute, die Woche und die Wochenliga mit allen Spielern.</span><small>In der Wochenliga geht es von Bronze über Silber und Gold bis zum Meister.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_09e_freunde.jpg"><strong>Freunde &amp; Duelle</strong><span>Freunde per Link oder QR-Code einladen und gegeneinander antreten, auch live in Echtzeit.</span><small>Im Duell bekommen beide dieselben Fragen. So ist es immer fair.</small></button>
       </div>
-      <div class="phone"><img id="tourShot" src="img/light_03_frage.png" alt="Vorschau: Schätzen"></div>
+      <div class="phone"><img id="tourShot" src="img/light_03_frage.jpg" alt="Vorschau: Schätzen"></div>
     </div>
   </section>
 
@@ -276,9 +282,9 @@
   }));
 </script>
 <script src="demo-fragen.js?v=478b5b33" defer></script>
-<script src="demo.js?v=23f1ccc8" defer></script>
-<script src="../i18n.js?v=5b3e6f72" defer></script>
-<script src="../site.js?v=f7de5fd3" defer></script>
-<script src="../effekte.js?v=80733c7c" defer></script>
+<script src="demo.js?v=605b5432" defer></script>
+<script src="../i18n.js?v=db40ddb0" defer></script>
+<script src="../site.js?v=0e957efb" defer></script>
+<script src="../effekte.js?v=db658ae3" defer></script>
 </body>
 </html>

@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex">
   <title>Seite nicht gefunden | Planer-Apps</title>
   <meta name="description" content="Diese Seite gibt es nicht. Hier geht es zurück zu allen Planer-Apps.">
-  <link rel="icon" href="/img/azubiplaner.png">
-  <link rel="stylesheet" href="/site.css?v=46820f2c">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css?v=2b12b09b">
   
   <style>
     :root { --teal-bright: #2CC9B0; --navy: #0E1A2B; }
@@ -40,9 +40,9 @@
     .btn:focus-visible, .apps a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .big { animation: none; } }
   </style>
-  <link rel="stylesheet" href="/effekte.css?v=481d2bdf">
+  <link rel="stylesheet" href="/effekte.css?v=15893dc7">
   <script src="/effekte-schalter.js?v=2afa4f3c"></script>
-  <script>(function(){var d=document.documentElement,c="",l;try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}var p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
+  <script>(function(){var d=document.documentElement,c="",l,p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else if(/(google|bing|yandex|duckduck|apple|petal)bot|google-inspectiontool|googleother|crawler|spider|slurp/i.test(navigator.userAgent))l=p||"de";else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
 </head>
 <body>
 <nav class="pa-bar" aria-label="Planer-Apps">
@@ -85,8 +85,8 @@
     <a href="/schaetzmeister/index.html" data-en-href="/schaetzmeister/en/index.html"><img src="/img/schaetzmeister.png" alt=""><span><strong>Schätzmeister</strong><small>Das Schätzspiel für zwischendurch</small></span></a>
   </div>
 </main>
-<script src="/i18n.js?v=5b3e6f72" defer></script>
-<script src="/site.js?v=f7de5fd3" defer></script>
-<script src="/effekte.js?v=80733c7c" defer></script>
+<script src="/i18n.js?v=db40ddb0" defer></script>
+<script src="/site.js?v=0e957efb" defer></script>
+<script src="/effekte.js?v=db658ae3" defer></script>
 </body>
 </html>

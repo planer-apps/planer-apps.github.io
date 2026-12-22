@@ -373,6 +373,17 @@ window.PA_EN = {
   "Im Querformat und auf großen Bildschirmen rutscht die Navigation an den Rand. So bleibt alles gut lesbar.": "In landscape and on large screens the navigation moves to the side, so everything stays easy to read.",
   "Beim ersten Start legst du fest, wo deine Daten liegen. Ändern kannst du das jederzeit.": "When you first open the app, you choose where your data is stored. You can change that at any time.",
 
+  "✓ Gesendet": "✓ Sent",
+
+  "Seite nicht gefunden | Planer-Apps": "Page not found | Planer-Apps",
+  "Diese Seite gibt es nicht. Hier geht es zurück zu allen Planer-Apps.": "This page doesn’t exist. Here’s the way back to all Planer apps.",
+  "Diese Seite gibt es nicht.": "This page doesn’t exist.",
+  "Vielleicht hat sich ein Tippfehler eingeschlichen, oder die Seite ist umgezogen. Hier geht es weiter:":
+    "Maybe there’s a typo, or the page has moved. Here’s where you can go next:",
+  "Der Schätzmeister sagt:": "Estimaster says:",
+  "Weit daneben!": "Way off!",
+  "Zur Startseite": "Go to home page",
+
   "Der Schätzmeister wird gerade von Google geprüft": "Estimaster is currently being reviewed by Google",
   "Über 3.000 Fragen": "3,000+ questions",
   "Über 3.000 Fragen mit Bild": "3,000+ questions with pictures",

@@ -89,11 +89,51 @@
   });
 
   var menus = document.querySelectorAll('.pa-bar details');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setOrigin(m) {
+    var box = m.querySelector('.pa-menu'), s = m.querySelector('summary');
+    if (!box || !s) return;
+    box.style.animation = 'none';
+    var br = box.getBoundingClientRect(), sr = s.getBoundingClientRect();
+    box.style.transformOrigin = (sr.left + sr.width / 2 - br.left) + 'px ' + (sr.top + sr.height / 2 - br.top) + 'px';
+    void box.offsetWidth;
+    box.style.animation = '';
+  }
+  function closeMenu(m) {
+    if (!m.open || m.classList.contains('pa-closing')) return;
+    if (still) { m.open = false; return; }
+    m.classList.add('pa-closing');
+    setTimeout(function () { m.open = false; m.classList.remove('pa-closing'); }, 150);
+  }
   menus.forEach(function (m) {
-    m.addEventListener('toggle', function () { if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; }); });
+    m.querySelector('summary').addEventListener('click', function (e) {
+      e.preventDefault();
+      if (m.open) { closeMenu(m); return; }
+      menus.forEach(function (o) { if (o !== m) closeMenu(o); });
+      m.open = true; setOrigin(m);
+    });
   });
-  document.addEventListener('click', function (e) { menus.forEach(function (m) { if (m.open && !m.contains(e.target)) m.open = false; }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menus.forEach(function (m) { m.open = false; }); });
+  document.addEventListener('click', function (e) { menus.forEach(function (m) { if (m.open && !m.contains(e.target)) closeMenu(m); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menus.forEach(closeMenu); });
+
+  window.paSwap = function (img, src) {
+    if (img.getAttribute('src') === src) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { img.src = src; return; }
+    var token = (img._paT = (img._paT || 0) + 1);
+    img.classList.add('pa-swap', 'pa-swap-out');
+    var slow = setTimeout(function () { if (img._paT === token) img.classList.add('pa-swap-wait'); }, 380);
+    var pre = new Image();
+    pre.onload = pre.onerror = function () {
+      setTimeout(function () {
+        if (img._paT !== token) return;
+        clearTimeout(slow);
+        img.src = src;
+        img.classList.remove('pa-swap-wait');
+        setTimeout(function () { if (img._paT === token) img.classList.remove('pa-swap-out'); }, 30);
+      }, 180);
+    };
+    pre.src = src;
+  };
 
   root.setAttribute('data-theme', 'dark');
   try { localStorage.removeItem('theme'); } catch (e) {}

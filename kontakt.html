@@ -6,7 +6,15 @@
   <title>Kontakt | Planer-Apps</title>
   <meta name="description" content="Schreib uns: Fragen, Fehler oder Ideen zu AzubiPlaner, SchulPlaner und Schätzmeister.">
   <link rel="icon" href="img/azubiplaner.png">
-  <link rel="stylesheet" href="site.css?v=ffde5398">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Planer-Apps">
+  <meta property="og:title" content="Kontakt | Planer-Apps">
+  <meta property="og:description" content="Fragen, Fehler oder Ideen? Schreib uns, wir antworten per E-Mail.">
+  <meta property="og:url" content="https://planer-apps.github.io/kontakt.html">
+  <meta property="og:image" content="https://planer-apps.github.io/img/og-planer-apps.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="site.css?v=46820f2c">
   
   <style>
     :root {
@@ -45,7 +53,18 @@
     
     #send { font: inherit; font-weight: 700; border: 0; border-radius: 14px; padding: 14px 22px; cursor: pointer;
       background: var(--teal-bright); color: var(--navy); }
-    #send[disabled] { opacity: .6; cursor: default; }
+    #send[disabled] { cursor: default; }
+    
+    #send { position: relative; overflow: hidden; transition: background .3s, transform .15s; }
+    #send:active:not([disabled]) { transform: scale(.98); }
+    #send .bp-bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--navy); opacity: .35;
+      transform: scaleX(0); transform-origin: left; }
+    #send.loading .bp-bar { animation: bp-run 1.6s ease-in-out infinite; }
+    #send.done { background: #3DDC97; }
+    #send.done .bp-txt { animation: bp-pop .35s ease-out; display: inline-block; }
+    @keyframes bp-run { 0% { transform: scaleX(0); } 60% { transform: scaleX(.85); } 100% { transform: scaleX(.97); opacity: .15; } }
+    @keyframes bp-pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); } }
+    @media (prefers-reduced-motion: reduce) { #send.loading .bp-bar, #send.done .bp-txt { animation: none; } #send.loading .bp-bar { transform: scaleX(.6); } }
     .note { font-size: 14px; color: var(--text-2); margin: 0; }
     .msg { padding: 14px 16px; border-radius: 12px; font-weight: 600; display: none; }
     .msg.ok { display: block; background: color-mix(in srgb, var(--accent) 16%, transparent); }
@@ -110,7 +129,7 @@
       <p class="note">Deine Angaben nutzen wir nur, um dir zu antworten, und löschen sie spätestens nach 12 Monaten.
         Mehr dazu in der <a href="azubiplaner/datenschutz.html">Datenschutzerklärung</a>.</p>
       <div id="result" class="msg" role="status"></div>
-      <button id="send" type="submit">Nachricht senden</button>
+      <button id="send" type="submit"><span class="bp-txt">Nachricht senden</span><span class="bp-bar" aria-hidden="true"></span></button>
     </form>
   </main>
   <footer><div class="wrap"><a href="impressum.html">Impressum</a> · <a href="index.html">Alle Apps</a></div></footer>
@@ -125,6 +144,16 @@
 
       function T(s, v) { if (window.paT) return window.paT(s, v); return v ? s.replace('{n}', v.n) : s; }
       function show(ok, text) { out.className = 'msg ' + (ok ? 'ok' : 'err'); out.textContent = T(text); }
+      var label = btn.querySelector('.bp-txt'), back;
+      function state(s) {
+        clearTimeout(back);
+        btn.classList.remove('loading', 'done');
+        if (s !== 'idle') btn.classList.add(s);
+        btn.disabled = s !== 'idle';
+        btn.setAttribute('aria-busy', String(s === 'loading'));
+        label.textContent = T(s === 'loading' ? 'Wird gesendet …' : s === 'done' ? '✓ Gesendet' : 'Nachricht senden');
+        if (s === 'done') back = setTimeout(function () { state('idle'); }, 3000);
+      }
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -132,23 +161,24 @@
         var email = form.email.value.trim(), message = form.message.value.trim();
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { show(false, 'Bitte prüfe deine E-Mail-Adresse.'); return; }
         if (message.length < 10) { show(false, T('Bitte schreib etwas mehr (noch {n} Zeichen).', { n: 10 - message.length })); return; }
-        btn.disabled = true; btn.textContent = T('Wird gesendet …');
+        state('loading'); out.className = 'msg';
         fetch(URL, {
           method: 'POST',
           headers: { 'apikey': KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
           body: JSON.stringify({ app: form.app.value, name: form.name.value.trim() || null, email: email, message: message })
         }).then(function (r) {
-          if (r.ok) { form.reset(); show(true, 'Danke! Deine Nachricht ist angekommen. Wir melden uns per E-Mail.'); }
+          if (r.ok) { form.reset(); state('done'); show(true, 'Danke! Deine Nachricht ist angekommen. Wir melden uns per E-Mail.'); }
           else { return r.json().then(function (j) { throw new Error(j && j.message ? j.message : r.status); }); }
         }).catch(function (err) {
           var m = String(err && err.message || '');
+          state('idle');
           show(false, m.indexOf('Zu viele') >= 0 || m.indexOf('zu viele') >= 0 ? m
             : 'Das hat leider nicht geklappt. Bitte schreib uns direkt an planer.apps.dev@gmail.com.');
-        }).finally(function () { btn.disabled = false; btn.textContent = T('Nachricht senden'); });
+        });
       });
     })();
   </script>
-<script src="i18n.js?v=b3186a5e" defer></script>
-<script src="site.js?v=781e4605" defer></script>
+<script src="i18n.js?v=a857deff" defer></script>
+<script src="site.js?v=f7de5fd3" defer></script>
 </body>
 </html>

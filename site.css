@@ -45,9 +45,13 @@ html.pa-sm:root, html.pa-sm:root[data-theme] {
 .pa-menu {
   position: absolute; left: 0; top: calc(100% + 8px); width: 300px; padding: 8px;
   background: #122033; border: 1px solid #22354F; border-radius: 18px;
-  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .55); animation: pa-pop .18s ease-out;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .55); animation: pa-pop .28s cubic-bezier(.2, .9, .3, 1.12);
 }
-@keyframes pa-pop { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+
+@keyframes pa-pop { from { opacity: 0; transform: scale(.4); } 40% { opacity: 1; } }
+.pa-bar details.pa-closing .pa-menu { animation: pa-shrink .15s ease-in forwards; }
+@keyframes pa-shrink { to { opacity: 0; transform: scale(.5); } }
+@media (prefers-reduced-motion: reduce) { .pa-menu, .pa-bar details.pa-closing .pa-menu { animation: none; } }
 .pa-menu a { display: grid; grid-template-columns: 40px 1fr; gap: 0 12px; align-items: center; padding: 10px; border-radius: 12px; color: #EEF2F7; text-decoration: none; line-height: 1.25; }
 .pa-menu a:hover { background: #1A2B42; }
 .pa-menu img, .pa-menu .pa-all { grid-row: span 2; width: 40px; height: 40px; border-radius: 11px; }
@@ -81,6 +85,11 @@ html:not([data-lang="en"]) .pa-en { display: none !important; }
 .pa-bar .pa-langs button b { width: 30px; padding: 3px 0; border-radius: 7px; text-align: center; font-size: 12px; background: #1A2B42; color: #9AA8BA; }
 .pa-bar .pa-langs button[aria-current="true"] b { background: #2CC9B0; color: #0E1A2B; }
 .pa-bar .pa-langs button[aria-current="true"]::after { content: "✓"; margin-left: auto; color: #2CC9B0; font-weight: 900; }
+
+img.pa-swap { transition: opacity .3s ease, transform .45s cubic-bezier(.2, .8, .2, 1), filter .3s ease; }
+img.pa-swap-out { opacity: .08; transform: scale(.965); filter: blur(4px); }
+img.pa-swap-wait { animation: pa-wait 1s ease-in-out infinite; }
+@keyframes pa-wait { 50% { opacity: .3; } }
 
 .pa-note { background: #1B2A14; border-bottom: 1px solid #3B5A22; color: #E4F2D6; font: 500 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   max-height: 220px; overflow: hidden; transition: max-height .6s ease, opacity .4s ease, border-color .6s; }

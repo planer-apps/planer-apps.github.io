@@ -162,7 +162,7 @@
       '<div class="smd-meter"><i style="width:' + (p / 10) + '%"></i></div>' +
       '<div class="smd-vals"><div><small>' + T.right + '</small><b>' + nf(q.a, q.dec) + u + '</b></div>' +
       '<div><small>' + T.yours + '</small><b>' + nf(g, 3) + u + '</b><em>' + devTxt + '</em></div></div>' +
-      (q.ex[L] ? '<p class="smd-ex">' + esc(q.ex[L]) + '</p>' : '') +
+      (q.ex[L] ? '<p class="smd-ex">' + esc(q.ex[L].replace(/ [\u2013\u2014] /g, ', ')) + '</p>' : '') +
       (q.src ? '<p class="smd-src">' + T.src + ': ' + esc(q.src) + '</p>' : '') +
       '<button type="button" class="smd-next">' + (idx < 4 ? T.next : T.last) + '</button></div>';
     var btn = box.querySelector('.smd-next');

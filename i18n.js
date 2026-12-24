@@ -296,7 +296,12 @@ window.PA_EN = {
 
   "← Planer-Apps": "← Planer-Apps",
   "← Schätzmeister": "← Schätzmeister",
-  "← AzubiPlaner": "← AzubiPlaner"
+  "← AzubiPlaner": "← AzubiPlaner",
+
+  "E-Mails zu deinem Konto: Bestätigungslinks bei der Registrierung und Links zum Zurücksetzen des Passworts verschicken wir über unser Gmail-Postfach planer.apps.dev@gmail.com, ebenso Antworten auf deine Anfragen. Anbieter ist Google Ireland Limited (Anschrift siehe oben). Google verarbeitet dabei deine E-Mail-Adresse, den Inhalt und den Zeitpunkt der Nachricht in eigener Verantwortung nach der Datenschutzerklärung von Google. Dabei können Daten in die USA übermittelt werden. Google stützt solche Übermittlungen nach eigenen Angaben auf das EU-US Data Privacy Framework (Art. 45 DSGVO) und EU-Standardvertragsklauseln (Art. 46 DSGVO). Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Kopien der Konto-E-Mails in unserem Postfach löschen wir spätestens nach 3 Monaten.":
+    "Emails about your account: We send confirmation links when you sign up and links to reset your password from our Gmail mailbox planer.apps.dev@gmail.com, as well as replies to your enquiries. The provider is Google Ireland Limited (address see above). Google processes your email address, the content and the time of the message under its own responsibility in accordance with Google’s privacy policy. Data may be transferred to the USA in the process. According to Google, such transfers are based on the EU-US Data Privacy Framework (Art. 45 GDPR) and EU standard contractual clauses (Art. 46 GDPR). Legal basis: Art. 6(1)(b) GDPR. We delete copies of the account emails in our mailbox after 3 months at the latest.",
+  "In der Datenbank wird nichts aufbewahrt. Kopien der E-Mails, die wir dir zu deinem Konto geschickt haben (z. B. der Bestätigungslink), löschen wir aus unserem Postfach spätestens nach 3 Monaten. Nachrichten, die du ohne Anmeldung gesendet hast, können wir keinem Konto zuordnen; nenne uns dafür bitte deine Kontakt-E-Mail, dann löschen wir sie ebenfalls. Wir legen keine eigenen Sicherungskopien der Datenbank an. Falls Supabase technische Sicherungen vorhält, verschwinden gelöschte Daten daraus, sobald diese Sicherungen turnusmäßig überschrieben werden.":
+    "Nothing is kept in the database. We delete copies of the emails we sent you about your account (e.g. the confirmation link) from our mailbox after 3 months at the latest. We cannot match messages you sent without being signed in to an account; please tell us the contact email you used and we will delete them as well. We do not make our own backups of the database. If Supabase keeps technical backups, deleted data disappears from them as soon as those backups are overwritten in the regular cycle."
 };
 
 window.PA_EN_NOTE = {

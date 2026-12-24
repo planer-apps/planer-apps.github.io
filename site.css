@@ -91,7 +91,15 @@ html:has(header.top) { scroll-padding-top: 74px; }
 section.wrap[id] { scroll-margin-top: -58px; }        
 .app[id] { scroll-margin-top: 38px; }              
 
-.ph.ph::before, .phone.phone::before { top: 2.3%; width: 2.8%; height: auto; aspect-ratio: 1; margin-left: -1.4%; }
+.ph.ph::before, .phone.phone::before { top: 2.9%; width: 3.4%; height: auto; aspect-ratio: 1; margin-left: -1.7%; }
+
+.ph.ph { --r: 29px; --p: 7px; border-radius: var(--r); padding: var(--p); }
+.phone.phone { --r: 37px; --p: 9px; border-radius: var(--r); padding: var(--p); width: min(310px, 76vw); }
+@media (max-width: 520px) { .ph.ph { --r: 21px; --p: 5px; } }
+.ph.ph img, .phone.phone img { aspect-ratio: 720 / 1600; border-radius: calc(var(--r) - var(--p)); }
+
+.ph.ph::after, .phone.phone::after { top: 21%; height: 19%; border-radius: 0 3px 3px 0; box-shadow: none;
+  background: linear-gradient(90deg, #3A4455, #7A879B) top / 100% 54% no-repeat, linear-gradient(90deg, #3A4455, #7A879B) bottom / 100% 27% no-repeat; }
 
 main details { padding: 0; transition: border-color .2s; }
 main details:hover, main details[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
@@ -103,9 +111,18 @@ main details > summary:focus-visible { outline: 2px solid var(--accent); outline
 main details > p { margin: 0; padding: 0 20px 18px; }
 @media (prefers-reduced-motion: reduce) { main details > summary::after { transition: none; } }
 
+@media (max-height: 520px) { header.top { position: static !important; } html:has(header.top) { scroll-padding-top: 12px; } }
+
+main p, main li, .hero p, .tour-item span, .tour-item small { text-wrap: pretty; } main [style*="center"] p, main .dl p { text-wrap: balance; }
+
 .card .new { font-size: 12px; }
 
-body > footer .wrap > a { display: inline-block; padding: 4px 0; }
+body > footer .wrap > a, main > footer > a { display: inline-block; padding: 4px 0; margin-right: 0; }
+
+html.pa-sm .wrap { padding-left: 20px; padding-right: 20px; }
+
+body[data-pa-legal] h1 { font-size: clamp(24px, 7.6vw, 40px); }
+#bald .icon, #soon .icon { display: block; width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 18px; }
 
 img.pa-swap { transition: opacity .3s ease, transform .45s cubic-bezier(.2, .8, .2, 1), filter .3s ease; }
 img.pa-swap-out { opacity: .08; transform: scale(.965); filter: blur(4px); }

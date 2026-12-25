@@ -11,6 +11,8 @@ html.pa-sm:root, html.pa-sm:root[data-theme] {
   --bg: #0B0A1A; --surface: #15132B; --muted: #1F1C3D; --border: #2E2A55;
   --text: #F4F2FF; --text-2: #9C97C3; --accent: #FFC53D;
 }
+
+html.pa-sp:root, html.pa-sp:root[data-theme] { --accent: #6FA4FF; }
 .theme-btn, #themeBtn, .pa-theme { display: none !important; }
 
 .card .ico, .val-card .ic { color: var(--accent); }
@@ -122,6 +124,7 @@ body > footer .wrap > a, main > footer > a { display: inline-block; padding: 4px
 html.pa-sm .wrap { padding-left: 20px; padding-right: 20px; }
 
 body[data-pa-legal] h1 { font-size: clamp(24px, 7.6vw, 40px); }
+body[data-pa-legal] main { overflow-wrap: anywhere; }   
 #bald .icon, #soon .icon { display: block; width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 18px; }
 
 img.pa-swap { transition: opacity .3s ease, transform .45s cubic-bezier(.2, .8, .2, 1), filter .3s ease; }

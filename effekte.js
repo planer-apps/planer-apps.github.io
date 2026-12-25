@@ -2,7 +2,7 @@
   var fx = window.paFx, root = document.documentElement;
   if (!fx) return;
   var T = window.paT || function (s) { return s; };
-  var en = root.getAttribute('lang') === 'en', sm = root.classList.contains('pa-sm');
+  var en = root.getAttribute('lang') === 'en', sm = root.classList.contains('pa-sm'), sp = root.classList.contains('pa-sp');
   var recht = document.body.hasAttribute('data-pa-legal') || !!document.querySelector('a.back');
   var maus = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var hero = document.querySelector('.hero');
@@ -56,7 +56,7 @@
       var q = ebene.getBoundingClientRect(); lx = e.clientX - q.left; ly = e.clientY - q.top;
       if (!drin) { drin = true; sx = lx; sy = ly; spot.classList.add('an'); }
       var folie = hero.querySelector('.slide.on');
-      spot.style.setProperty('--fx-c', folie ? getComputedStyle(folie).getPropertyValue('--hc') : (sm ? '#8B6CFF' : '#2CC9B0'));
+      spot.style.setProperty('--fx-c', folie ? getComputedStyle(folie).getPropertyValue('--hc') : (sm ? '#8B6CFF' : sp ? '#6FA4FF' : '#2CC9B0'));
       los();
     });
     hero.addEventListener('pointerleave', function () { drin = false; zx = zy = 0; spot.classList.remove('an'); los(); });
@@ -216,7 +216,7 @@
       k.classList.toggle('an', scrollY > 700);
     });
     addEventListener('scroll', male, { passive: true }); addEventListener('resize', male); male();
-    if (maus) $$('.play').forEach(function (p) {
+    if (maus) $$('.play, .testen').forEach(function (p) {
       p.addEventListener('pointermove', function (e) {
         var r = p.getBoundingClientRect(), g = function (v) { return Math.max(-10, Math.min(10, v * .22)); };
         p.classList.add('zieht'); p.style.translate = g(e.clientX - r.left - r.width / 2) + 'px ' + g(e.clientY - r.top - r.height / 2) + 'px';
@@ -236,7 +236,7 @@
     var PUNKT = [[127, 227, 211], [255, 197, 61], [169, 200, 255]];
     var ZEICHEN = [['✓', '1,8', '✓', 'A+'], ['≈', '42', '?', '1.000', '330 m'], ['✓', '1+', 'A', 'B']];
     if (en) { ZEICHEN[0][1] = '✓'; ZEICHEN[1][3] = '1,000'; }
-    var akt = sm ? 1 : 0, farbe = PAL[akt].map(function (f) { return f.slice(); }), pf = PUNKT[akt].slice();
+    var akt = sm ? 1 : sp ? 2 : 0, farbe = PAL[akt].map(function (f) { return f.slice(); }), pf = PUNKT[akt].slice();
     var B = 0, H = 0, f = 1, teile = [], mx = -999, my = -999, an = false, id = 0, letzt = 0;
     function groesse() {
       B = d.clientWidth; H = d.clientHeight; f = Math.min(1.5, devicePixelRatio || 1);

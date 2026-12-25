@@ -4,20 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Planer-Apps: Apps für Schule und Ausbildung</title>
-  <meta name="description" content="Planer-Apps: AzubiPlaner für Auszubildende, das Schätzspiel Schätzmeister und bald der SchulPlaner. Ohne Tracking, die Planer werbefrei.">
+  
+  <meta name="description" content="Planer-Apps: AzubiPlaner für Auszubildende, das Schätzspiel Schätzmeister und der SchulPlaner, gerade im Test. Ohne Tracking, die Planer werbefrei.">
+
   <meta name="theme-color" content="#0B1524">
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Planer-Apps">
   <meta property="og:title" content="Planer-Apps: Apps für Schule und Ausbildung">
-  <meta property="og:description" content="AzubiPlaner, Schätzmeister und bald der SchulPlaner. Ohne Tracking, die Planer ohne Werbung.">
+  
+  <meta property="og:description" content="AzubiPlaner, Schätzmeister und der SchulPlaner, gerade im Test. Ohne Tracking, die Planer ohne Werbung.">
+
   <meta property="og:url" content="https://planer-apps.github.io/">
   <meta property="og:image" content="https://planer-apps.github.io/img/og-planer-apps.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=f87c74fe">
+  <link rel="stylesheet" href="site.css?v=405b2584">
   
   <style>
     :root {
@@ -198,7 +202,8 @@
     .app .go { align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; font-weight: 800; text-decoration: none;
       color: var(--text); background: var(--muted); padding: 13px 20px; border-radius: 14px; transition: gap .2s, background .2s; }
     .app .go:hover { gap: 16px; background: color-mix(in srgb, var(--c) 22%, var(--muted)); }
-    .app .go.still, .app .go.still:hover { gap: 10px; background: none; border: 1px dashed var(--border); color: var(--text-2); cursor: default; }
+    .app .go.mit { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, var(--border)); }
+    .app .go.mit:hover { background: color-mix(in srgb, var(--c) 16%, transparent); }
     .app .go-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .app .store-note { margin: 12px 0 0; color: var(--text-2); font-size: 14px; }
     .app .stage { position: relative; min-height: 500px; overflow: hidden; background: radial-gradient(120% 90% at 30% 10%, color-mix(in srgb, var(--c) 55%, #0B1524), #0B1524 70%); }
@@ -259,7 +264,7 @@
   </style>
   
   <noscript><style>.reveal { opacity: 1; transform: none; } .hnav { display: none; }</style></noscript>
-  <link rel="stylesheet" href="effekte.css?v=16aec657">
+  <link rel="stylesheet" href="effekte.css?v=30582be3">
   <script src="effekte-schalter.js?v=2afa4f3c"></script>
   <script>(function(){var d=document.documentElement,c="",l,p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else if(/(google|bing|yandex|duckduck|apple|petal)bot|google-inspectiontool|googleother|crawler|spider|slurp/i.test(navigator.userAgent))l=p||"de";else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
   <link rel="canonical" href="https://planer-apps.github.io/">
@@ -275,7 +280,7 @@
         <a href="index.html#apps"><span class="pa-all">◆</span><strong>Übersicht</strong><small>Alle Planer-Apps auf einen Blick</small></a>
         <hr>
         <a href="azubiplaner/index.html"><img src="img/azubiplaner.png" alt=""><strong>AzubiPlaner</strong><small>Für Auszubildende</small></a>
-        <a href="index.html#schulplaner"><img src="img/schulplaner.png" alt=""><strong>SchulPlaner<span class="pa-soon">bald</span></strong><small>Für Schülerinnen und Schüler</small></a>
+        <a href="schulplaner/index.html"><img src="img/schulplaner.png" alt=""><strong>SchulPlaner<span class="pa-soon">im Test</span></strong><small>Für Schülerinnen und Schüler</small></a>
         <a href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html"><img src="img/schaetzmeister.png" alt=""><strong>Schätzmeister</strong><small>Das Schätzspiel für zwischendurch</small></a>
       </div>
     </details>
@@ -345,22 +350,26 @@
     <div class="slide" style="--hc:#6FA4FF; --hc2:#A9C8FF; --hc3:#7FE3D3; --hglow:rgba(111,164,255,.6)" role="group" aria-roledescription="Folie" aria-label="3 von 3: SchulPlaner">
       <div class="wrap">
         <div>
-          <span class="pill"><b>Bald</b> Der SchulPlaner kommt bald</span>
+          
+          <span class="pill"><b>Neu</b> Der SchulPlaner ist gerade im Test</span>
+
           <h2>Hausaufgaben und Noten.<br><span class="grad">Endlich an einem&nbsp;Ort.</span></h2>
-          <p class="sub">Der Planer für Schülerinnen und Schüler: übersichtlich, offline und ohne Konto. Bald erhältlich.</p>
+          <p class="sub">Der Planer für Schülerinnen und Schüler ab Klasse 5. Mit Stundenplan, Klassenarbeiten und Ferien-Countdown. Ohne Werbung und ohne Tracking.</p>
           <div class="btns">
-            <a class="btn primary" href="#schulplaner">Mehr erfahren <span aria-hidden="true">→</span></a>
-            <a class="btn ghost" href="#apps">Alle Apps</a>
+            <a class="btn primary" href="schulplaner/index.html">Zum SchulPlaner <span aria-hidden="true">→</span></a>
+            
+            <a class="btn ghost" href="kontakt.html?app=schulplaner">Jetzt mittesten</a>
+
           </div>
-          <div class="trust"><span>Werbefrei</span><span>Kein Tracking</span><span>Ohne Konto</span></div>
+          <div class="trust"><span>Kostenlos</span><span>Werbefrei</span><span>Kein Tracking</span><span>Geht ohne Konto</span></div>
         </div>
         <div class="fan" aria-hidden="true">
-          <div class="ph l"><img src="img/schulplaner_aufgaben.jpg" alt="" loading="lazy"></div>
-          <div class="ph c"><img src="img/schulplaner_heute_dunkel.jpg" alt="" loading="lazy"></div>
-          <div class="ph r"><img src="img/schulplaner_noten.jpg" alt="" loading="lazy"></div>
+          <div class="ph l"><img src="schulplaner/img/light_06_aufgaben.jpg" alt="" loading="lazy"></div>
+          <div class="ph c"><img src="schulplaner/img/dark_01_heute.jpg" alt="" loading="lazy"></div>
+          <div class="ph r"><img src="schulplaner/img/light_08_noten.jpg" alt="" loading="lazy"></div>
           <div class="chip one"><i>✓</i><span>Hausaufgabe erledigt<small>Mathe, S. 42</small></span></div>
           <div class="chip two"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span>A-Woche<small>Stundenplan passt sich an</small></span></div>
-          <div class="chip three"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></i><span>Noch 36 Tage<small>bis zu den Ferien</small></span></div>
+          <div class="chip three"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></i><span>Noch 20 Tage<small>bis zu den Osterferien</small></span></div>
         </div>
       </div>
     </div>
@@ -439,18 +448,26 @@
 
     <article class="app blue reveal" id="schulplaner">
       <div class="info">
-        <div class="top"><img src="img/schulplaner.png" alt=""><div><h3>SchulPlaner<span class="soon">Bald</span><span class="soon pa-en">Nur auf Deutsch</span></h3><span class="for">Für Schülerinnen und Schüler</span></div></div>
-        <p class="what">Hausaufgaben, Stundenplan und Noten. Übersichtlich, offline und ohne Konto.</p>
+        <div class="top"><img src="img/schulplaner.png" alt=""><div><h3>SchulPlaner<span class="soon">Im Test</span><span class="soon pa-en">Nur auf Deutsch</span></h3><span class="for">Für Schülerinnen und Schüler</span></div></div>
+        <p class="what">Hausaufgaben, Stundenplan und Noten in einer App. Für die Klassen 5 bis 13 an allen weiterführenden Schulen.</p>
         <ul class="feats">
-          <li>Hausaufgabenheft</li><li>Stundenplan mit A/B-Wochen</li>
-          <li>Noten je Halbjahr</li><li>Zeugnis-Übersicht</li>
-          <li>Klassenarbeiten</li><li>Ferien-Countdown</li>
+          <li>Hausaufgaben mit Erinnerung</li><li>Stundenplan mit A/B-Wochen</li>
+          <li>Noten &amp; Wunschnote</li><li>Zeugnis mit Zeugnisschnitt</li>
+          <li>Klassenarbeiten &amp; Lernplan</li><li>Ferien-Countdown</li>
         </ul>
-        <span class="go still">Gerade in Arbeit</span>
+        <div class="go-row">
+          <a class="go" href="schulplaner/index.html">Zum SchulPlaner</a>
+          
+          <a class="go mit" href="kontakt.html?app=schulplaner">Jetzt mittesten</a>
+
+        </div>
+        
+        <p class="store-note">Kostenlos und ohne Werbung. Gerade im Test, zurzeit nur für Android.</p>
+
       </div>
       <div class="stage">
-        <div class="ph s1"><img src="img/schulplaner_noten.jpg" alt="Noten im SchulPlaner" loading="lazy"></div>
-        <div class="ph s2"><img src="img/schulplaner_heute.jpg" alt="Startseite des SchulPlaners" loading="lazy"></div>
+        <div class="ph s1"><img src="schulplaner/img/dark_08_noten.jpg" alt="Noten im SchulPlaner" loading="lazy"></div>
+        <div class="ph s2"><img src="schulplaner/img/light_01_heute.jpg" alt="Startseite des SchulPlaners" loading="lazy"></div>
       </div>
     </article>
   </section>
@@ -483,17 +500,17 @@
   <div class="wrap">
     <div class="cols">
       <div><div class="brand">Planer-Apps</div>Apps, die Schule und Ausbildung leichter machen. Ohne Tracking, die Planer werbefrei.</div>
-      <div><h3>Apps</h3><a href="azubiplaner/index.html">AzubiPlaner</a><a href="#schulplaner">SchulPlaner (bald)</a><a href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Schätzmeister</a></div>
+      <div><h3>Apps</h3><a href="azubiplaner/index.html">AzubiPlaner</a><a href="schulplaner/index.html">SchulPlaner</a><a href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Schätzmeister</a></div>
       <div><h3>Kontakt</h3><a href="kontakt.html">Kontaktformular</a><a href="mailto:planer.apps.dev@gmail.com">E-Mail schreiben</a></div>
-      <div><h3>Rechtliches</h3><a href="impressum.html">Impressum</a><a href="azubiplaner/datenschutz.html">Datenschutz AzubiPlaner</a><a href="azubiplaner/nutzungsbedingungen.html">Bedingungen AzubiPlaner</a><a href="schaetzmeister/datenschutz.html" data-en-href="schaetzmeister/en/datenschutz.html">Datenschutz Schätzmeister</a><a href="schaetzmeister/nutzungsbedingungen.html" data-en-href="schaetzmeister/en/nutzungsbedingungen.html">Bedingungen Schätzmeister</a></div>
+      <div><h3>Rechtliches</h3><a href="impressum.html">Impressum</a><a href="azubiplaner/datenschutz.html">Datenschutz AzubiPlaner</a><a href="azubiplaner/nutzungsbedingungen.html">Bedingungen AzubiPlaner</a><a href="schulplaner/datenschutz.html">Datenschutz SchulPlaner</a><a href="schulplaner/nutzungsbedingungen.html">Bedingungen SchulPlaner</a><a href="schaetzmeister/datenschutz.html" data-en-href="schaetzmeister/en/datenschutz.html">Datenschutz Schätzmeister</a><a href="schaetzmeister/nutzungsbedingungen.html" data-en-href="schaetzmeister/en/nutzungsbedingungen.html">Bedingungen Schätzmeister</a></div>
     </div>
     <div class="copy">© 2026 Planer-Apps · Google Play und das Google Play-Logo sind Marken von Google LLC.</div>
   </div>
 </footer>
 
-<script src="i18n.js?v=6b75e841" defer></script>
+<script src="i18n.js?v=c3cbbaee" defer></script>
 <script src="site.js?v=0e957efb" defer></script>
-<script src="effekte.js?v=d4d90cc3" defer></script>
+<script src="effekte.js?v=2eb09f2e" defer></script>
 <script>
   (function () {
     var hero = document.getElementById('hero'), slides = [].slice.call(hero.querySelectorAll('.slide')),

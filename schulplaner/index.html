@@ -1,0 +1,340 @@
+<!doctype html>
+<html class="pa-sp" lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SchulPlaner: Schule im Griff</title>
+  <meta name="description" content="SchulPlaner: Hausaufgaben, Stundenplan, Noten, Zeugnis und Ferien in einer App für Schülerinnen und Schüler ab Klasse 5. Kostenlos und ohne Werbung.">
+  <link rel="icon" href="img/icon.png">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Planer-Apps">
+  <meta property="og:title" content="SchulPlaner: Schule im Griff">
+  
+  <meta property="og:description" content="Hausaufgaben, Stundenplan, Noten und Ferien in einer App ab Klasse 5. Kostenlos und ohne Werbung. Gerade im Test.">
+
+  <meta property="og:url" content="https://planer-apps.github.io/schulplaner/">
+  <meta property="og:image" content="https://planer-apps.github.io/img/og-schulplaner.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <style>
+    :root {
+      --navy: #0E1A2B; --navy-soft: #16263C; --teal: #0F9F8C; --teal-bright: #2CC9B0;
+      --bg: #F4F6F9; --surface: #FFFFFF; --muted: #EBEFF4; --border: #E1E6ED;
+      --text: #0E1A2B; --text-2: #5B6878; --accent: #2F6FE0; --blue: #6FA4FF;
+      --radius: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0A1422; --surface: #122033; --muted: #1A2B42; --border: #22354F;
+        --text: #EEF2F7; --text-2: #9AA8BA; --accent: var(--blue);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0A1422; --surface: #122033; --muted: #1A2B42; --border: #22354F;
+      --text: #EEF2F7; --text-2: #9AA8BA; --accent: var(--blue);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    header.top .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: var(--text); text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    nav.links { margin-left: auto; display: flex; gap: 20px; }
+    nav.links a { color: var(--text-2); text-decoration: none; font-weight: 600; font-size: 15px; }
+    nav.links a:hover { color: var(--text); }
+    .theme-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+    @media (max-width: 720px) { nav.links { display: none; } .theme-btn { margin-left: auto; } }
+
+    .hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+    .hero h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -0.02em; }
+    .hero h1 span { color: var(--accent); }
+    .hero p.lead { font-size: 20px; color: var(--text-2); margin: 0 0 26px; max-width: 34em; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .badge { background: var(--muted); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; color: var(--text-2); }
+    .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--navy); color: #fff; border-radius: 14px; padding: 14px 22px; font-weight: 700; text-decoration: none; }
+    :root[data-theme="dark"] .cta { background: var(--blue); color: var(--navy); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cta { background: var(--blue); color: var(--navy); } }
+    .cta-note { display: block; margin-top: 10px; font-size: 14px; color: var(--text-2); }
+    
+    .phone { position: relative; width: min(320px, 78vw); margin: 0 auto; border-radius: 48px; padding: 12px;
+      background: linear-gradient(145deg, #6B778A 0%, #2B3445 20%, #161C27 50%, #2B3445 80%, #5A6679 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 0 0 4px #0A0E15, 0 0 0 1px rgba(0, 0, 0, .35),
+        0 34px 70px -24px rgba(0, 0, 0, .7), 0 0 80px -20px color-mix(in srgb, var(--accent) 50%, transparent); }
+    .phone::before { content: ""; position: absolute; z-index: 2; top: 21px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+      background: radial-gradient(circle, #1C2638 0 22%, #05070B 32%); box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .55); }
+    .phone::after { content: ""; position: absolute; right: -3px; top: 22%; width: 4px; height: 70px; border-radius: 0 4px 4px 0;
+      background: linear-gradient(90deg, #3A4455, #7A879B); box-shadow: 0 90px 0 0 #5A6679; }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 37px; aspect-ratio: 1080 / 2340; object-fit: cover; background: var(--muted);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .6); }
+    
+    .play { display: inline-block; border-radius: 12px; transition: transform .15s; }
+    .play:hover { transform: translateY(-2px); }
+    .play:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .play img { display: block; height: 60px; width: auto; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 40px; } }
+
+    section { padding: 56px 0; }
+    h2 { font-size: clamp(28px, 3.6vw, 40px); margin: 0 0 12px; letter-spacing: -0.01em; }
+    p.sub { color: var(--text-2); margin: 0 0 32px; max-width: 40em; }
+
+    .tour { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: center; }
+    .tour-list { display: grid; gap: 10px; }
+    .tour-item { text-align: left; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 16px; padding: 16px 18px; font: inherit; cursor: pointer; transition: border-color .15s, transform .15s; }
+    .tour-item strong { display: block; font-size: 18px; }
+    .tour-item span { color: var(--text-2); font-size: 15px; }
+    .tour-item small { display: block; margin-top: 6px; color: var(--text-2); font-size: 14px; opacity: .85; }
+    .tour-item[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+    .tour-item:hover { transform: translateY(-1px); }
+    @media (max-width: 860px) { .tour { grid-template-columns: 1fr; } .tour .phone { order: -1; } }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .card .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; background: var(--muted); }
+    .card h3 { margin: 0 0 6px; font-size: 19px; }
+    .card p { margin: 0; color: var(--text-2); font-size: 16px; }
+    .dl { text-align: center; padding: 44px 24px; }
+    .dl .icon { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 14px; }
+    .dl p.sub { margin: 0 auto 24px; }
+    .dl .cta-note { margin-top: 14px; }
+
+    .wide img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); display: block; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+    ul.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    ul.checks li { padding-left: 30px; position: relative; }
+    ul.checks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--navy); font-size: 13px; display: grid; place-items: center; font-weight: 800; }
+
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { color: var(--text-2); margin: 10px 0 0; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--text-2); font-size: 14px; }
+
+    .testen { display: inline-flex; align-items: center; gap: 14px; min-height: 60px; padding: 9px 22px 9px 18px; border-radius: 14px; text-decoration: none; text-align: left;
+      background: var(--blue); color: var(--navy); box-shadow: 0 14px 34px -14px rgba(111, 164, 255, .8); transition: transform .15s, box-shadow .15s; }
+    .testen:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -14px rgba(111, 164, 255, .95); }
+    .testen:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .testen svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .testen small { display: block; font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .testen b { display: block; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; }
+
+    .weiter { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: center; padding: 34px 26px; border-radius: 26px; border: 1px solid var(--border);
+      background: radial-gradient(90% 120% at 0% 0%, rgba(111, 164, 255, .24), transparent 60%), radial-gradient(90% 120% at 100% 100%, rgba(44, 201, 176, .24), transparent 60%), var(--surface); }
+    .weiter .seite { text-align: center; font-weight: 800; font-size: 17px; }
+    .weiter .seite img { display: block; width: 88px; height: 88px; margin: 0 auto 12px; border-radius: 22px; box-shadow: 0 16px 34px -14px rgba(0, 0, 0, .8); }
+    .weiter .seite small { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--text-2); }
+    .weiter ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; justify-items: center; }
+    .weiter li { padding: 7px 14px; border-radius: 99px; font-size: 14px; font-weight: 700; background: var(--muted); border: 1px solid var(--border); }
+    .weiter .pfeil { display: block; width: 74px; height: 26px; margin: 2px auto; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    #weiter h2 { line-height: 1.15; text-wrap: balance; }
+    .mehr { display: inline-block; margin-top: 22px; font-weight: 800; }
+    @media (max-width: 420px) { .weiter { gap: 6px; padding: 26px 10px; } .weiter .seite { font-size: 14px; } .weiter .seite img { width: 64px; height: 64px; border-radius: 16px; } .weiter .seite small { font-size: 13px; } .weiter li { padding: 6px 9px; font-size: 13px; } .weiter .pfeil { width: 58px; } }
+  </style>
+  <link rel="stylesheet" href="../site.css?v=405b2584">
+  <link rel="stylesheet" href="../effekte.css?v=30582be3">
+  <script src="../effekte-schalter.js?v=2afa4f3c"></script>
+  <script>(function(){var d=document.documentElement,c="",l,p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else if(/(google|bing|yandex|duckduck|apple|petal)bot|google-inspectiontool|googleother|crawler|spider|slurp/i.test(navigator.userAgent))l=p||"de";else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
+  <link rel="canonical" href="https://planer-apps.github.io/schulplaner/">
+  <meta name="theme-color" content="#0B1524">
+  <link rel="apple-touch-icon" href="../img/schulplaner.png">
+</head>
+<body>
+<nav class="pa-bar" aria-label="Planer-Apps">
+  <div class="pa-in">
+    <a class="pa-logo" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="paLogoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2CC9B0"/><stop offset="1" stop-color="#0F9F8C"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#paLogoG)"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#0E1A2B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Planer-Apps</span></a>
+    <details class="pa-apps">
+      <summary>Alle Apps</summary>
+      <div class="pa-menu">
+        <a href="../index.html#apps"><span class="pa-all">◆</span><strong>Übersicht</strong><small>Alle Planer-Apps auf einen Blick</small></a>
+        <hr>
+        <a href="../azubiplaner/index.html"><img src="../img/azubiplaner.png" alt=""><strong>AzubiPlaner</strong><small>Für Auszubildende</small></a>
+        <a href="../schulplaner/index.html"><img src="../img/schulplaner.png" alt=""><strong>SchulPlaner<span class="pa-soon">im Test</span></strong><small>Für Schülerinnen und Schüler</small></a>
+        <a href="../schaetzmeister/index.html" data-en-href="../schaetzmeister/en/index.html"><img src="../img/schaetzmeister.png" alt=""><strong>Schätzmeister</strong><small>Das Schätzspiel für zwischendurch</small></a>
+      </div>
+    </details>
+    <div class="pa-right">
+      <a class="pa-link" href="../kontakt.html">Kontakt</a>
+      <details class="pa-lang">
+        <summary aria-label="Sprache"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="pa-cur">DE</span></summary>
+        <div class="pa-menu pa-langs">
+          <button type="button" data-lang="de"><b>DE</b>Deutsch</button>
+          <button type="button" data-lang="en"><b>EN</b>English</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</nav>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.png" alt="">SchulPlaner</a>
+    <nav class="links">
+      <a href="#funktionen">Funktionen</a>
+      <a href="#datenschutz">Daten</a>
+      <a href="#vorschau">Vorschau</a>
+      <a href="#fragen">Fragen</a>
+      
+      <a href="#download">Mittesten</a>
+
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Deine Schule.<br><span>Alles im Griff.</span></h1>
+      <p class="lead">Hausaufgaben, Stundenplan, Noten, Klassenarbeiten und Ferien in einer App. Für Schülerinnen und Schüler ab Klasse 5, an allen weiterführenden Schulen in Deutschland.</p>
+      <div class="badges">
+        <span class="badge">Werbefrei</span>
+        <span class="badge">Klasse 5 bis 13</span>
+        <span class="badge">Ferien aller 16 Bundesländer</span>
+        <span class="badge">Geht ohne Konto</span>
+      </div>
+      
+      <a class="testen" href="../kontakt.html?app=schulplaner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.2 8.8A2.1 2.1 0 0 0 6.6 21h10.8a2.1 2.1 0 0 0 1.8-3.2L14 9V3"/><path d="M7.6 15h8.8"/></svg><span><small>Gerade im Test</small><b>Jetzt mittesten</b></span></a>
+
+      <span class="cta-note">Kostenlos und ohne Werbung. Zurzeit nur für Android, eine Version fürs iPhone ist geplant.</span>
+    </div>
+    <div class="phone"><img id="heroShot" src="img/dark_01_heute.jpg" alt="Startseite des SchulPlaners mit dem heutigen Tag, der nächsten Klassenarbeit und dem Ferien-Countdown" width="720" height="1600"></div>
+  </div>
+
+  <section id="funktionen">
+    <h2>Alles, was im Schulalltag zählt</h2>
+    <p class="sub">Von der 5. Klasse bis zum Abschluss, egal auf welcher weiterführenden Schule du bist.</p>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Hausaufgaben</h3><p>Trag sie mit dem Fach ein. Die App schlägt dir die nächste Stunde als Abgabe vor. Am Vorabend erinnert sie dich, aber nur, wenn noch etwas offen ist.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Stundenplan</h3><p>Mit deinen Stundenzeiten und, wenn du willst, mit A/B-Wochen. In den Ferien und an Feiertagen macht er Pause.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><h3>Noten &amp; Wunschnote</h3><p>Noten von 1 bis 6 oder Punkte von 0 bis 15. Du siehst deinen Schnitt je Halbjahr und was du für deine Wunschnote brauchst. Auch als PDF.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Zeugnis</h3><p>Trag deine Zeugnisnoten ein, und die App rechnet deinen Zeugnisschnitt aus.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg></div><h3>Klassenarbeiten &amp; Tests</h3><p>Der Countdown zeigt dir, wie viele Tage noch bleiben. Dazu kommen Lernziele, die du abhaken kannst.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></div><h3>Lernplan</h3><p>Die App verteilt deine Themen auf die Wochen bis zur Arbeit. So musst du nicht alles am letzten Abend lernen.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Kalender</h3><p>Hobbys, Klassenfahrten und Termine an einem Ort. Auf Wunsch auch mit dem Kalender deines Handys verbunden.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></div><h3>Ferien-Countdown</h3><p>Wie viele Tage sind es noch? Die Ferien aller 16 Bundesländer sind schon drin.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/></svg></div><h3>Lernkarten</h3><p>Leg eigene Karten an, auch mit Bildern. Die Lern-Serie hilft dir beim Dranbleiben.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg></div><h3>Rückblick</h3><p>Schau dir an, was du geschafft hast: in der Woche, im Halbjahr oder im ganzen Schuljahr.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3>Startseite aus Kacheln</h3><p>Auf der Startseite hat alles seine eigene Kachel. Du ordnest sie so an, wie es für dich passt.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Widgets</h3><p>Das Wichtigste siehst du direkt auf dem Startbildschirm, ohne die App zu öffnen.</p></div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>Auch auf dem Tablet</h2>
+      <p class="sub">Im Querformat und auf großen Bildschirmen rutscht die Navigation an den Rand. So bleibt alles gut lesbar.</p>
+      <ul class="checks">
+        <li>Hoch- und Querformat</li>
+        <li>Helles und dunkles Design</li>
+        <li>Bundesland einfach auf der Karte antippen</li>
+      </ul>
+    </div>
+    <div class="wide"><img src="img/light_23_tablet_heute.jpg" alt="SchulPlaner auf einem Tablet im Querformat" width="1600" height="1000" loading="lazy"></div>
+  </section>
+
+  <section id="datenschutz" class="split">
+    <div class="phone"><img src="img/light_21_bundesland_karte.jpg" alt="Auswahl des Bundeslands auf einer Deutschlandkarte" width="720" height="1600" loading="lazy"></div>
+    <div>
+      <h2>Deine Daten, deine Wahl</h2>
+      <p class="sub">Du kannst die App nutzen, ohne dich anzumelden. Als Name reicht ein Spitzname.</p>
+      <ul class="checks">
+        <li><strong>Ohne Konto:</strong> Alles bleibt auf deinem Handy.</li>
+        <li><strong>Mit Cloud-Konto:</strong> freiwillig und erst ab 16 Jahren. Die Server stehen in der EU.</li>
+        <li><strong>Eine Anmeldung für beide Apps:</strong> Das Konto gilt auch im AzubiPlaner.</li>
+        <li>Keine Werbung, kein Tracking, keine Käufe.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="weiter" class="split">
+    <div>
+      <h2>Nach der Schule geht es weiter</h2>
+      <p class="sub" style="margin-bottom:0">Du fängst eine Ausbildung an? Dann nimm deine Lernkarten, Termine und Noten einfach in den AzubiPlaner mit. Das geht mit einer Datei, und umgekehrt klappt es auch.</p>
+      <a class="mehr" href="../azubiplaner/index.html">Den AzubiPlaner ansehen</a>
+    </div>
+    <div class="weiter">
+      <div class="seite"><img src="img/icon.png" alt="" width="88" height="88">SchulPlaner<small>Schule</small></div>
+      <div>
+        <svg class="pfeil" viewBox="0 0 74 26" aria-hidden="true"><path d="M4 13h64M58 4l10 9-10 9"/></svg>
+        <ul><li>Lernkarten</li><li>Termine</li><li>Noten</li></ul>
+        <svg class="pfeil" viewBox="0 0 74 26" aria-hidden="true"><path d="M70 13H6M16 4L6 13l10 9"/></svg>
+      </div>
+      <div class="seite"><img src="../img/azubiplaner.png" alt="" width="88" height="88">AzubiPlaner<small>Ausbildung</small></div>
+    </div>
+  </section>
+
+  <section id="vorschau">
+    <h2>Klick dich durch</h2>
+    <p class="sub">So sieht der SchulPlaner aus. Wähl einen Bereich aus.</p>
+    <div class="tour">
+      <div class="tour-list" role="tablist" aria-label="Bereiche der App">
+        <button class="tour-item" role="tab" aria-selected="true" data-img="img/light_27_startseite_kacheln.jpg"><strong>Startseite</strong><span>Dein Tag auf einen Blick: Stundenplan, nächste Arbeit, Notenschnitt und Ferien.</span><small>Alles steckt in Kacheln. Du entscheidest, was wo steht.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_06_aufgaben.jpg"><strong>Hausaufgaben</strong><span>Was ist heute dran, was morgen? Erledigtes hakst du einfach ab.</span><small>Als Abgabe schlägt dir die App gleich die nächste Stunde in dem Fach vor.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_13_stundenplan.jpg"><strong>Stundenplan</strong><span>Mit deinen Stundenzeiten und Räumen, Tag für Tag.</span><small>Wechselt dein Plan jede Woche? Dann schalte die A/B-Wochen ein.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_09_fach_wunschnote.jpg"><strong>Noten &amp; Wunschnote</strong><span>Sag der App, welchen Schnitt du möchtest. Sie zeigt dir, welche Note du dafür brauchst.</span><small>Das klappt mit Noten von 1 bis 6 und mit Punkten von 0 bis 15.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_14_zeugnis.jpg"><strong>Zeugnis</strong><span>Alle Zeugnisnoten eines Halbjahrs auf einer Seite.</span><small>Den Zeugnisschnitt rechnet die App für dich aus.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_11_arbeiten.jpg"><strong>Klassenarbeiten &amp; Tests</strong><span>Der Countdown zeigt, wie viele Tage dir noch bleiben.</span><small>Zu jeder Arbeit kannst du Lernziele aufschreiben und abhaken.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_28_lernplan.jpg"><strong>Lernplan</strong><span>Aus vielen Themen werden kleine Schritte, Woche für Woche.</span><small>Trag ein, was drankommt. Die App verteilt die Themen auf die Wochen bis zur Arbeit.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/dark_03_kalender.jpg"><strong>Kalender</strong><span>Ferien und Feiertage sind schon drin. Deine Termine kommen dazu.</span><small>Ob Training oder Klassenfahrt: Du siehst sofort, was ansteht.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="img/light_15_lernen.jpg"><strong>Lernkarten</strong><span>Vokabeln und mehr üben, auch mit Bildern.</span><small>Die Lern-Serie zählt, wie viele Tage du schon am Stück gelernt hast.</small></button>
+      </div>
+      <div class="phone"><img id="tourShot" src="img/light_27_startseite_kacheln.jpg" alt="Vorschau des gewählten Bereichs" width="720" height="1600"></div>
+    </div>
+  </section>
+
+  <section id="fragen">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Was kostet der SchulPlaner?</summary><p>Nichts. Die App ist kostenlos und werbefrei.</p></details>
+    <details><summary>Für welche Klassen ist die App?</summary><p>Für die Klassen 5 bis 13 an allen weiterführenden Schulen in Deutschland.</p></details>
+    <details><summary>Brauche ich ein Konto?</summary><p>Nein. Ohne Konto bleibt alles auf deinem Handy. Ab 16 Jahren kannst du freiwillig ein Cloud-Konto anlegen.</p></details>
+    <details><summary>Ist die App für Kinder geeignet?</summary><p>Ja. Es gibt keine Werbung und kein Tracking, ein Spitzname reicht, und ein Konto ist erst ab 16 Jahren möglich.</p></details>
+    <details><summary>Gibt es die App fürs iPhone?</summary><p>Noch nicht. Eine Version fürs iPhone ist geplant, zurzeit gibt es den SchulPlaner nur für Android.</p></details>
+  </section>
+
+  <section id="download">
+    <div class="card dl">
+      <img class="icon" src="img/icon.png" alt="" width="72" height="72">
+      
+      <h2>Teste den SchulPlaner mit</h2>
+      <p class="sub">Der SchulPlaner ist gerade im Test. Möchtest du ihn schon vor allen anderen ausprobieren? Dann schreib uns über das Kontaktformular.</p>
+
+      <a class="testen" href="../kontakt.html?app=schulplaner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.2 8.8A2.1 2.1 0 0 0 6.6 21h10.8a2.1 2.1 0 0 0 1.8-3.2L14 9V3"/><path d="M7.6 15h8.8"/></svg><span><small>Gerade im Test</small><b>Jetzt mittesten</b></span></a>
+
+      <span class="cta-note">Du bist noch unter 18? Dann sprich bitte zuerst mit deinen Eltern.</span>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="../impressum.html">Impressum</a> · <a href="../index.html">Alle Apps</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="konto-loeschen.html">Konto löschen</a><br>
+    
+    © SchulPlaner · Karte: Natural Earth (gemeinfrei)
+
+  </div>
+</footer>
+
+<script>
+  const shot = document.getElementById('tourShot');
+  const items = [...document.querySelectorAll('.tour-item')];
+  items.forEach((b) => b.addEventListener('click', () => {
+    items.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    (window.paSwap || ((i, s) => { i.src = s; }))(shot, b.dataset.img);
+    shot.alt = 'Vorschau: ' + b.querySelector('strong').textContent;
+  }));
+</script>
+<script src="../i18n.js?v=c3cbbaee" defer></script>
+<script src="../site.js?v=0e957efb" defer></script>
+<script src="../effekte.js?v=2eb09f2e" defer></script>
+</body>
+</html>

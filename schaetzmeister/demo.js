@@ -1,9 +1,11 @@
 (function () {
   var box = document.getElementById('smDemo');
   if (!box || !window.SM_DEMO) return;
-  var en = (document.documentElement.lang || 'de').toLowerCase().indexOf('en') === 0;
-  var L = en ? 'en' : 'de';
-  var nf = function (v, dec) { return new Intl.NumberFormat(en ? 'en-US' : 'de-DE', { maximumFractionDigits: dec }).format(v); };
+  var L = document.documentElement.getAttribute('data-lang') || ((document.documentElement.lang || 'de').toLowerCase().indexOf('en') === 0 ? 'en' : 'de');
+  var en = L !== 'de';
+  var X = window.PA_L || {}, P = function (s) { return X[s] || s; };
+  var LOC = { de: 'de-DE', en: 'en-US' }[L] || L;
+  var nf = function (v, dec) { return new Intl.NumberFormat(LOC, { maximumFractionDigits: dec }).format(v); };
   var T = en ? {
     q: 'Question {i} of 5', pts: 'points', guess: 'Your estimate', go: 'Estimate', next: 'Next question', last: 'See result',
     right: 'Correct answer', yours: 'Your estimate', high: 'too high', low: 'too low', bull: 'Bullseye!',
@@ -17,6 +19,7 @@
     sus: 'Die richtige Antwort ist …', skip: 'Tippen zum Überspringen',
     empty: 'Bitte gib eine Zahl ein.', neg: 'Bitte gib eine Zahl größer als 0 ein.'
   };
+  if (en) for (var tk in T) T[tk] = P(T[tk]);
   var CAT = {
     autos: ['Autos & Fahrzeuge', 'Cars & vehicles'], technik: ['Technik', 'Technology'], natur: ['Tiere & Natur', 'Animals & nature'],
     geografie: ['Geografie', 'Geography'], wissen: ['Allgemeinwissen', 'General knowledge'], wohnen: ['Bauwerke & Wohnen', 'Buildings & living'],
@@ -27,33 +30,36 @@
   function verdict(p) {
     var v = [[980, 'Volltreffer!', 'Direct hit!'], [900, 'Fast perfekt!', 'Almost perfect!'], [800, 'Treffer!', 'Hit!'],
       [600, 'Gut geschätzt', 'Good estimate'], [400, 'Ganz ordentlich', 'Not bad'], [200, 'Daneben', 'Off the mark'], [0, 'Weit daneben', 'Way off']];
-    for (var i = 0; i < v.length; i++) if (p >= v[i][0]) return v[i][en ? 2 : 1];
+    for (var i = 0; i < v.length; i++) if (p >= v[i][0]) return en ? P(v[i][2]) : v[i][1];
   }
   function message(t) {
     var m = [[4500, 'Legendär! Du bist der Schätzmeister.', 'Legendary! You are the Estimaster.'],
       [4000, 'Heute bist du ein echter Schätzmeister!', 'Today you are a true Estimaster!'],
       [3000, 'Starke Runde, gutes Gespür!', 'Strong round, good instincts!'], [2000, 'Solide geschätzt.', 'Solid estimating.'],
       [1000, 'Da geht noch was.', 'There is room for more.'], [0, 'Nächste Runde wird besser!', 'The next round will be better!']];
-    for (var i = 0; i < m.length; i++) if (t >= m[i][0]) return m[i][en ? 2 : 1];
+    for (var i = 0; i < m.length; i++) if (t >= m[i][0]) return en ? P(m[i][2]) : m[i][1];
   }
+  var DEC = '.', GRP = ',';
+  try { new Intl.NumberFormat(LOC).formatToParts(1234567.8).forEach(function (x) { if (x.type === 'decimal') DEC = x.value; if (x.type === 'group') GRP = x.value; }); }
+  catch (e) { if (!en) { DEC = ','; GRP = '.'; } }
   function parse(s) {
-    s = String(s).replace(/[\s ']/g, '');
+    s = String(s).replace(/[\s ']/g, '');
     if (!s) return NaN;
-    if (en) {
+    if (DEC === '.') {
       if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
       else s = s.replace(',', '.');
     } else {
       if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
-      else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+      else if (GRP === '.' && /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
     }
     return /^\d*\.?\d+$/.test(s) ? parseFloat(s) : NaN;
   }
-  var DEC = en ? '.' : ',', GRP = en ? ',' : '.';
   function liveFormat(input) {
     var v = input.value, pos = input.selectionStart == null ? v.length : input.selectionStart;
     var clean = '', before = 0, hasDec = false;
     for (var i = 0; i < v.length; i++) {
-      var c = v.charAt(i), keep = /\d/.test(c) || (c === DEC && !hasDec);
+      var c = v.charAt(i); if ((c === '.' || c === ',') && c !== GRP) c = DEC;
+      var keep = /\d/.test(c) || (c === DEC && !hasDec);
       if (c === DEC && keep) hasDec = true;
       if (keep) { clean += c; if (i < pos) before++; }
     }
@@ -100,7 +106,7 @@
   function ask() {
     var q = round[idx];
     box.innerHTML = head() +
-      '<div class="smd-cat">' + esc(CAT[q.cat] ? CAT[q.cat][en ? 1 : 0] : q.cat) + '</div>' +
+      '<div class="smd-cat">' + esc(CAT[q.cat] ? (en ? P(CAT[q.cat][1]) : CAT[q.cat][0]) : q.cat) + '</div>' +
       '<h3 class="smd-q">' + esc(q.q[L]) + '</h3>' +
       '<form class="smd-form" novalidate><label class="smd-in"><input inputmode="decimal" autocomplete="off" placeholder="' + T.guess + '" aria-label="' + T.guess + '">' +
       (q.u[L] ? '<span>' + esc(q.u[L]) + '</span>' : '') + '</label><button type="submit">' + T.go + '</button></form>' +
@@ -155,7 +161,7 @@
     total += p;
     results.push({ q: q, g: g, p: p });
     var u = q.u[L] ? ' ' + esc(q.u[L]) : '';
-    var devTxt = Math.abs(dev) < 1 ? T.bull : nf(Math.abs(dev), Math.abs(dev) < 10 ? 1 : 0) + (en ? '% ' : ' % ') + (dev > 0 ? T.high : T.low);
+    var devTxt = Math.abs(dev) < 1 ? T.bull : nf(Math.abs(dev), Math.abs(dev) < 10 ? 1 : 0) + (/^(en|zh|it|pt|nl|id|tr)$/.test(L) ? '% ' : ' % ') + (dev > 0 ? T.high : T.low);
     box.innerHTML = head(true) +
       '<h3 class="smd-q small">' + esc(q.q[L]) + '</h3>' +
       '<div class="smd-res"><div class="smd-pts"><b>' + nf(p, 0) + '</b> ' + T.pts + '<span>' + verdict(p) + '</span></div>' +
@@ -237,5 +243,19 @@
     '@media (max-width:560px){.smd{padding:20px;border-radius:20px}.smd-vals{grid-template-columns:1fr}.smd-pts b{font-size:40px}.smd-form button{flex:1 1 100%}}';
   document.head.appendChild(css);
   box.classList.add('smd');
-  newRound();
+  function los() {
+    var x = window.SM_DEMO_L;
+    if (L !== 'de' && L !== 'en') {
+      if (x) all.forEach(function (q, i) { if (x[i]) { q.q[L] = x[i][0]; q.u[L] = x[i][1]; q.ex[L] = x[i][2]; } });
+      if (x) all = all.filter(function (q) { return q.q[L]; }); else L = 'en';
+    }
+    newRound();
+  }
+  if (L === 'de' || L === 'en') los();
+  else {
+    var s = document.createElement('script');
+    s.src = (document.documentElement.getAttribute('data-pa-pagelang') === 'de' ? '' : '../') + 'fragen/' + L + '.js';
+    s.onload = s.onerror = los;
+    document.head.appendChild(s);
+  }
 })();

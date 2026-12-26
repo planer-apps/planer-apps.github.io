@@ -107,6 +107,7 @@ window.PA_EN = {
   "Nur auf Deutsch": "German only",
   "12 Sprachen": "12 languages",
   "12 Sprachen:": "12 languages:",
+  "In sieben Farben": "In seven colors",
   "Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Türkisch, Ukrainisch, Bulgarisch und Chinesisch": "English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Bulgarian and Chinese",
 
   "Schreib uns.": "Write to us.",

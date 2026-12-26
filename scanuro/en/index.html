@@ -126,6 +126,33 @@
     .darf em.ja { color: var(--dunkel); background: var(--accent); }
     @media (max-width: 420px) { .darf { padding: 6px 16px; } .darf li { gap: 12px; } }
 
+    @property --farbe { syntax: "<color>"; inherits: true; initial-value: #2CC9B0; }
+    #farben { --farbe: #2CC9B0; --accent: var(--farbe); transition: --farbe .45s; }
+    #farben .akzent { color: var(--accent); }
+    #farben .sub { margin-bottom: 26px; }
+    .kreise { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 6px; max-width: 480px; }
+    .kreise legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .kreise label { position: relative; width: 62px; display: grid; justify-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text-2); cursor: pointer; }
+    .kreise input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .kreise i { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--k); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(255, 255, 255, .55); transition: box-shadow .2s, transform .2s; }
+    .kreise i::after { content: ""; width: 9px; height: 17px; margin-top: -4px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg) scale(.4); opacity: 0; transition: opacity .2s, transform .2s; }
+    .kreise input:checked + i { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent); }
+    .kreise input:checked + i::after { opacity: 1; transform: rotate(45deg); }
+    .kreise input:checked ~ span { color: var(--text); }
+    .kreise input:focus-visible + i { outline: 3px solid #fff; outline-offset: 8px; }
+    @media (hover: hover) and (pointer: fine) { .kreise label:hover i { transform: scale(1.07); } }
+    .buehne { display: flex; align-items: center; justify-content: center; gap: 34px; }
+    .buehne .symbol { flex: none; width: 116px; text-align: center; font-size: 15px; font-weight: 600; }
+    .buehne .symbol .lagen { margin-bottom: 10px; border-radius: 27px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 22px 46px -16px color-mix(in srgb, var(--accent) 75%, transparent); }
+    .buehne .symbol img { width: 100%; height: auto; }
+    #farben .phone.phone { flex: none; width: min(290px, 60vw); margin: 0; }
+    .lagen { display: grid; }
+    .lagen img { grid-area: 1 / 1; display: block; }
+    .lagen img.neu { animation: farbe-ein .45s ease-out; }
+    @keyframes farbe-ein { from { opacity: 0; } }
+    @media (max-width: 1080px) and (min-width: 861px) { .kreise { max-width: 290px; } .buehne { gap: 22px; } .buehne .symbol { width: 92px; } .buehne .symbol .lagen { border-radius: 21px; } #farben .phone.phone { width: 260px; } }
+    @media (max-width: 520px) { .kreise { max-width: 290px; } .buehne { gap: 18px; } .buehne .symbol { width: 24%; max-width: 92px; font-size: 14px; } .buehne .symbol .lagen { border-radius: 21px; } #farben .phone.phone { --r: 28px; --p: 7px; } }
+
     .sprachen { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
     .sprachen li { padding: 6px 14px; border-radius: 99px; font-size: 14px; font-weight: 700; background: var(--muted); border: 1px solid var(--border); }
     #ansicht h3 { margin: 28px 0 0; font-size: 19px; }
@@ -143,7 +170,7 @@
     .testen svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .testen small { display: block; font-size: 13px; font-weight: 700; line-height: 1.25; }
     .testen b { display: block; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .testen, .play, .tour-item { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .testen, .play, .tour-item, #farben, .kreise i, .kreise i::after { transition: none; } .lagen img.neu { animation: none; } }
   </style>
   <link rel="stylesheet" href="../../site.css?v=9cb529cf">
   <link rel="stylesheet" href="../../effekte.css?v=46ca4b87">
@@ -216,7 +243,7 @@
 
       <span class="cta-note">Free and without ads. For phones with Android 8 or later.</span>
     </div>
-    <div class="phone"><img src="../img/sc_en_1_linkcheck.jpg" alt="Link check in Scanuro: the app shows the real address and warns about a possibly fake link" width="720" height="1600"></div>
+    <div class="phone"><img src="../img/sc_en_6_scan.jpg" alt="Scanning with Scanuro: the camera shows a QR code on a small sign standing on a café table" width="720" height="1600"></div>
   </div>
 
   <section id="linkcheck">
@@ -293,8 +320,30 @@
     </div>
   </section>
 
+  <section id="farben" class="split">
+    <div>
+      <h2>Your color, <span class="akzent">your icon</span></h2>
+      <p class="sub">Pick one of seven colors. The app icon on your home screen changes to match.</p>
+      <fieldset class="kreise">
+        <legend>App color</legend>
+        <label style="--k:#0C8475"><input type="radio" name="farbe" value="#2CC9B0" autocomplete="off" checked data-name="teal" data-bild="../img/sc_en_farbe_tuerkis.jpg" data-symbol="../img/sc_symbol_tuerkis.png"><i></i><span>Teal</span></label>
+        <label style="--k:#2A66D9"><input type="radio" name="farbe" value="#6EA8FF" autocomplete="off" data-name="blue" data-bild="../img/sc_en_farbe_blau.jpg" data-symbol="../img/sc_symbol_blau.png"><i></i><span>Blue</span></label>
+        <label style="--k:#7446D4"><input type="radio" name="farbe" value="#B093FF" autocomplete="off" data-name="purple" data-bild="../img/sc_en_farbe_lila.jpg" data-symbol="../img/sc_symbol_lila.png"><i></i><span>Purple</span></label>
+        <label style="--k:#C2307A"><input type="radio" name="farbe" value="#FF8CBF" autocomplete="off" data-name="pink" data-bild="../img/sc_en_farbe_pink.jpg" data-symbol="../img/sc_symbol_pink.png"><i></i><span>Pink</span></label>
+        <label style="--k:#DC1228"><input type="radio" name="farbe" value="#FF525D" autocomplete="off" data-name="red" data-bild="../img/sc_en_farbe_rot.jpg" data-symbol="../img/sc_symbol_rot.png"><i></i><span>Red</span></label>
+        <label style="--k:#B8530A"><input type="radio" name="farbe" value="#FFA35C" autocomplete="off" data-name="orange" data-bild="../img/sc_en_farbe_orange.jpg" data-symbol="../img/sc_symbol_orange.png"><i></i><span>Orange</span></label>
+        <label style="--k:#2E7D32"><input type="radio" name="farbe" value="#6FD278" autocomplete="off" data-name="green" data-bild="../img/sc_en_farbe_gruen.jpg" data-symbol="../img/sc_symbol_gruen.png"><i></i><span>Green</span></label>
+      </fieldset>
+      <noscript><style>.kreise { display: none; }</style></noscript>
+    </div>
+    <div class="buehne">
+      <div class="symbol"><span class="lagen" data-alt="Scanuro app icon in {f}"><img src="../img/sc_symbol_tuerkis.png" alt="Scanuro app icon in teal" width="256" height="256" loading="lazy"></span>Scanuro</div>
+      <div class="phone"><span class="lagen" data-alt="Scanuro in {f}: the “Create” screen with a QR code"><img src="../img/sc_en_farbe_tuerkis.jpg" alt="Scanuro in teal: the “Create” screen with a QR code" width="720" height="1600" loading="lazy"></span></div>
+    </div>
+  </section>
+
   <section id="ansicht" class="split">
-    <div class="phone"><img src="../img/sc_en_4_settings.jpg" alt="Scanuro settings with the choice between simple and advanced view" width="720" height="1600" loading="lazy"></div>
+    <div class="phone"><img src="../img/sc_en_4_settings.jpg" alt="Scanuro settings: the choice between simple and advanced view at the top, the seven app colors below" width="720" height="1600" loading="lazy"></div>
     <div>
       <h2>Simple or advanced</h2>
       <p class="sub">When you first start the app, you choose how much you want to see. You can change it anytime later.</p>
@@ -348,8 +397,38 @@
     (window.paSwap || ((i, s) => { i.src = s; }))(shot, b.dataset.img);
     shot.alt = b.querySelector('strong').textContent;
   }));
+  const farben = document.getElementById('farben');
+  const kreise = [...farben.querySelectorAll('input')];
+  const lagen = [farben.querySelector('.phone .lagen'), farben.querySelector('.symbol .lagen')];
+  const paare = new Map([[kreise[0], lagen.map((l) => l.firstElementChild)]]);
+  const lade = (k) => {
+    if (!paare.has(k)) paare.set(k, [k.dataset.bild, k.dataset.symbol].map((src, n) => {
+      const i = new Image(lagen[n].firstElementChild.width, lagen[n].firstElementChild.height);
+      i.src = src; i.className = 'neu';
+      return i;
+    }));
+    return paare.get(k);
+  };
+  const zeige = (k) => {
+    farben.style.setProperty('--farbe', k.value);
+    const paar = lade(k);
+    Promise.all(paar.map((i) => i.decode().catch(() => {}))).then(() => {
+      if (!k.checked) return;
+      paar.forEach((i, n) => {
+        if (!i.naturalWidth) return;
+        [...lagen[n].children].forEach((x) => { x.alt = ''; });
+        i.alt = lagen[n].dataset.alt.replace('{f}', k.dataset.name);
+        if (lagen[n].lastElementChild !== i) { i.className = 'neu'; lagen[n].append(i); }
+      });
+    });
+  };
+  kreise.forEach((k) => k.addEventListener('change', () => zeige(k)));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); kreise.forEach(lade); } }, { rootMargin: '200px' });
+    io.observe(farben);
+  }
 </script>
-<script src="../../i18n.js?v=1d47c8b1" defer></script>
+<script src="../../i18n.js?v=f1f2dcc2" defer></script>
 <script src="../../site.js?v=0e957efb" defer></script>
 <script src="../../effekte.js?v=eacc448f" defer></script>
 </body>

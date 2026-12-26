@@ -1,0 +1,356 @@
+<!doctype html>
+<html class="pa-sc" data-pa-pagelang="en" data-pa-alt="../index.html" lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scanuro: QR code scanner with link check</title>
+  <meta name="description" content="Scanuro reads QR codes and barcodes and shows you where a link leads before you open it. No ads, no account, no internet permission.">
+  <link rel="icon" href="../img/icon.png">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Planer-Apps">
+  <meta property="og:title" content="Scanuro: QR code scanner with link check">
+  <meta property="og:description" content="See where a link leads first. Then open it. No ads, no account, no internet permission.">
+  <meta property="og:url" content="https://planer-apps.github.io/scanuro/en/">
+  <meta property="og:image" content="https://planer-apps.github.io/img/og-scanuro-en.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <style>
+    :root {
+      --bg: #07181B; --surface: #0E272B; --muted: #15363A; --border: #1F4A4E;
+      --text: #EDF7F6; --text-2: #9DB9B9; --accent: #5EEAD4; --dunkel: #08292B; --petrol: #17665F; --warn: #FFC23D;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); overflow-x: hidden;
+      font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    header.top .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: var(--text); text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    nav.links { margin-left: auto; display: flex; gap: 20px; }
+    nav.links a { color: var(--text-2); text-decoration: none; font-weight: 600; font-size: 15px; }
+    nav.links a:hover { color: var(--text); }
+    @media (max-width: 720px) { nav.links { display: none; } }
+
+    .hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+    .hero > * { min-width: 0; }
+    .hero h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -0.02em; }
+    .hero h1 span { color: var(--accent); }
+    .hero p.lead { font-size: 20px; color: var(--text-2); margin: 0 0 26px; max-width: 34em; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .badge { background: var(--muted); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; color: var(--text-2); }
+    .cta-note { display: block; margin-top: 10px; font-size: 14px; color: var(--text-2); }
+    
+    .phone { position: relative; width: min(320px, 78vw); margin: 0 auto; border-radius: 48px; padding: 12px;
+      background: linear-gradient(145deg, #6B8A88 0%, #234443 20%, #12292A 50%, #234443 80%, #5A7977 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 0 0 4px #0A0E15, 0 0 0 1px rgba(0, 0, 0, .35),
+        0 34px 70px -24px rgba(0, 0, 0, .7), 0 0 80px -20px color-mix(in srgb, var(--accent) 50%, transparent); }
+    .phone::before { content: ""; position: absolute; z-index: 2; top: 21px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+      background: radial-gradient(circle, #1C2638 0 22%, #05070B 32%); box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .55); }
+    .phone::after { content: ""; position: absolute; right: -3px; top: 22%; width: 4px; height: 70px; border-radius: 0 4px 4px 0;
+      background: linear-gradient(90deg, #3A4455, #7A879B); box-shadow: 0 90px 0 0 #5A6679; }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 37px; aspect-ratio: 720 / 1600; object-fit: cover; background: var(--muted);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .6); }
+    
+    .play { display: inline-block; border-radius: 12px; transition: transform .15s; }
+    .play:hover { transform: translateY(-2px); }
+    .play:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .play img { display: block; height: 60px; width: auto; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 40px; } }
+
+    section { padding: 56px 0; }
+    h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; text-wrap: balance; }
+    p.sub { color: var(--text-2); margin: 0 0 32px; max-width: 40em; }
+
+    .tour { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: center; }
+    .tour-list { display: grid; gap: 10px; }
+    .tour-item { text-align: left; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 16px; padding: 16px 18px; font: inherit; cursor: pointer; transition: border-color .15s, transform .15s; }
+    .tour-item strong { display: block; font-size: 18px; }
+    .tour-item span { color: var(--text-2); font-size: 15px; }
+    .tour-item small { display: block; margin-top: 6px; color: var(--text-2); font-size: 14px; opacity: .85; }
+    .tour-item[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+    .tour-item:hover { transform: translateY(-1px); }
+    @media (max-width: 860px) { .tour { grid-template-columns: 1fr; } .tour .phone { order: -1; } }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; min-width: 0; }
+    .card .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; background: var(--muted); }
+    .card h3 { margin: 0 0 6px; font-size: 19px; }
+    .card p { margin: 0; color: var(--text-2); font-size: 16px; }
+    .card code { display: inline-block; max-width: 100%; margin: 2px 0 10px; padding: 4px 10px; border-radius: 8px; background: #06120F; border: 1px solid var(--border); color: var(--warn);
+      font: 600 14px/1.4 ui-monospace, Consolas, "Roboto Mono", monospace; overflow-wrap: anywhere; }
+    .dl { text-align: center; padding: 44px 24px; background: radial-gradient(90% 140% at 50% 0%, color-mix(in srgb, var(--petrol) 70%, transparent), transparent 75%), var(--surface); }
+    .dl .icon { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 14px; }
+    .dl p.sub { margin: 0 auto 24px; }
+    .dl .cta-note { margin-top: 14px; }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .split > * { min-width: 0; }
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+    ul.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    ul.checks li { padding-left: 32px; position: relative; }
+    ul.checks li::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--dunkel); font-size: 13px; display: grid; place-items: center; font-weight: 800; }
+
+    .adresse { padding: 26px; border-radius: 26px; border: 1px solid var(--border); background: linear-gradient(135deg, var(--petrol), var(--dunkel)); }
+    .adresse small { display: block; font-size: 14px; font-weight: 700; color: #BFE5DF; }
+    .adresse code { display: block; margin: 8px 0 0; padding: 14px 16px; border-radius: 14px; background: rgba(4, 18, 20, .6); font: 600 16px/1.6 ui-monospace, Consolas, "Roboto Mono", monospace; color: #DDEFED; overflow-wrap: anywhere; }
+    .adresse code s { color: #9FC0BD; text-decoration-color: var(--warn); text-decoration-thickness: 1.5px; }
+    .adresse code b { color: var(--accent); white-space: nowrap; }
+    .adresse .pfeil { display: block; width: 26px; height: 34px; margin: 14px auto; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .adresse strong { display: block; margin-top: 4px; font-size: clamp(23px, 3vw, 32px); line-height: 1.2; letter-spacing: -.01em; overflow-wrap: anywhere; }
+    .adresse p { margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: #7A1616; color: #fff; font-size: 15px; font-weight: 600; }
+    
+    .ehrlich { display: flex; gap: 14px; align-items: flex-start; margin: 20px 0 0; padding: 18px 20px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--warn) 55%, transparent);
+      background: color-mix(in srgb, var(--warn) 10%, var(--surface)); font-size: 17px; font-weight: 600; }
+    .ehrlich svg { flex: none; width: 26px; height: 26px; margin-top: 1px; fill: none; stroke: var(--warn); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #linkcheck .grid { margin-top: 32px; }
+
+    .darf { list-style: none; margin: 0; padding: 10px 24px; border-radius: 26px; border: 1px solid var(--border); background: var(--surface); }
+    .darf li { display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--border); }
+    .darf li:first-child { border-top: 0; }
+    .darf .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--muted); }
+    .darf .ico svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .darf strong { display: block; line-height: 1.3; }
+    .darf small { display: block; color: var(--text-2); font-size: 14px; line-height: 1.4; }
+    .darf em { font-style: normal; font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 99px; color: var(--text-2); background: var(--muted); white-space: nowrap; }
+    .darf em.ja { color: var(--dunkel); background: var(--accent); }
+    @media (max-width: 420px) { .darf { padding: 6px 16px; } .darf li { gap: 12px; } }
+
+    .sprachen { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .sprachen li { padding: 6px 14px; border-radius: 99px; font-size: 14px; font-weight: 700; background: var(--muted); border: 1px solid var(--border); }
+    #ansicht h3 { margin: 28px 0 0; font-size: 19px; }
+
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { color: var(--text-2); margin: 10px 0 0; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--text-2); font-size: 14px; }
+
+    .testen { display: inline-flex; align-items: center; gap: 14px; min-height: 60px; padding: 9px 22px 9px 18px; border-radius: 14px; text-decoration: none; text-align: left;
+      background: var(--accent); color: var(--dunkel); box-shadow: 0 14px 34px -14px rgba(94, 234, 212, .7); transition: transform .15s, box-shadow .15s; }
+    .testen:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -14px rgba(94, 234, 212, .9); }
+    .testen:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .testen svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .testen small { display: block; font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .testen b { display: block; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .testen, .play, .tour-item { transition: none; } }
+  </style>
+  <link rel="stylesheet" href="../../site.css?v=9cb529cf">
+  <link rel="stylesheet" href="../../effekte.css?v=46ca4b87">
+  <script src="../../effekte-schalter.js?v=2afa4f3c"></script>
+  <script>(function(){var d=document.documentElement,c="",l,p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else if(/(google|bing|yandex|duckduck|apple|petal)bot|google-inspectiontool|googleother|crawler|spider|slurp/i.test(navigator.userAgent))l=p||"de";else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
+  <link rel="canonical" href="https://planer-apps.github.io/scanuro/en/">
+  <link rel="alternate" hreflang="de" href="https://planer-apps.github.io/scanuro/">
+  <link rel="alternate" hreflang="en" href="https://planer-apps.github.io/scanuro/en/">
+  <link rel="alternate" hreflang="x-default" href="https://planer-apps.github.io/scanuro/en/">
+  <meta name="theme-color" content="#0B1524">
+  <link rel="apple-touch-icon" href="../../img/scanuro.png">
+</head>
+<body>
+<nav class="pa-bar" aria-label="Planer-Apps">
+  <div class="pa-in">
+    <a class="pa-logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="paLogoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2CC9B0"/><stop offset="1" stop-color="#0F9F8C"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#paLogoG)"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#0E1A2B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Planer-Apps</span></a>
+    <details class="pa-apps">
+      <summary>Alle Apps</summary>
+      <div class="pa-menu">
+        <a href="../../index.html#apps"><span class="pa-all">◆</span><strong>Übersicht</strong><small>Alle Planer-Apps auf einen Blick</small></a>
+        <hr>
+        <a href="../../azubiplaner/index.html"><img src="../../img/azubiplaner.png" alt=""><strong>AzubiPlaner</strong><small>Für Auszubildende</small></a>
+        <a href="../../schulplaner/index.html"><img src="../../img/schulplaner.png" alt=""><strong>SchulPlaner<span class="pa-soon">im Test</span></strong><small>Für Schülerinnen und Schüler</small></a>
+        <a href="../../schaetzmeister/index.html" data-en-href="../../schaetzmeister/en/index.html"><img src="../../img/schaetzmeister.png" alt=""><strong>Schätzmeister</strong><small>Das Schätzspiel für zwischendurch</small></a>
+        <a href="../../scanuro/index.html" data-en-href="../../scanuro/en/index.html"><img src="../../img/scanuro.png" alt=""><strong>Scanuro<span class="pa-soon">im Test</span></strong><small>QR-Code Scanner mit Link-Check</small></a>
+      </div>
+    </details>
+    <div class="pa-right">
+      <a class="pa-link" href="../../kontakt.html">Kontakt</a>
+      <details class="pa-lang">
+        <summary aria-label="Sprache"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="pa-cur">DE</span></summary>
+        <div class="pa-menu pa-langs">
+          <button type="button" data-lang="de"><b>DE</b>Deutsch</button>
+          <button type="button" data-lang="en"><b>EN</b>English</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</nav>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="../img/icon.png" alt="">Scanuro</a>
+    <nav class="links">
+      <a href="#linkcheck">Link check</a>
+      <a href="#datenschutz">Privacy</a>
+      <a href="#funktionen">Features</a>
+      <a href="#fragen">Questions</a>
+      
+      <a href="#download">Test it</a>
+
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>See where it goes.<br><span>Then open it.</span></h1>
+      <p class="lead">Scanuro reads QR codes and barcodes and shows you where a link leads before you open it. No ads, no account and no internet permission.</p>
+      <div class="badges">
+        <span class="badge">Link check</span>
+        <span class="badge">Ad-free</span>
+        <span class="badge">No tracking</span>
+        <span class="badge">No account needed</span>
+        <span class="badge">12 languages</span>
+      </div>
+      
+      <a class="testen" href="../../kontakt.html?app=scanuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.2 8.8A2.1 2.1 0 0 0 6.6 21h10.8a2.1 2.1 0 0 0 1.8-3.2L14 9V3"/><path d="M7.6 15h8.8"/></svg><span><small>Currently in testing</small><b>Become a tester</b></span></a>
+
+      <span class="cta-note">Free and without ads. For phones with Android 8 or later.</span>
+    </div>
+    <div class="phone"><img src="../img/sc_en_1_linkcheck.jpg" alt="Link check in Scanuro: the app shows the real address and warns about a possibly fake link" width="720" height="1600"></div>
+  </div>
+
+  <section id="linkcheck">
+    <div class="split">
+      <div>
+        <h2>The link check takes a look first</h2>
+        <p class="sub" style="margin-bottom:0">You can’t tell what’s inside a QR code just by looking at it. That’s why Scanuro shows you the real address after scanning, large and clear. If something stands out, you get a hint. Whether you open the link is up to you.</p>
+        <p class="ehrlich"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><span>The check is an aid: it cannot detect every fraudulent site and may sometimes flag harmless links.</span></p>
+      </div>
+      <div class="adresse">
+        <small>This is in the QR code (made-up example)</small>
+        <code><s>https://my-bank.example@</s><b>parcel-info.example</b>/login</code>
+        <svg class="pfeil" viewBox="0 0 26 34" aria-hidden="true"><path d="M13 3v27M4 21l9 9 9-9"/></svg>
+        <small>This is where the link really leads</small>
+        <strong>parcel-info.example</strong>
+        <p>The part before the @ is a distraction. This site has nothing to do with the bank.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Hidden destinations</h3><code>my-bank.example@…</code><p>The part before the @ is a distraction. Scanuro shows you the address the link really leads to.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></div><h3>Imitated names</h3><code>rn for m, 1 for l</code><p>Some addresses look almost exactly like a well-known name. The app points out typical tricks.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/><path d="M4 7v10"/></svg></div><h3>Shortened links</h3><code>short.example/x7Kq</code><p>With short links you only see the real destination after opening. The app recognizes well-known link shorteners.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg></div><h3>Unencrypted sites</h3><code>http instead of https</code><p>On such sites, others in the same network may be able to read along. Don’t enter passwords there.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5"/><path d="M4 20h16"/></svg></div><h3>Program files</h3><code>update.apk</code><p>If a link leads straight to an app or a program, Scanuro tells you beforehand.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg></div><h3>Tracking tags</h3><code>?utm_source=…</code><p>Many links carry tags that companies use to analyze clicks. If you like, open them without.</p></div>
+    </div>
+  </section>
+
+  <section id="datenschutz" class="split">
+    <div>
+      <h2>No access to the internet</h2>
+      <p class="sub">Scanuro has no internet permission. So the app can’t send your scans anywhere, not even to us. Links are opened by your browser, and only when you tap the button.</p>
+      <ul class="checks">
+        <li>No account, no ads, no tracking</li>
+        <li>Your history stays on your phone</li>
+        <li>Delete the history anytime or turn it off completely</li>
+      </ul>
+    </div>
+    <ul class="darf">
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><strong>Camera</strong><small>Only for scanning. No images are stored.</small></span><em class="ja">Yes</em></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><span><strong>Internet</strong><small>The app does not have this permission.</small></span><em>No</em></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg></span><span><strong>Your photos</strong><small>The app only reads the image you pick yourself.</small></span><em>No</em></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><strong>Location</strong><small>Scanuro never asks for it.</small></span><em>No</em></li>
+    </ul>
+  </section>
+
+  <section id="funktionen">
+    <h2>Scan, create, find again</h2>
+    <p class="sub">Everything you want to do with QR codes and barcodes, in one small app.</p>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></svg></div><h3>Scan with the camera</h3><p>Point the camera, done. Scanuro reads QR codes and common barcodes.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg></div><h3>Read from images</h3><p>The code is in a photo or screenshot? Pick the image or share it with the app.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div><h3>Get it done right away</h3><p>Join a Wi-Fi network, save a contact, add an event or open a place on the map.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-4M14 21v-1"/></svg></div><h3>Your own QR codes</h3><p>For text, links, Wi-Fi, contacts and more. In color too if you like, ready to save and share.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div><h3>History with search</h3><p>Find old scans again quickly. With favorites and your own notes.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div><h3>Batch scan</h3><p>Capture many codes in a row without starting over each time. They all end up in one list.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></svg></div><h3>Save as a table</h3><p>Save your scans as a CSV file and open it in Excel, for example.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7c0-2 3.6-3 8-3s8 1 8 3-3.6 3-8 3-8-1-8-3z"/><path d="M4 7v10c0 2 3.6 3 8 3s8-1 8-3V7M4 12c0 2 3.6 3 8 3s8-1 8-3"/></svg></div><h3>Backup</h3><p>New phone? Create a backup and restore your history there.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M10 8h4M12 6v4"/></svg></div><h3>Quick start</h3><p>Start the scanner straight from a tile in the quick settings or from the app icon.</p></div>
+    </div>
+  </section>
+
+  <section id="vorschau">
+    <h2>Click through</h2>
+    <p class="sub">This is what Scanuro looks like. Pick an area.</p>
+    <div class="tour">
+      <div class="tour-list" role="tablist" aria-label="Areas of the app">
+        <button class="tour-item" role="tab" aria-selected="true" data-img="../img/sc_en_1_linkcheck.jpg"><strong>Link check</strong><span>The real address is right at the top. The app highlights anything that stands out.</span><small>Open, copy, share or rather delete: it’s your choice.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="../img/sc_en_5_wifi.jpg"><strong>Join Wi-Fi</strong><span>Scan the code and connect. No need to type the password.</span><small>The app recognizes contacts, events and places just as well.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="../img/sc_en_3_history.jpg"><strong>History</strong><span>All your scans in one place, with search and favorites.</span><small>Don’t want to keep anything? Just turn the history off.</small></button>
+        <button class="tour-item" role="tab" aria-selected="false" data-img="../img/sc_en_2_create.jpg"><strong>Create</strong><span>Type your text and your QR code is there.</span><small>Handy for your guest Wi-Fi, for example.</small></button>
+      </div>
+      <div class="phone"><img id="tourShot" src="../img/sc_en_1_linkcheck.jpg" alt="Preview of the selected area" width="720" height="1600" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="ansicht" class="split">
+    <div class="phone"><img src="../img/sc_en_4_settings.jpg" alt="Scanuro settings with the choice between simple and advanced view" width="720" height="1600" loading="lazy"></div>
+    <div>
+      <h2>Simple or advanced</h2>
+      <p class="sub">When you first start the app, you choose how much you want to see. You can change it anytime later.</p>
+      <ul class="checks">
+        <li><strong>Simple:</strong> Scan, history and create QR codes. Nothing more.</li>
+        <li><strong>Advanced:</strong> Adds batch scan, notes, zoom slider, colored codes and technical details.</li>
+        <li>You can also turn on each of these features one by one.</li>
+        <li>Runs on phones with Android 8 or later.</li>
+      </ul>
+      <h3>Scanuro speaks 12 languages</h3>
+      <ul class="sprachen"><li>English</li><li>German</li><li>French</li><li>Spanish</li><li>Italian</li><li>Portuguese</li><li>Dutch</li><li>Polish</li><li>Turkish</li><li>Russian</li><li>Ukrainian</li><li>Indonesian</li></ul>
+    </div>
+  </section>
+
+  <section id="fragen">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How much does Scanuro cost?</summary><p>Nothing. The app is free and ad-free.</p></details>
+    <details><summary>Does Scanuro detect every fraudulent site?</summary><p>No, no app can promise that. The link check looks for typical warning signs in the address. It can miss things and may sometimes flag harmless links. So always check for yourself whether the address matches what you expect.</p></details>
+    <details><summary>How does the app open links without internet access?</summary><p>Your browser does that. When you tap the button to open a link, Scanuro hands the address over to it. Nothing happens before that.</p></details>
+    <details><summary>Where are my scans stored?</summary><p>Only on your phone. You can delete single entries or the whole history, or turn off saving. Tables and backups are only created when you make them yourself.</p></details>
+    <details><summary>Which phones does Scanuro run on?</summary><p>On Android phones with Android 8 or later. There is no iPhone version.</p></details>
+    <details><summary>How can I contact you?</summary><p>Via the <a href="../../kontakt.html?app=scanuro">contact form</a> or by email to planer.apps.dev@gmail.com.</p></details>
+  </section>
+
+  <section id="download">
+    <div class="card dl">
+      <img class="icon" src="../img/icon.png" alt="" width="72" height="72">
+      
+      <h2>Help us test Scanuro</h2>
+      <p class="sub">Scanuro is currently being tested. Would you like to try the app before everyone else? Then write to us via the contact form.</p>
+
+      <a class="testen" href="../../kontakt.html?app=scanuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.2 8.8A2.1 2.1 0 0 0 6.6 21h10.8a2.1 2.1 0 0 0 1.8-3.2L14 9V3"/><path d="M7.6 15h8.8"/></svg><span><small>Currently in testing</small><b>Become a tester</b></span></a>
+
+      <span class="cta-note">Free and without ads. For phones with Android 8 or later.</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="datenschutz.html">Privacy policy</a> · <a href="../../impressum.html">Legal notice</a> · <a href="../../kontakt.html?app=scanuro">Contact</a> · <a href="../../index.html">All apps</a> · <a href="../" lang="de">Deutsch</a><br>
+    © Scanuro · QR Code is a registered trademark of DENSO WAVE INCORPORATED.
+    
+  </div>
+</footer>
+
+<script>
+  const shot = document.getElementById('tourShot');
+  const items = [...document.querySelectorAll('.tour-item')];
+  items.forEach((b) => b.addEventListener('click', () => {
+    items.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    (window.paSwap || ((i, s) => { i.src = s; }))(shot, b.dataset.img);
+    shot.alt = b.querySelector('strong').textContent;
+  }));
+</script>
+<script src="../../i18n.js?v=1d47c8b1" defer></script>
+<script src="../../site.js?v=0e957efb" defer></script>
+<script src="../../effekte.js?v=eacc448f" defer></script>
+</body>
+</html>

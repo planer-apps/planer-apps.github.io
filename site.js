@@ -1,61 +1,71 @@
 (function () {
   var root = document.documentElement;
 
-  function detect() {
-    try { var s = localStorage.getItem('pa_lang'); if (s === 'de' || s === 'en') return s; } catch (e) {}
-    var n = ((navigator.languages && navigator.languages[0]) || navigator.language || 'de').toLowerCase();
-    return n.indexOf('de') === 0 ? 'de' : 'en';
-  }
-  var lang = root.getAttribute('data-lang') || detect();
+  var lang = root.getAttribute('data-lang') || 'de';
   root.setAttribute('data-lang', lang);
-  root.setAttribute('lang', lang);
-  var D = (lang === 'en' && window.PA_EN) || {};
+  var EN = window.PA_EN || {}, X = window.PA_L || {};
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function look(k) {
+    if (lang === 'de') return '';
+    if (lang === 'en') return EN[k] || '';
+    return X[k] || (EN[k] ? X[EN[k]] || EN[k] : '');
+  }
   window.paT = function (s, vars) {
-    var r = D[s] || s;
+    var r = look(s) || s;
     if (vars) for (var k in vars) r = r.split('{' + k + '}').join(vars[k]);
     return r;
   };
   window.paMissing = [];
 
+  var own = root.getAttribute('data-pa-pagelang');
+  var NAMEN = /^(Planer-Apps|Schätzmeister|Estimaster|AzubiPlaner|SchulPlaner|Scanuro|Deutsch|[\w.-]+@[\w.]+|[\w-]+\.example)$/;
+  function fehlt(k) {
+    if (NAMEN.test(k)) return false;
+    if (lang === 'en') return !own && !EN[k] && /[äöüßÄÖÜ]|\b(und|der|die|das|mit|für|ist|du|dein|deine|ohne|oder)\b/.test(k);
+    return EN[k] ? !X[EN[k]] : /[a-zA-Zäöüß]{3}/.test(k) && !X[k];
+  }
   function translate(el) {
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, k;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, k, v;
     while ((n = w.nextNode())) {
-      if (n.parentElement && n.parentElement.closest('script,style')) continue;
+      if (n.parentElement && n.parentElement.closest('script,style,noscript,.pa-langs,code')) continue;
       k = norm(n.nodeValue);
       if (!k) continue;
-      if (D[k]) {
-        var v = n.nodeValue;
-        n.nodeValue = v.match(/^\s*/)[0] + D[k] + v.match(/\s*$/)[0];
-      } else if (/[äöüßÄÖÜ]|\b(und|der|die|das|mit|für|ist|du|dein|deine|ohne|oder)\b/.test(k)) {
-        window.paMissing.push(k);
-      }
+      v = look(k);
+      if (v) n.nodeValue = n.nodeValue.match(/^\s*/)[0] + v + n.nodeValue.match(/\s*$/)[0];
+      if (fehlt(k)) window.paMissing.push(k);
     }
-    var attrs = ['alt', 'aria-label', 'placeholder', 'title'];
-    el.querySelectorAll('[alt],[aria-label],[placeholder],[title]').forEach(function (e) {
-      attrs.forEach(function (a) { var v = e.getAttribute(a); if (v && D[norm(v)]) e.setAttribute(a, D[norm(v)]); });
+    var attrs = ['alt', 'aria-label', 'placeholder', 'title', 'data-alt', 'data-name'];
+    el.querySelectorAll('[alt],[aria-label],[placeholder],[title],[data-alt],[data-name]').forEach(function (e) {
+      attrs.forEach(function (a) {
+        var v = e.getAttribute(a); if (!v) return;
+        v = norm(v);
+        if (look(v)) e.setAttribute(a, look(v)); else if (fehlt(v)) window.paMissing.push(v);
+      });
     });
   }
 
-  var own = root.getAttribute('data-pa-pagelang');
-  if (lang === 'en') {
-    var legal = document.body.hasAttribute('data-pa-legal');
-    translate((legal || own) ? (document.querySelector('.pa-bar') || document.body) : document.body);
-    if (!own) {
-      if (D[norm(document.title)]) document.title = D[norm(document.title)];
+  var bar = document.querySelector('.pa-bar');
+  if (lang !== 'de') {
+    var legal = document.body.hasAttribute('data-pa-legal') || !!document.querySelector('a.back');
+    var ganz = !legal && !(own && lang === 'en');
+    translate(ganz ? document.body : (bar || document.body));
+    if (ganz) {
+      root.setAttribute('lang', lang);
+      if (look(norm(document.title))) document.title = look(norm(document.title));
       var md = document.querySelector('meta[name="description"]');
-      if (md && D[norm(md.content)]) md.content = D[norm(md.content)];
-    }
+      if (md && look(norm(md.content))) md.content = look(norm(md.content));
+    } else if (bar) bar.setAttribute('lang', lang);
     document.querySelectorAll('[data-en-src]').forEach(function (e) { e.setAttribute('src', e.getAttribute('data-en-src')); });
     document.querySelectorAll('[data-en-href]').forEach(function (e) { e.setAttribute('href', e.getAttribute('data-en-href')); });
-    var closed = false;
+    var planer = /\/(azubiplaner|schulplaner)\/(index\.html)?$/.exec(location.pathname), closed = false;
     try { closed = sessionStorage.getItem('pa_note') === '1'; } catch (e) {}
-    var bar = document.querySelector('.pa-bar');
-    if (bar && !own && (!closed || legal) && window.PA_EN_NOTE) {
+    var N = window.PA_EN_NOTE || {}, text = legal ? (own ? (lang === 'en' ? '' : N.legalEn) : N.legal) : planer && !closed ? N.apps : '';
+    if (bar && text) {
       var note = document.createElement('div');
-      note.className = 'pa-note';
-      note.innerHTML = '<div class="pa-note-in"><b>DE</b><span></span><button type="button" aria-label="Close">×</button></div>';
-      note.querySelector('span').textContent = legal ? PA_EN_NOTE.legal : PA_EN_NOTE.apps;
+      note.className = 'pa-note'; note.setAttribute('lang', lang);
+      note.innerHTML = '<div class="pa-note-in"><b>DE</b><span></span><button type="button">×</button></div>';
+      note.querySelector('span').textContent = X[text] || text;
+      note.querySelector('button').setAttribute('aria-label', X['Close'] || 'Close');
       var hide = function () {
         if (note.classList.contains('pa-hide')) return;
         note.classList.add('pa-hide');
@@ -66,9 +76,43 @@
       setTimeout(hide, 10000);
       bar.parentNode.insertBefore(note, bar.nextSibling);
     }
+    if (planer && !legal) {
+      var ziel = document.querySelector('.hero .cta-note');
+      if (ziel) { var w = document.createElement('div'); w.className = 'pa-wunsch'; w.setAttribute('data-app', planer[1]); ziel.parentNode.insertBefore(w, ziel.nextSibling); }
+    }
+    document.querySelectorAll('.pa-wunsch').forEach(wunsch);
     if (window.paMissing.length && window.console) console.info('Planer-Apps: ' + window.paMissing.length + ' Texte ohne Übersetzung → window.paMissing');
   }
   root.classList.remove('pa-tr');
+
+  function wunsch(box) {
+    var app = box.getAttribute('data-app'), name = app === 'azubiplaner' ? 'AzubiPlaner' : 'SchulPlaner', key = 'pa_wunsch_' + app, da = false;
+    function en(s) { return (X[s] || s).replace('{app}', name); }
+    try { da = localStorage.getItem(key) === '1'; } catch (e) {}
+    box.innerHTML = '<p></p><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><span></span></button><small role="status"></small>';
+    var b = box.querySelector('button'), s = box.querySelector('small');
+    box.querySelector('p').textContent = en('Would you like {app} for your language and country too?');
+    function fertig() { box.classList.add('danke'); b.disabled = true; b.querySelector('span').textContent = en('Thanks, your vote counts!'); s.textContent = ''; }
+    if (da) { fertig(); return; }
+    b.querySelector('span').textContent = en('Yes, I’d like that');
+    var a = document.createElement('a');
+    a.textContent = en('Anonymous, one tap is enough.');
+    a.href = (planer ? '../' : '') + 'datenschutz-website.html#wunsch';
+    s.appendChild(a);
+    b.addEventListener('click', function () {
+      var land = /-([a-z]{2})\b/i.exec(navigator.language || '');
+      b.disabled = true;
+      fetch('https://puoyspztavdkwrmhdsio.supabase.co/rest/v1/app_wishes', {
+        method: 'POST',
+        headers: { 'apikey': 'sb_publishable_cVo28TV9g1TDlOONPWqn3g_Jj3bhKNY', 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ app: app, lang: lang, country: land ? land[1].toUpperCase() : null })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        try { localStorage.setItem(key, '1'); } catch (e) {}
+        fertig();
+      }).catch(function () { b.disabled = false; s.textContent = en('That didn’t work. Please try again later.'); });
+    });
+  }
 
   var cur = document.querySelector('.pa-lang .pa-cur');
   if (cur) cur.textContent = lang.toUpperCase();
@@ -85,7 +129,7 @@
     var a = e.target.closest && e.target.closest('a[lang]');
     if (!a || a.closest('.pa-bar')) return;
     var l = a.getAttribute('lang');
-    if (l === 'de' || l === 'en') try { localStorage.setItem('pa_lang', l); } catch (er) {}
+    if (l === 'de' || (l === 'en' && lang === 'de')) try { localStorage.setItem('pa_lang', l); } catch (er) {}
   });
 
   var menus = document.querySelectorAll('.pa-bar details');

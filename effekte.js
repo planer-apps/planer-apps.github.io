@@ -2,12 +2,12 @@
   var fx = window.paFx, root = document.documentElement;
   if (!fx) return;
   var T = window.paT || function (s) { return s; };
-  var en = root.getAttribute('lang') === 'en', sm = root.classList.contains('pa-sm'), sp = root.classList.contains('pa-sp'), sc = root.classList.contains('pa-sc');
+  var L = root.getAttribute('data-lang') || 'de', sm = root.classList.contains('pa-sm'), sp = root.classList.contains('pa-sp'), sc = root.classList.contains('pa-sc');
   var recht = document.body.hasAttribute('data-pa-legal') || !!document.querySelector('a.back');
   var maus = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var hero = document.querySelector('.hero');
   var $$ = function (s, el) { return [].slice.call((el || document).querySelectorAll(s)); };
-  function zahl(v, dez) { return new Intl.NumberFormat(en ? 'en-US' : 'de-DE', { maximumFractionDigits: dez || 0 }).format(v); }
+  function zahl(v, dez) { return new Intl.NumberFormat({ de: 'de-DE', en: 'en-US' }[L] || L, { maximumFractionDigits: dez || 0 }).format(v); }
   function sichtbar(el, cb, opt) {
     if (!('IntersectionObserver' in window)) { cb(true); return; }
     new IntersectionObserver(function (e) { cb(e[e.length - 1].isIntersecting); }, opt || {}).observe(el);
@@ -67,8 +67,8 @@
     if (!tour) return;
     var punkte = $$('.tour-item', tour), liste = tour.querySelector('.tour-list'), handy = tour.querySelector('.phone'), bild = handy.querySelector('img'), akt = -1;
     var h = tour.parentNode.querySelector('h2'), sub = tour.parentNode.querySelector('p.sub');
-    if (h) h.textContent = en ? 'Scroll through' : 'Scroll dich durch';
-    if (sub) sub.textContent = en ? 'Just keep scrolling. The phone always shows the matching screen.' : 'Scroll einfach weiter. Das Handy zeigt dir immer den passenden Bereich.';
+    if (h) h.textContent = T('Scroll dich durch');
+    if (sub) sub.textContent = T('Scroll einfach weiter. Das Handy zeigt dir immer den passenden Bereich.');
     tour.classList.add('fx-tour');
     var halter = document.createElement('div'); halter.className = 'fx-halter'; tour.appendChild(halter); halter.appendChild(handy);
     var linie = document.createElement('div'); linie.className = 'fx-linie'; liste.appendChild(linie);
@@ -140,8 +140,8 @@
     var fragen = [];
     wahl.forEach(function (w) { SM_DEMO.forEach(function (q) { if (q.q.de.indexOf(w[0]) === 0 && fragen.length < 5) fragen.push({ q: q, g: w[1] }); }); });
     if (!fragen.length) return;
-    var L = en ? 'en' : 'de', K = Math.log(1000 / 800) / Math.log(1.1), W = en
-      ? { k: 'How it works', g: 'Estimate', p: 'points', b: 'Bullseye!' } : { k: 'So läuft es in der App', g: 'Schätzung', p: 'Punkte', b: 'Punktlandung!' };
+    var K = Math.log(1000 / 800) / Math.log(1.1), W = L !== 'de'
+      ? { k: T('How it works'), g: T('Your estimate'), p: T('points'), b: T('Bullseye!') } : { k: 'So läuft es in der App', g: 'Schätzung', p: 'Punkte', b: 'Punktlandung!' };
     var d = document.createElement('div');
     d.className = 'fx-rolle'; d.setAttribute('aria-hidden', 'true');
     d.innerHTML = '<small></small><div class="f"></div><div class="z"><i style="font-style:normal"></i><span></span></div><div class="u"><em style="font-style:normal"></em><b></b></div>';
@@ -152,11 +152,11 @@
     function weiter() {
       if (!da || document.hidden) { wartet = true; return; }
       wartet = false;
-      var x = fragen[i % fragen.length], a = x.q.a, e = x.q.u[L] || '';
+      var x = fragen[i % fragen.length], a = x.q.a, e = (x.q.u[L] === undefined ? x.q.u.en : x.q.u[L]) || '';
       d.classList.remove('zeigt');
       f.style.opacity = 0;
       setTimeout(function () {
-        f.textContent = x.q.q[L]; f.style.opacity = 1; n.textContent = '?'; u.textContent = e;
+        f.textContent = (x.q.q[L] || x.q.q.en); f.style.opacity = 1; n.textContent = '?'; u.textContent = e;
         g.textContent = W.g + ': ' + zahl(x.g, 2) + ' ' + e;
       }, 300);
       setTimeout(function () {
@@ -176,7 +176,7 @@
         });
       }, 1900);
     }
-    f.textContent = fragen[0].q.q[L]; n.textContent = '?';
+    f.textContent = fragen[0].q.q[L] || fragen[0].q.q.en; n.textContent = '?';
     sichtbar(d, function (v) { da = v; if (v && wartet) weiter(); }, { threshold: .3 });
     document.addEventListener('visibilitychange', function () { if (!document.hidden && da && wartet) weiter(); });
   }
@@ -235,7 +235,7 @@
     var PAL = [[[15, 159, 140], [30, 79, 168], [59, 44, 143], [44, 201, 176]], [[91, 61, 245], [184, 107, 0], [59, 44, 143], [139, 108, 255]], [[30, 79, 168], [15, 159, 140], [43, 79, 184], [111, 164, 255]], [[23, 102, 95], [14, 74, 92], [31, 140, 126], [94, 234, 212]]];
     var PUNKT = [[127, 227, 211], [255, 197, 61], [169, 200, 255], [168, 245, 230]];
     var ZEICHEN = [['✓', '1,8', '✓', 'A+'], ['≈', '42', '?', '1.000', '330 m'], ['✓', '1+', 'A', 'B'], ['QR', 'https', '▣', '?', '@']];
-    if (en) { ZEICHEN[0][1] = '✓'; ZEICHEN[1][3] = '1,000'; }
+    if (L !== 'de') { ZEICHEN[0][1] = '✓'; ZEICHEN[1][3] = '1,000'; }
     var akt = sm ? 1 : sp ? 2 : sc ? 3 : 0, farbe = PAL[akt].map(function (f) { return f.slice(); }), pf = PUNKT[akt].slice();
     var B = 0, H = 0, f = 1, teile = [], mx = -999, my = -999, an = false, id = 0, letzt = 0;
     function groesse() {

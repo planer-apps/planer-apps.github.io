@@ -76,11 +76,11 @@
       setTimeout(hide, 10000);
       bar.parentNode.insertBefore(note, bar.nextSibling);
     }
+    document.querySelectorAll('.pa-menu .nur-de, footer .nur-de, .apps .nur-de, option.nur-de').forEach(function (e) { e.parentNode.appendChild(e); });
     if (planer && !legal) {
       var ziel = document.querySelector('.hero .cta-note');
-      if (ziel) { var w = document.createElement('div'); w.className = 'pa-wunsch'; w.setAttribute('data-app', planer[1]); ziel.parentNode.insertBefore(w, ziel.nextSibling); }
+      if (ziel) { var w = document.createElement('div'); w.className = 'pa-wunsch'; w.setAttribute('data-app', planer[1]); ziel.parentNode.insertBefore(w, ziel.nextSibling); wunsch(w); }
     }
-    document.querySelectorAll('.pa-wunsch').forEach(wunsch);
     if (window.paMissing.length && window.console) console.info('Planer-Apps: ' + window.paMissing.length + ' Texte ohne Übersetzung → window.paMissing');
   }
   root.classList.remove('pa-tr');
@@ -97,7 +97,7 @@
     b.querySelector('span').textContent = en('Yes, I’d like that');
     var a = document.createElement('a');
     a.textContent = en('Anonymous, one tap is enough.');
-    a.href = (planer ? '../' : '') + 'datenschutz-website.html#wunsch';
+    a.href = '../datenschutz-website.html#wunsch';
     s.appendChild(a);
     b.addEventListener('click', function () {
       var land = /-([a-z]{2})\b/i.exec(navigator.language || '');

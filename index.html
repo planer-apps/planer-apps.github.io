@@ -17,7 +17,7 @@
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=ede20d6d">
+  <link rel="stylesheet" href="site.css?v=c1715e8c">
   
   <style>
     :root {
@@ -241,7 +241,6 @@
     html[data-lang]:not([data-lang="de"]) .app.nur-de:is(:hover, :focus-within) :is(.top > img, .what, .feats, .go-row, .store-note, .stage) { opacity: 1; filter: none; }
     html[data-lang]:not([data-lang="de"]) .slide.nur-de .fan { opacity: .5; filter: saturate(.35); }
     .pill + .pill { margin: 8px 0 0; } .pill:not(.pa-en):has(+ .pill) { margin-right: 8px; } .pill.pa-en { padding-left: 14px; }
-    .app .pa-wunsch { position: relative; z-index: 5; margin-top: 20px; }
 
     .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .val-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px 22px; transition: transform .2s, border-color .2s; }
@@ -279,7 +278,7 @@
   <noscript><style>.reveal { opacity: 1; transform: none; } .hnav { display: none; }</style></noscript>
   <link rel="stylesheet" href="effekte.css?v=46ca4b87">
   <script src="effekte-schalter.js?v=2afa4f3c"></script>
-  <script>(function(){var d=document.documentElement,A=" en id es fr it nl pl pt tr bg ru uk zh ",c="",l,p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");function k(x){return x==="de"||(x.length===2&&A.indexOf(" "+x+" ")>=0)}try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(!k(c))c="";if(c)l=c;else if(/(google|bing|yandex|duckduck|apple|petal)bot|google-inspectiontool|googleother|crawler|spider|slurp/i.test(navigator.userAgent))l=p||"de";else{l=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase().split("-")[0];if(!k(l))l="en"}var f=l==="de"?"de":"en";if(p&&a&&f!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c&&f!==p)l=p;d.setAttribute("data-lang",l);if(l!=="de"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000);if(l!=="en")document.write("<script src='lang/"+l+".js?v=9debf263'><\/script>")}})();</script>
+  <script>(function(){var d=document.documentElement,A=" en id es fr it nl pl pt tr bg ru uk zh ",c="",l,p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");function k(x){return x==="de"||(x.length===2&&A.indexOf(" "+x+" ")>=0)}try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(!k(c))c="";if(c)l=c;else if(/(google|bing|yandex|duckduck|apple|petal)bot|google-inspectiontool|googleother|crawler|spider|slurp/i.test(navigator.userAgent))l=p||"de";else{l=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase().split("-")[0];if(!k(l))l="en"}var f=l==="de"?"de":"en";if(p&&a&&f!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c&&f!==p)l=p;d.setAttribute("data-lang",l);if(l!=="de"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000);if(l!=="en")document.write("<script src='lang/"+l+".js?v=439536f2'><\/script>")}})();</script>
   <link rel="canonical" href="https://planer-apps.github.io/">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 </head>
@@ -445,6 +444,18 @@
   </div>
   <div class="hero-fade"></div>
 </header>
+<script>
+  var paHinten = (document.documentElement.getAttribute('data-lang') || 'de') !== 'de';
+  (function () {
+    var box = document.getElementById('slides'), dots = document.getElementById('hDots');
+    [].slice.call(box.children).forEach(function (s, i) { s.setAttribute('data-f', i); s._dot = dots.children[i]; });
+    if (!paHinten) return;
+    [].slice.call(box.querySelectorAll('.nur-de')).forEach(function (s) { box.appendChild(s); dots.appendChild(s._dot); });
+    document.addEventListener('DOMContentLoaded', function () {
+      [].slice.call(box.children).forEach(function (s, i) { s.setAttribute('aria-label', s.getAttribute('aria-label').replace(/\d/, i + 1)); });
+    });
+  })();
+</script>
 
 <div class="stats wrap">
   <div class="row reveal">
@@ -499,7 +510,6 @@
           <a class="play" href="https://play.google.com/store/apps/details?id=de.azubiplaner.app" target="_blank" rel="noopener"><img src="azubiplaner/img/google-play-de.png" data-en-src="azubiplaner/img/google-play-en.png" alt="Jetzt bei Google Play" width="646" height="192" loading="lazy"></a>
         </div>
         <p class="store-note">Kostenlos und ohne Werbung. Für Android, zurzeit nur in Deutschland.</p>
-        <div class="pa-wunsch" data-app="azubiplaner"></div>
       </div>
       <div class="stage">
         <div class="ph s1"><img src="azubiplaner/img/app_berichtsheft_dunkel.jpg" alt="Berichtsheft im AzubiPlaner" loading="lazy"></div>
@@ -525,7 +535,6 @@
         
         <p class="store-note">Kostenlos und ohne Werbung. Gerade im Test, zurzeit nur für Android.</p>
 
-        <div class="pa-wunsch" data-app="schulplaner"></div>
       </div>
       <div class="stage">
         <div class="ph s1"><img src="schulplaner/img/dark_08_noten.jpg" alt="Noten im SchulPlaner" loading="lazy"></div>
@@ -559,6 +568,10 @@
         <div class="ph s2"><img src="scanuro/img/sc_de_1_linkcheck.jpg" data-en-src="scanuro/img/sc_en_1_linkcheck.jpg" alt="Link-Check in Scanuro" loading="lazy"></div>
       </div>
     </article>
+    <script>
+      if (paHinten) document.querySelectorAll('#apps .app.nur-de').forEach(function (a) { a.parentNode.appendChild(a); });
+      document.querySelectorAll('#apps .app').forEach(function (a, i) { a.classList.toggle('flip', i % 2 === 1); });
+    </script>
   </section>
 
   <section id="werte" class="wrap">
@@ -589,17 +602,17 @@
   <div class="wrap">
     <div class="cols">
       <div><div class="brand">Planer-Apps</div>Apps für Schule, Ausbildung und Alltag. Ohne Tracking, die Planer und Scanuro werbefrei.</div>
-      <div><h3>Apps</h3><a href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Schätzmeister</a><a href="azubiplaner/index.html">AzubiPlaner</a><a href="schulplaner/index.html">SchulPlaner</a><a href="scanuro/index.html" data-en-href="scanuro/en/index.html">Scanuro</a></div>
+      <div><h3>Apps</h3><a href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Schätzmeister</a><a class="nur-de" href="azubiplaner/index.html">AzubiPlaner</a><a class="nur-de" href="schulplaner/index.html">SchulPlaner</a><a href="scanuro/index.html" data-en-href="scanuro/en/index.html">Scanuro</a></div>
       <div><h3>Kontakt</h3><a href="kontakt.html">Kontaktformular</a><a href="mailto:planer.apps.dev@gmail.com">E-Mail schreiben</a></div>
-      <div><h3>Rechtliches</h3><a href="impressum.html">Impressum</a><a href="datenschutz-website.html">Datenschutz Website</a><a href="schaetzmeister/datenschutz.html" data-en-href="schaetzmeister/en/datenschutz.html">Datenschutz Schätzmeister</a><a href="schaetzmeister/nutzungsbedingungen.html" data-en-href="schaetzmeister/en/nutzungsbedingungen.html">Bedingungen Schätzmeister</a><a href="azubiplaner/datenschutz.html">Datenschutz AzubiPlaner</a><a href="azubiplaner/nutzungsbedingungen.html">Bedingungen AzubiPlaner</a><a href="schulplaner/datenschutz.html">Datenschutz SchulPlaner</a><a href="schulplaner/nutzungsbedingungen.html">Bedingungen SchulPlaner</a><a href="scanuro/datenschutz.html" data-en-href="scanuro/en/datenschutz.html">Datenschutz Scanuro</a></div>
+      <div><h3>Rechtliches</h3><a href="impressum.html">Impressum</a><a href="datenschutz-website.html">Datenschutz Website</a><a href="schaetzmeister/datenschutz.html" data-en-href="schaetzmeister/en/datenschutz.html">Datenschutz Schätzmeister</a><a href="schaetzmeister/nutzungsbedingungen.html" data-en-href="schaetzmeister/en/nutzungsbedingungen.html">Bedingungen Schätzmeister</a><a class="nur-de" href="azubiplaner/datenschutz.html">Datenschutz AzubiPlaner</a><a class="nur-de" href="azubiplaner/nutzungsbedingungen.html">Bedingungen AzubiPlaner</a><a class="nur-de" href="schulplaner/datenschutz.html">Datenschutz SchulPlaner</a><a class="nur-de" href="schulplaner/nutzungsbedingungen.html">Bedingungen SchulPlaner</a><a href="scanuro/datenschutz.html" data-en-href="scanuro/en/datenschutz.html">Datenschutz Scanuro</a></div>
     </div>
     <div class="copy">© 2026 Planer-Apps · Google Play und das Google Play-Logo sind Marken von Google LLC.</div>
   </div>
 </footer>
 
 <script src="i18n.js?v=23db7282" defer></script>
-<script src="site.js?v=d01784f9" defer></script>
-<script src="effekte.js?v=628980e3" defer></script>
+<script src="site.js?v=42dbfbaa" defer></script>
+<script src="effekte.js?v=8ea0909e" defer></script>
 <script>
   (function () {
     var hero = document.getElementById('hero'), slides = [].slice.call(hero.querySelectorAll('.slide')),
@@ -623,7 +636,7 @@
         if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
       });
       hero.style.setProperty('--dot', getComputedStyle(slides[i]).getPropertyValue('--hc').trim());
-      cur = i; hero.setAttribute('data-s', i);
+      cur = i; hero.setAttribute('data-s', slides[i].getAttribute('data-f'));
       restart();
     }
     var held = false, fokus = false, remaining = DUR, startedAt = Date.now(), pauseBtn = document.getElementById('hPause');

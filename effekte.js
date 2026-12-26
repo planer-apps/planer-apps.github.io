@@ -2,7 +2,7 @@
   var fx = window.paFx, root = document.documentElement;
   if (!fx) return;
   var T = window.paT || function (s) { return s; };
-  var en = root.getAttribute('lang') === 'en', sm = root.classList.contains('pa-sm'), sp = root.classList.contains('pa-sp');
+  var en = root.getAttribute('lang') === 'en', sm = root.classList.contains('pa-sm'), sp = root.classList.contains('pa-sp'), sc = root.classList.contains('pa-sc');
   var recht = document.body.hasAttribute('data-pa-legal') || !!document.querySelector('a.back');
   var maus = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var hero = document.querySelector('.hero');
@@ -56,7 +56,7 @@
       var q = ebene.getBoundingClientRect(); lx = e.clientX - q.left; ly = e.clientY - q.top;
       if (!drin) { drin = true; sx = lx; sy = ly; spot.classList.add('an'); }
       var folie = hero.querySelector('.slide.on');
-      spot.style.setProperty('--fx-c', folie ? getComputedStyle(folie).getPropertyValue('--hc') : (sm ? '#8B6CFF' : sp ? '#6FA4FF' : '#2CC9B0'));
+      spot.style.setProperty('--fx-c', folie ? getComputedStyle(folie).getPropertyValue('--hc') : (sm ? '#8B6CFF' : sp ? '#6FA4FF' : sc ? '#5EEAD4' : '#2CC9B0'));
       los();
     });
     hero.addEventListener('pointerleave', function () { drin = false; zx = zy = 0; spot.classList.remove('an'); los(); });
@@ -232,11 +232,11 @@
     d.innerHTML = '<canvas></canvas><canvas></canvas>';
     wirt.insertBefore(d, wirt.firstChild);
     var cw = d.children[0], ct = d.children[1], w = cw.getContext('2d'), t = ct.getContext('2d');
-    var PAL = [[[15, 159, 140], [30, 79, 168], [59, 44, 143], [44, 201, 176]], [[91, 61, 245], [184, 107, 0], [59, 44, 143], [139, 108, 255]], [[30, 79, 168], [15, 159, 140], [43, 79, 184], [111, 164, 255]]];
-    var PUNKT = [[127, 227, 211], [255, 197, 61], [169, 200, 255]];
-    var ZEICHEN = [['✓', '1,8', '✓', 'A+'], ['≈', '42', '?', '1.000', '330 m'], ['✓', '1+', 'A', 'B']];
+    var PAL = [[[15, 159, 140], [30, 79, 168], [59, 44, 143], [44, 201, 176]], [[91, 61, 245], [184, 107, 0], [59, 44, 143], [139, 108, 255]], [[30, 79, 168], [15, 159, 140], [43, 79, 184], [111, 164, 255]], [[23, 102, 95], [14, 74, 92], [31, 140, 126], [94, 234, 212]]];
+    var PUNKT = [[127, 227, 211], [255, 197, 61], [169, 200, 255], [168, 245, 230]];
+    var ZEICHEN = [['✓', '1,8', '✓', 'A+'], ['≈', '42', '?', '1.000', '330 m'], ['✓', '1+', 'A', 'B'], ['QR', 'https', '▣', '?', '@']];
     if (en) { ZEICHEN[0][1] = '✓'; ZEICHEN[1][3] = '1,000'; }
-    var akt = sm ? 1 : sp ? 2 : 0, farbe = PAL[akt].map(function (f) { return f.slice(); }), pf = PUNKT[akt].slice();
+    var akt = sm ? 1 : sp ? 2 : sc ? 3 : 0, farbe = PAL[akt].map(function (f) { return f.slice(); }), pf = PUNKT[akt].slice();
     var B = 0, H = 0, f = 1, teile = [], mx = -999, my = -999, an = false, id = 0, letzt = 0;
     function groesse() {
       B = d.clientWidth; H = d.clientHeight; f = Math.min(1.5, devicePixelRatio || 1);

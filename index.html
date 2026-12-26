@@ -3,25 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Planer-Apps: Apps für Schule und Ausbildung</title>
-  
-  <meta name="description" content="Planer-Apps: AzubiPlaner für Auszubildende, das Schätzspiel Schätzmeister und der SchulPlaner, gerade im Test. Ohne Tracking, die Planer werbefrei.">
-
+  <title>Planer-Apps: Apps für Schule, Ausbildung und Alltag</title>
+  <meta name="description" content="Planer-Apps: AzubiPlaner für Auszubildende, SchulPlaner für die Schule, das Schätzspiel Schätzmeister und der QR-Code Scanner Scanuro. Ohne Tracking, die Planer und Scanuro werbefrei.">
   <meta name="theme-color" content="#0B1524">
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Planer-Apps">
-  <meta property="og:title" content="Planer-Apps: Apps für Schule und Ausbildung">
-  
-  <meta property="og:description" content="AzubiPlaner, Schätzmeister und der SchulPlaner, gerade im Test. Ohne Tracking, die Planer ohne Werbung.">
-
+  <meta property="og:title" content="Planer-Apps: Apps für Schule, Ausbildung und Alltag">
+  <meta property="og:description" content="AzubiPlaner, SchulPlaner, Schätzmeister und Scanuro. Ohne Tracking, die Planer und Scanuro ohne Werbung.">
   <meta property="og:url" content="https://planer-apps.github.io/">
   <meta property="og:image" content="https://planer-apps.github.io/img/og-planer-apps.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=405b2584">
+  <link rel="stylesheet" href="site.css?v=9cb529cf">
   
   <style>
     :root {
@@ -87,6 +83,7 @@
     .glow { transition: background 1.2s ease; }
     .hero[data-s="1"] .glow.a { background: #5B3DF5; } .hero[data-s="1"] .glow.b { background: #B86B00; } .hero[data-s="1"] .glow.c { background: #3B2C8F; }
     .hero[data-s="2"] .glow.a { background: #1E4FA8; } .hero[data-s="2"] .glow.b { background: #0F9F8C; } .hero[data-s="2"] .glow.c { background: #2B4FB8; }
+    .hero[data-s="3"] .glow.a { background: #17665F; } .hero[data-s="3"] .glow.b { background: #0E4A5C; } .hero[data-s="3"] .glow.c { background: #1F8C7E; }
     .hnav { position: absolute; z-index: 3; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; }
     .harr { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: pointer;
       color: #EEF2F7; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(8px);
@@ -219,6 +216,8 @@
     .app:hover .stage .ph.s2 { transform: translate(-10%, -52%) rotate(7deg); }
     .app.blue { --c: var(--blue); }
     .app.gold { --c: var(--amber); }
+    .app.mint { --c: #5EEAD4; }
+    .app.mint .stage { background: linear-gradient(140deg, #17665F, #08292B 80%); }
     @media (max-width: 900px) {
       .app { grid-template-columns: 1fr; } .app.flip .info { order: 0; }
       .app .info { padding: 30px 24px 28px; } .app .stage { min-height: 416px; }
@@ -269,7 +268,7 @@
   </style>
   
   <noscript><style>.reveal { opacity: 1; transform: none; } .hnav { display: none; }</style></noscript>
-  <link rel="stylesheet" href="effekte.css?v=30582be3">
+  <link rel="stylesheet" href="effekte.css?v=46ca4b87">
   <script src="effekte-schalter.js?v=2afa4f3c"></script>
   <script>(function(){var d=document.documentElement,c="",l,p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(c!=="de"&&c!=="en")c="";if(c)l=c;else if(/(google|bing|yandex|duckduck|apple|petal)bot|google-inspectiontool|googleother|crawler|spider|slurp/i.test(navigator.userAgent))l=p||"de";else{var n=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase();l=n.indexOf("de")===0?"de":"en"}if(p&&a&&l!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c)l=p;d.setAttribute("data-lang",l);if(l==="en"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000)}})();</script>
   <link rel="canonical" href="https://planer-apps.github.io/">
@@ -287,6 +286,7 @@
         <a href="azubiplaner/index.html"><img src="img/azubiplaner.png" alt=""><strong>AzubiPlaner</strong><small>Für Auszubildende</small></a>
         <a href="schulplaner/index.html"><img src="img/schulplaner.png" alt=""><strong>SchulPlaner<span class="pa-soon">im Test</span></strong><small>Für Schülerinnen und Schüler</small></a>
         <a href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html"><img src="img/schaetzmeister.png" alt=""><strong>Schätzmeister</strong><small>Das Schätzspiel für zwischendurch</small></a>
+        <a href="scanuro/index.html" data-en-href="scanuro/en/index.html"><img src="img/scanuro.png" alt=""><strong>Scanuro<span class="pa-soon">im Test</span></strong><small>QR-Code Scanner mit Link-Check</small></a>
       </div>
     </details>
     <div class="pa-right">
@@ -306,7 +306,7 @@
   <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
   <div class="slides" id="slides">
     
-    <div class="slide on" style="--hc:#2CC9B0; --hc2:#7FE3D3; --hc3:#8FB8FF; --hglow:rgba(44,201,176,.7)" role="group" aria-roledescription="Folie" aria-label="1 von 3: AzubiPlaner">
+    <div class="slide on" style="--hc:#2CC9B0; --hc2:#7FE3D3; --hc3:#8FB8FF; --hglow:rgba(44,201,176,.7)" role="group" aria-roledescription="Folie" aria-label="1 von 4: AzubiPlaner">
       <div class="wrap">
         <div>
           <span class="pill"><b>Neu</b> Der AzubiPlaner ist jetzt bei Google Play</span>
@@ -329,7 +329,7 @@
       </div>
     </div>
     
-    <div class="slide" style="--hc:#FFC53D; --hc2:#FF9F1C; --hc3:#B9A6FF; --hglow:rgba(255,197,61,.6)" role="group" aria-roledescription="Folie" aria-label="2 von 3: Schätzmeister">
+    <div class="slide" style="--hc:#FFC53D; --hc2:#FF9F1C; --hc3:#B9A6FF; --hglow:rgba(255,197,61,.6)" role="group" aria-roledescription="Folie" aria-label="2 von 4: Schätzmeister">
       <div class="wrap">
         <div>
           <span class="pill"><b>Neu</b> Der Schätzmeister wird gerade von Google geprüft</span>
@@ -352,7 +352,7 @@
       </div>
     </div>
     
-    <div class="slide" style="--hc:#6FA4FF; --hc2:#A9C8FF; --hc3:#7FE3D3; --hglow:rgba(111,164,255,.6)" role="group" aria-roledescription="Folie" aria-label="3 von 3: SchulPlaner">
+    <div class="slide" style="--hc:#6FA4FF; --hc2:#A9C8FF; --hc3:#7FE3D3; --hglow:rgba(111,164,255,.6)" role="group" aria-roledescription="Folie" aria-label="3 von 4: SchulPlaner">
       <div class="wrap">
         <div>
           
@@ -378,6 +378,33 @@
         </div>
       </div>
     </div>
+    
+    <div class="slide" style="--hc:#5EEAD4; --hc2:#A8F5E6; --hc3:#9FD3FF; --hglow:rgba(94,234,212,.6)" role="group" aria-roledescription="Folie" aria-label="4 von 4: Scanuro">
+      <div class="wrap">
+        <div>
+          
+          <span class="pill"><b>Neu</b> Scanuro ist gerade im Test</span>
+
+          <h2>Erst sehen, wohin.<br><span class="grad">Dann öffnen.</span></h2>
+          <p class="sub">Der QR-Code Scanner, der dir die echte Adresse zeigt, bevor du einen Link öffnest. Ohne Werbung, ohne Konto und ohne Internet-Berechtigung.</p>
+          <div class="btns">
+            <a class="btn primary" href="scanuro/index.html" data-en-href="scanuro/en/index.html">Zu Scanuro <span aria-hidden="true">→</span></a>
+            
+            <a class="btn ghost" href="kontakt.html?app=scanuro">Jetzt mittesten</a>
+
+          </div>
+          <div class="trust"><span>Kostenlos</span><span>Werbefrei</span><span>Kein Tracking</span><span>12 Sprachen</span></div>
+        </div>
+        <div class="fan" aria-hidden="true">
+          <div class="ph l"><img src="scanuro/img/sc_de_3_verlauf.jpg" data-en-src="scanuro/img/sc_en_3_history.jpg" alt="" loading="lazy"></div>
+          <div class="ph c"><img src="scanuro/img/sc_de_1_linkcheck.jpg" data-en-src="scanuro/img/sc_en_1_linkcheck.jpg" alt="" loading="lazy"></div>
+          <div class="ph r"><img src="scanuro/img/sc_de_2_erstellen.jpg" data-en-src="scanuro/img/sc_en_2_create.jpg" alt="" loading="lazy"></div>
+          <div class="chip one"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i><span>Echte Adresse<small>vor dem Öffnen sichtbar</small></span></div>
+          <div class="chip two"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></i><span>Serienscan<small>viele Codes, eine Liste</small></span></div>
+          <div class="chip three"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.8a10 10 0 0 1 13 0M9 16.4a5 5 0 0 1 6 0"/><path d="M12 20h.01"/></svg></i><span>WLAN erkannt<small>verbinden mit einem Tipp</small></span></div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="hnav">
     <button type="button" class="harr" id="hPrev" aria-label="Vorherige App"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
@@ -385,6 +412,7 @@
       <button type="button" class="on" aria-label="AzubiPlaner zeigen" aria-current="true"></button>
       <button type="button" aria-label="Schätzmeister zeigen"></button>
       <button type="button" aria-label="SchulPlaner zeigen"></button>
+      <button type="button" aria-label="Scanuro zeigen"></button>
     </div>
     <button type="button" class="harr" id="hNext" aria-label="Nächste App"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
     <button type="button" class="harr hpause" id="hPause" aria-label="Automatisches Wechseln anhalten" aria-pressed="false" title="Pause / Weiter">
@@ -397,7 +425,7 @@
 
 <div class="stats wrap">
   <div class="row reveal">
-    <div class="stat"><b>3</b><span>Apps für Schule, Ausbildung und Freizeit</span></div>
+    <div class="stat"><b>4</b><span>Apps für Schule, Ausbildung und Alltag</span></div>
     <div class="stat"><b>0</b><span>Werbung in unseren Apps</span></div>
     <div class="stat"><b>0</b><span>Tracker und Analyse-Dienste</span></div>
     <div class="stat"><b>100&nbsp;%</b><span>Offline nutzbar, auch ohne Konto</span></div>
@@ -409,7 +437,7 @@
     <div class="head reveal">
       <span class="eyebrow">Unsere Apps</span>
       <h2>Eine App für jeden Abschnitt.</h2>
-      <p class="lead">Von der 5. Klasse bis zur Abschlussprüfung. Jede App passt genau zu ihrem Alltag.</p>
+      <p class="lead">Von der 5. Klasse bis zur Abschlussprüfung. Dazu ein Schätzspiel und ein QR-Code Scanner für alle.</p>
     </div>
 
     <article class="app reveal">
@@ -475,6 +503,32 @@
         <div class="ph s2"><img src="schulplaner/img/light_01_heute.jpg" alt="Startseite des SchulPlaners" loading="lazy"></div>
       </div>
     </article>
+
+    <article class="app mint flip reveal" id="scanuro">
+      <div class="info">
+        <div class="top"><img src="img/scanuro.png" alt=""><div><h3>Scanuro<span class="soon">Im Test</span></h3><span class="for">QR-Code Scanner für alle</span></div></div>
+        <p class="what">Scannt QR-Codes und Barcodes und zeigt dir, wohin ein Link führt, bevor du ihn öffnest.</p>
+        <ul class="feats">
+          <li>Link-Check mit Warnhinweisen</li><li>Keine Internet-Berechtigung</li>
+          <li>Codes aus Bildern lesen</li><li>Eigene QR-Codes, auch in Farbe</li>
+          <li>Verlauf mit Suche &amp; Notizen</li><li>Serienscan &amp; Export als Tabelle</li>
+        </ul>
+        <p class="langs"><b>12 Sprachen:</b> Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Türkisch, Russisch, Ukrainisch und Indonesisch</p>
+        <div class="go-row">
+          <a class="go" href="scanuro/index.html" data-en-href="scanuro/en/index.html">Zu Scanuro</a>
+          
+          <a class="go mit" href="kontakt.html?app=scanuro">Jetzt mittesten</a>
+
+        </div>
+        
+        <p class="store-note">Kostenlos und ohne Werbung. Gerade im Test, zurzeit nur für Android.</p>
+
+      </div>
+      <div class="stage">
+        <div class="ph s1"><img src="scanuro/img/sc_de_5_wlan.jpg" data-en-src="scanuro/img/sc_en_5_wifi.jpg" alt="WLAN verbinden mit Scanuro" loading="lazy"></div>
+        <div class="ph s2"><img src="scanuro/img/sc_de_1_linkcheck.jpg" data-en-src="scanuro/img/sc_en_1_linkcheck.jpg" alt="Link-Check in Scanuro" loading="lazy"></div>
+      </div>
+    </article>
   </section>
 
   <section id="werte" class="wrap">
@@ -483,9 +537,9 @@
       <h2>Wir bauen Apps, die wir selbst gern gehabt hätten.</h2>
     </div>
     <div class="values">
-      <div class="val-card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>Planer ohne Werbung</h3><p>AzubiPlaner und SchulPlaner: keine Banner, keine Videos, kein „Premium freischalten, um Werbung loszuwerden“.</p></div>
+      <div class="val-card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>Ohne Werbung</h3><p>AzubiPlaner, SchulPlaner und Scanuro: keine Banner, keine Videos, kein „Premium freischalten, um Werbung loszuwerden“.</p></div>
       <div class="val-card reveal d1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-3 3.4M6.5 6.6C4 8.3 3 12 3 12s4 6 9 6a9 9 0 0 0 4-1"/></svg></div><h3>Kein Tracking</h3><p>Keine Analyse-Dienste, keine Werbe-IDs. Auch diese Website nicht.</p></div>
-      <div class="val-card reveal d2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Deine Daten</h3><p>Nur auf deinem Handy oder, wenn du willst, sicher in der Cloud in der EU.</p></div>
+      <div class="val-card reveal d2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Deine Daten</h3><p>Nur auf deinem Handy oder, wenn du willst, sicher in der Cloud in der EU. Scanuro kommt sogar ganz ohne Internet aus.</p></div>
       <div class="val-card reveal d3"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3>Mit dir gebaut</h3><p>Viele Funktionen kamen aus Wünschen von Testern. Schreib uns deine Idee!</p></div>
     </div>
   </section>
@@ -504,18 +558,18 @@
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><div class="brand">Planer-Apps</div>Apps, die Schule und Ausbildung leichter machen. Ohne Tracking, die Planer werbefrei.</div>
-      <div><h3>Apps</h3><a href="azubiplaner/index.html">AzubiPlaner</a><a href="schulplaner/index.html">SchulPlaner</a><a href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Schätzmeister</a></div>
+      <div><div class="brand">Planer-Apps</div>Apps für Schule, Ausbildung und Alltag. Ohne Tracking, die Planer und Scanuro werbefrei.</div>
+      <div><h3>Apps</h3><a href="azubiplaner/index.html">AzubiPlaner</a><a href="schulplaner/index.html">SchulPlaner</a><a href="schaetzmeister/index.html" data-en-href="schaetzmeister/en/index.html">Schätzmeister</a><a href="scanuro/index.html" data-en-href="scanuro/en/index.html">Scanuro</a></div>
       <div><h3>Kontakt</h3><a href="kontakt.html">Kontaktformular</a><a href="mailto:planer.apps.dev@gmail.com">E-Mail schreiben</a></div>
-      <div><h3>Rechtliches</h3><a href="impressum.html">Impressum</a><a href="azubiplaner/datenschutz.html">Datenschutz AzubiPlaner</a><a href="azubiplaner/nutzungsbedingungen.html">Bedingungen AzubiPlaner</a><a href="schulplaner/datenschutz.html">Datenschutz SchulPlaner</a><a href="schulplaner/nutzungsbedingungen.html">Bedingungen SchulPlaner</a><a href="schaetzmeister/datenschutz.html" data-en-href="schaetzmeister/en/datenschutz.html">Datenschutz Schätzmeister</a><a href="schaetzmeister/nutzungsbedingungen.html" data-en-href="schaetzmeister/en/nutzungsbedingungen.html">Bedingungen Schätzmeister</a></div>
+      <div><h3>Rechtliches</h3><a href="impressum.html">Impressum</a><a href="azubiplaner/datenschutz.html">Datenschutz AzubiPlaner</a><a href="azubiplaner/nutzungsbedingungen.html">Bedingungen AzubiPlaner</a><a href="schulplaner/datenschutz.html">Datenschutz SchulPlaner</a><a href="schulplaner/nutzungsbedingungen.html">Bedingungen SchulPlaner</a><a href="schaetzmeister/datenschutz.html" data-en-href="schaetzmeister/en/datenschutz.html">Datenschutz Schätzmeister</a><a href="schaetzmeister/nutzungsbedingungen.html" data-en-href="schaetzmeister/en/nutzungsbedingungen.html">Bedingungen Schätzmeister</a><a href="scanuro/datenschutz.html" data-en-href="scanuro/en/datenschutz.html">Datenschutz Scanuro</a></div>
     </div>
     <div class="copy">© 2026 Planer-Apps · Google Play und das Google Play-Logo sind Marken von Google LLC.</div>
   </div>
 </footer>
 
-<script src="i18n.js?v=c3cbbaee" defer></script>
+<script src="i18n.js?v=1d47c8b1" defer></script>
 <script src="site.js?v=0e957efb" defer></script>
-<script src="effekte.js?v=2eb09f2e" defer></script>
+<script src="effekte.js?v=eacc448f" defer></script>
 <script>
   (function () {
     var hero = document.getElementById('hero'), slides = [].slice.call(hero.querySelectorAll('.slide')),

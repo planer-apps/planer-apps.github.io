@@ -40,9 +40,9 @@ window.PA_EN = {
   "Stundenplan passt sich an": "Timetable adapts",
   "Noch 20 Tage": "20 days left",
   "bis zu den Osterferien": "until the Easter holidays",
-  "1 von 3: AzubiPlaner": "1 of 3: AzubiPlaner",
-  "2 von 3: Schätzmeister": "2 of 3: Estimaster",
-  "3 von 3: SchulPlaner": "3 of 3: SchulPlaner",
+  "1 von 4: AzubiPlaner": "1 of 4: AzubiPlaner",
+  "2 von 4: Schätzmeister": "2 of 4: Estimaster",
+  "3 von 4: SchulPlaner": "3 of 4: SchulPlaner",
   "Vorherige App": "Previous app",
   "Nächste App": "Next app",
   "AzubiPlaner zeigen": "Show AzubiPlaner",
@@ -53,7 +53,7 @@ window.PA_EN = {
   "Pause / Weiter": "Pause / Play",
   "Unsere Apps": "Our apps",
 
-  "Apps für Schule, Ausbildung und Freizeit": "Apps for school, training and leisure",
+  "Apps für Schule, Ausbildung und Alltag": "Apps for school, training and everyday life",
   "Werbung in unseren Apps": "Ads in our apps",
   "Tracker und Analyse-Dienste": "Trackers and analytics services",
   "Eine App für jeden Abschnitt.": "An app for every stage.",
@@ -68,9 +68,9 @@ window.PA_EN = {
   "Klassenarbeiten & Lernplan": "Class tests & study plan",
   "Ferien-Countdown": "Holiday countdown",
   "Warum Planer-Apps?": "Why Planer apps?",
-  "Planer ohne Werbung": "Planners without ads",
-  "AzubiPlaner und SchulPlaner: keine Banner, keine Videos, kein „Premium freischalten, um Werbung loszuwerden“.":
-    "AzubiPlaner and SchulPlaner: no banners, no videos, no “unlock premium to get rid of ads”.",
+  "Ohne Werbung": "No ads",
+  "AzubiPlaner, SchulPlaner und Scanuro: keine Banner, keine Videos, kein „Premium freischalten, um Werbung loszuwerden“.":
+    "AzubiPlaner, SchulPlaner and Scanuro: no banners, no videos, no “unlock premium to get rid of ads”.",
   "Keine Analyse-Dienste, keine Werbe-IDs. Auch diese Website nicht.":
     "No analytics services, no advertising IDs. This website doesn’t use any either.",
   "Deine Daten": "Your data",
@@ -79,8 +79,8 @@ window.PA_EN = {
     "Many features came from testers’ wishes. Send us your idea!",
   "Frage, Idee oder Fehler gefunden?": "Question, idea or found a bug?",
   "Zum Kontaktformular": "Go to the contact form",
-  "Apps, die Schule und Ausbildung leichter machen. Ohne Tracking, die Planer werbefrei.":
-    "Apps that make school and training easier. No tracking, the planners are ad-free.",
+  "Apps für Schule, Ausbildung und Alltag. Ohne Tracking, die Planer und Scanuro werbefrei.":
+    "Apps for school, training and everyday life. No tracking, the planners and Scanuro are ad-free.",
   "Kontaktformular": "Contact form",
   "E-Mail schreiben": "Send an email",
   "Rechtliches": "Legal",
@@ -101,9 +101,9 @@ window.PA_EN = {
   "Startseite des Schätzmeisters": "Estimaster home screen",
   "Noten im SchulPlaner": "Grades in SchulPlaner",
   "Startseite des SchulPlaners": "SchulPlaner home screen",
-  "Planer-Apps: Apps für Schule und Ausbildung": "Planer-Apps: apps for school and training",
-  "Planer-Apps: AzubiPlaner für Auszubildende, das Schätzspiel Schätzmeister und der SchulPlaner, gerade im Test. Ohne Tracking, die Planer werbefrei.":
-    "Planer-Apps: AzubiPlaner for apprentices, the estimation game Estimaster and SchulPlaner, currently being tested. No tracking, the planners are ad-free.",
+  "Planer-Apps: Apps für Schule, Ausbildung und Alltag": "Planer-Apps: apps for school, training and everyday life",
+  "Planer-Apps: AzubiPlaner für Auszubildende, SchulPlaner für die Schule, das Schätzspiel Schätzmeister und der QR-Code Scanner Scanuro. Ohne Tracking, die Planer und Scanuro werbefrei.":
+    "Planer-Apps: AzubiPlaner for apprentices, SchulPlaner for school, the estimation game Estimaster and the QR code scanner Scanuro. No tracking, the planners and Scanuro are ad-free.",
   "Nur auf Deutsch": "German only",
   "12 Sprachen": "12 languages",
   "12 Sprachen:": "12 languages:",
@@ -125,8 +125,8 @@ window.PA_EN = {
   "Das hat leider nicht geklappt. Bitte schreib uns direkt an planer.apps.dev@gmail.com.":
     "Sorry, that didn’t work. Please write to us directly at planer.apps.dev@gmail.com.",
   "Kontakt | Planer-Apps": "Contact | Planer-Apps",
-  "Schreib uns: Fragen, Fehler oder Ideen zu AzubiPlaner, SchulPlaner und Schätzmeister.":
-    "Write to us: questions, bugs or ideas about AzubiPlaner, SchulPlaner and Estimaster.",
+  "Schreib uns: Fragen, Fehler oder Ideen zu AzubiPlaner, SchulPlaner, Schätzmeister und Scanuro.":
+    "Write to us: questions, bugs or ideas about AzubiPlaner, SchulPlaner, Estimaster and Scanuro.",
 
   "Vorschau": "Preview",
   "Funktionen": "Features",
@@ -199,14 +199,14 @@ window.PA_EN = {
   "Hausaufgaben und Noten.": "Homework and grades.",
   "Endlich an einem Ort.": "Finally in one place.",
   "Offline nutzbar, auch ohne Konto": "Works offline, even without an account",
-  "Von der 5. Klasse bis zur Abschlussprüfung. Jede App passt genau zu ihrem Alltag.": "From 5th grade to the final exam. Each app is made for its own everyday life.",
+  "Von der 5. Klasse bis zur Abschlussprüfung. Dazu ein Schätzspiel und ein QR-Code Scanner für alle.": "From 5th grade to the final exam. Plus an estimation game and a QR code scanner for everyone.",
   "Berufsschule und Betrieb in einer App. Vom Berichtsheft bis zur Abschlussprüfung ist alles drin.": "Vocational school and workplace in one app. Everything from the report book to the final exam.",
   "Wie hoch, wie alt, wie viele? Schätz so genau du kannst. Je näher du dran bist, desto mehr Punkte gibt es.": "How tall, how old, how many? Guess as precisely as you can. The closer you are, the more points you get.",
   "Hausaufgaben, Stundenplan und Noten in einer App. Für die Klassen 5 bis 13 an allen weiterführenden Schulen.": "Homework, timetable and grades in one app. For 5th to 13th grade at all secondary schools.",
   "Im Test": "In testing",
   "Kostenlos und ohne Werbung. Gerade im Test, zurzeit nur für Android.": "Free and without ads. Currently being tested, Android only for now.",
   "Wir bauen Apps, die wir selbst gern gehabt hätten.": "We build the apps we would have liked to have ourselves.",
-  "Nur auf deinem Handy oder, wenn du willst, sicher in der Cloud in der EU.": "Only on your phone or, if you like, safely in the cloud in the EU.",
+  "Nur auf deinem Handy oder, wenn du willst, sicher in der Cloud in der EU. Scanuro kommt sogar ganz ohne Internet aus.": "Only on your phone or, if you like, safely in the cloud in the EU. Scanuro even works entirely without internet.",
   "Schreib uns über das Kontaktformular. Wir lesen jede Nachricht und antworten per E-Mail.": "Write to us via the contact form. We read every message and reply by email.",
   "Du hast eine Frage, einen Fehler gefunden oder eine Idee? Schreib uns, wir antworten per E-Mail. Oder direkt per Mail an:": "Got a question, found a bug or have an idea? Write to us and we’ll reply by email. Or email us directly at:",
   "(damit wir antworten können)": "(so we can reply)",
@@ -377,7 +377,34 @@ window.PA_EN = {
   "Kostenlos und ohne Werbung. Zurzeit nur für Android.": "Free and without ads. Android only for now.",
   "Hol dir den SchulPlaner im Google Play Store und hab deine Schule ab heute im Griff.": "Get SchulPlaner on Google Play and take control of school starting today.",
   "© SchulPlaner · Karte: Natural Earth (gemeinfrei) · Google Play und das Google Play-Logo sind Marken von Google LLC.": "© SchulPlaner · Map: Natural Earth (public domain) · Google Play and the Google Play logo are trademarks of Google LLC.",
-  "Planer-Apps: AzubiPlaner für Auszubildende, SchulPlaner für die Schule und das Schätzspiel Schätzmeister. Ohne Tracking, die Planer werbefrei.": "Planer-Apps: AzubiPlaner for apprentices, SchulPlaner for school and the estimation game Estimaster. No tracking, the planners are ad-free.",
+
+  "Zu Scanuro": "Go to Scanuro",
+  "Scanuro ist gerade im Test": "Scanuro is currently being tested",
+  "Erst sehen, wohin.": "See where it goes.",
+  "Dann öffnen.": "Then open it.",
+  "Der QR-Code Scanner, der dir die echte Adresse zeigt, bevor du einen Link öffnest. Ohne Werbung, ohne Konto und ohne Internet-Berechtigung.": "The QR code scanner that shows you the real address before you open a link. No ads, no account and no internet permission.",
+  "Echte Adresse": "Real address",
+  "vor dem Öffnen sichtbar": "shown before opening",
+  "Serienscan": "Batch scan",
+  "viele Codes, eine Liste": "many codes, one list",
+  "WLAN erkannt": "Wi-Fi recognized",
+  "verbinden mit einem Tipp": "connect with one tap",
+  "4 von 4: Scanuro": "4 of 4: Scanuro",
+  "Scanuro zeigen": "Show Scanuro",
+  "QR-Code Scanner für alle": "QR code scanner for everyone",
+  "QR-Code Scanner mit Link-Check": "QR code scanner with link check",
+  "Scannt QR-Codes und Barcodes und zeigt dir, wohin ein Link führt, bevor du ihn öffnest.": "Scans QR codes and barcodes and shows you where a link leads before you open it.",
+  "Link-Check mit Warnhinweisen": "Link check with warning hints",
+  "Keine Internet-Berechtigung": "No internet permission",
+  "Codes aus Bildern lesen": "Read codes from images",
+  "Eigene QR-Codes, auch in Farbe": "Your own QR codes, in color too",
+  "Verlauf mit Suche & Notizen": "History with search & notes",
+  "Serienscan & Export als Tabelle": "Batch scan & export as a table",
+  "Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Türkisch, Russisch, Ukrainisch und Indonesisch": "English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Russian, Ukrainian and Indonesian",
+  "WLAN verbinden mit Scanuro": "Joining Wi-Fi with Scanuro",
+  "Link-Check in Scanuro": "Link check in Scanuro",
+  "Datenschutz Scanuro": "Privacy Scanuro",
+  "Scanuro ist jetzt bei Google Play": "Scanuro is now on Google Play",
 
   "← Planer-Apps": "← Planer-Apps",
   "← Schätzmeister": "← Schätzmeister",
@@ -390,6 +417,6 @@ window.PA_EN = {
 };
 
 window.PA_EN_NOTE = {
-  apps: "Please note: AzubiPlaner and SchulPlaner are currently available in German only. Estimaster is available in 12 languages.",
+  apps: "Please note: AzubiPlaner and SchulPlaner are currently available in German only. Estimaster and Scanuro are each available in 12 languages.",
   legal: "This page is only available in German – the German version is legally binding."
 };

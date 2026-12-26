@@ -52,6 +52,7 @@
 .fx-halter .phone { width: calc((var(--fx-h) - 2 * var(--p)) * 9 / 20 + 2 * var(--p)); }
 .fx-stapel { position: absolute; inset: var(--p); border-radius: calc(var(--r) - var(--p)); overflow: hidden; background: #0E1F2E; }
 .pa-sm .fx-stapel { background: #15132B; }
+.pa-sc .fx-stapel { background: #0E272B; }
 .fx-tour .fx-stapel img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; opacity: 0; transform: translateY(14%) scale(.96);
   transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
 .fx-tour .fx-stapel img.weg { transform: translateY(-14%) scale(.96); }
@@ -116,6 +117,8 @@
 .fx-balken { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: linear-gradient(90deg, var(--accent), #4C8DF6); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 .pa-sp .fx-balken { background: linear-gradient(90deg, #4C8DF6, #2CC9B0); }
 .pa-sp .fx-tour .fx-linie { background: linear-gradient(var(--accent), #2CC9B0); }
+.pa-sc .fx-balken { background: linear-gradient(90deg, #17665F, #5EEAD4); }
+.pa-sc .fx-tour .fx-linie { background: linear-gradient(var(--accent), #17665F); }
 .pa-sm .fx-balken { background: linear-gradient(90deg, #8B6CFF, #FFC53D); }
 .fx-hoch { position: fixed; z-index: 40; right: 20px; bottom: 20px; width: 50px; height: 50px; margin: 0; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
   color: #0B1524; background: var(--accent); border: 0; box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .8); opacity: 0; visibility: hidden; transform: translateY(20px) scale(.6);

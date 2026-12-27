@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../../site.css?v=c1715e8c">
   <link rel="stylesheet" href="../../effekte.css?v=46ca4b87">
   <script src="../../effekte-schalter.js?v=2afa4f3c"></script>
-  <script>(function(){var d=document.documentElement,A=" en id es fr it nl pl pt tr bg ru uk zh ",c="",l,p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");function k(x){return x==="de"||(x.length===2&&A.indexOf(" "+x+" ")>=0)}try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(!k(c))c="";if(c)l=c;else if(/(google|bing|yandex|duckduck|apple|petal)bot|google-inspectiontool|googleother|crawler|spider|slurp/i.test(navigator.userAgent))l=p||"de";else{l=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase().split("-")[0];if(!k(l))l="en"}var f=l==="de"?"de":"en";if(p&&a&&f!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c&&f!==p)l=p;d.setAttribute("data-lang",l);if(l!=="de"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000);if(l!=="en")document.write("<script src='../../lang/"+l+".js?v=439536f2'><\/script>")}})();</script>
+  <script>(function(){var d=document.documentElement,A=" en id es fr it nl pl pt tr bg ru uk zh ",c="",l,p=d.getAttribute("data-pa-pagelang"),a=d.getAttribute("data-pa-alt");function k(x){return x==="de"||(x.length===2&&A.indexOf(" "+x+" ")>=0)}try{c=localStorage.getItem("pa_lang")||""}catch(e){}if(!k(c))c="";if(c)l=c;else if(/(google|bing|yandex|duckduck|apple|petal)bot|google-inspectiontool|googleother|crawler|spider|slurp/i.test(navigator.userAgent))l=p||"de";else{l=((navigator.languages&&navigator.languages[0])||navigator.language||"de").toLowerCase().split("-")[0];if(!k(l))l="en"}var f=l==="de"?"de":"en";if(p&&a&&f!==p&&(c||p==="de")){d.style.visibility="hidden";location.replace(a+location.hash);return}if(p&&!c&&f!==p)l=p;d.setAttribute("data-lang",l);if(l!=="de"){d.classList.add("pa-tr");setTimeout(function(){d.classList.remove("pa-tr")},2000);if(l!=="en")document.write("<script src='../../lang/"+l+".js?v=d5bad741'><\/script>")}})();</script>
   <link rel="canonical" href="https://planer-apps.github.io/schaetzmeister/en/datenschutz.html">
   <link rel="alternate" hreflang="de" href="https://planer-apps.github.io/schaetzmeister/datenschutz.html">
   <link rel="alternate" hreflang="en" href="https://planer-apps.github.io/schaetzmeister/en/datenschutz.html">
@@ -83,12 +83,13 @@
     <h2>2. The essentials</h2>
     <ul>
       <li>Estimaster can be played fully without an account and without internet. Your progress is stored on your phone.</li>
-      <li>An online account for leaderboards, friends and duels is optional, only available from age 16 and only needs a player name – no e-mail address.</li>
+      <li>An online account for leaderboards, friends and duels is optional, only available from age 16 and only needs a username – no e-mail address.</li>
       <li>For the “player average” we transmit your estimates without a name and without an identifier.</li>
       <li>There are no ads, no analytics or tracking services and no crash reports to third parties. We do not sell data.</li>
     </ul>
     <h2>3. Data on your device</h2>
-    <p>Your progress is only stored on your smartphone: an optional name, your estimates and points, daily challenge results, streaks, records, achievements, reported questions (until they are transmitted), an invitation that is still open (see section 7) and settings. You can delete everything under Settings → “Delete all data”; uninstalling the app also deletes the data.</p>
+    <p>Your progress is only stored on your smartphone: an optional username, your country (optional), your estimates and points, daily challenge results, streaks, records, achievements, reported questions (until they are transmitted), an invitation that is still open (see section 7) and settings. You can delete everything under Settings → “Delete all data”; uninstalling the app also deletes the data.</p>
+    <p>Country: when first started, the app suggests the country set in your phone’s language settings. It does not access your location. You can choose another country or “Not specified”. The country determines the language of the app. It only reaches the server with an online account (see section 5).</p>
     <p>The app does not take part in the automatic Android backup to the Google cloud. Only if you move directly to a new phone (e.g. by cable or Samsung Smart Switch) does Android transfer the app data from device to device. We have no access to this.</p>
     <h2>4. Synchronisation with the server – even without an account</h2>
     <p>Once a day the app downloads new questions and the daily questions from the server. We do not transmit any information about you in the process. As technically necessary, our service provider processes the IP address, time and type of request with every connection.</p>
@@ -101,18 +102,28 @@
     <p>You can create an online account for leaderboards, the weekly league, friends and duels. We then process:</p>
     <ul>
       <li>a random account ID (anonymous sign-in, without e-mail and without password),</li>
-      <li>your self-chosen player name (2 to 20 characters) and a random friend code,</li>
+      <li>your self-chosen username (3 to 14 characters, each one exists only once), the time it was last changed (it can only be changed every 14 days) and a random friend code,</li>
+      <li>your country, if you have specified one (for the flag in front of your username),</li>
+      <li>whether your profile is visible to everyone or only to friends,</li>
+      <li>your online status: while the app is open, we store the time of your last use. Each new time overwrites the old one, no history is created,</li>
       <li>your daily challenge results (points, your estimates and the questions played) and the app version,</li>
       <li>friendships (who added whom via friend code or a duel) and duels (questions, estimates, points of both sides),</li>
       <li>technical data with every connection: IP address, time and type of request. Our service provider processes these to operate the service securely and to prevent abuse.</li>
     </ul>
-    <p>Who sees what: in leaderboards all signed-in players only see player name, points and rank. Your friends also see your daily points; in a duel both sides see each other’s estimates. Your friend code is only seen by people you give it to. Please do not use your full name as player name.</p>
-    <p>Purpose and legal basis: provision of the online features under the terms of use (Art. 6(1)(b) GDPR); the technical data is based on our legitimate interest in operating the service securely (Art. 6(1)(f) GDPR).</p>
+    <p>Who sees what: when creating the account you decide yourself who may see your profile. You can change this at any time under Settings → “Private profile”.</p>
+    <ul>
+      <li>All players: signed-in players see you in the leaderboards with username, country, points and rank. They can find you via the player search and in your profile also see your best day, your average and the number of your daily challenges.</li>
+      <li>Friends only: others see you neither in the leaderboards nor in the search. Only your friends see your profile.</li>
+      <li>If you created your account with a version before 2.6, you remain in the leaderboards as before. You only appear in the search once you have chosen “All players”. Only then can strangers see your profile, too.</li>
+    </ul>
+    <p>Your friends also see your daily points, whether you are online right now and when you were last online. You can switch off the online status under Settings → “Show online status”; the stored time is then deleted. In a duel both sides see each other’s estimates. Your friend code is only seen by people you give it to. Please do not use your real name as username.</p>
+    <p>Reporting a username: if you report an offensive username, we store your account ID, the reported account ID, the time and the app version in order to check the report (Art. 6(1)(f) GDPR). We delete it once it has been dealt with, at the latest after 12 months.</p>
+    <p>Purpose and legal basis: provision of the online features under the terms of use (Art. 6(1)(b) GDPR); the technical data is based on our legitimate interest in operating the service securely (Art. 6(1)(f) GDPR). The online status is based on the legitimate interest that friends can see who is available for a duel (Art. 6(1)(f) GDPR).</p>
     <p>Storage period: until you delete the account (Settings → “Delete online account”). Data is transmitted encrypted (HTTPS/TLS). On the server, each account’s data is separated from all others by access rules.</p>
     <h2>6. Live duel</h2>
     <p>In a live duel two people play at the same time. For this the app connects both phones via the real-time service of our service provider Supabase (“Supabase Realtime”, see section 9). You need an online account. While you are in the room, we transmit to the other side:</p>
     <ul>
-      <li>your account ID and your player name, so that you both see who is in the room,</li>
+      <li>your account ID and your username, so that you both see who is in the room,</li>
       <li>the questions of the duel and which one is being played,</li>
       <li>your estimate and your points for each question.</li>
     </ul>
@@ -125,12 +136,12 @@
       <li>Invitation page: the link opens a page on planer-apps.github.io that starts the app or leads to Google Play. The code is part of the address and is therefore transmitted to GitHub together with the usual access data (see section 11). The page itself does not store anything and does not set cookies.</li>
       <li>Google Play: if the app is not installed yet, the page passes the code on to the Play Store (the so-called “referrer”). Google is responsible for the processing in the Play Store.</li>
       <li>After installation: on first start the app asks the Play Store app on your phone for this referrer once. It only looks for an invitation code in it and discards everything else immediately. It does not transmit the referrer to us and does not use it for advertising or statistics.</li>
-      <li>Redeeming: if you have an online account, the app transmits the code to our server. With a friend code you are then friends immediately and see each other’s player name and daily points. With a duel or live room, it is opened.</li>
+      <li>Redeeming: if you have an online account, the app transmits the code to our server. With a friend code you are then friends immediately and see each other’s username and daily points. With a duel or live room, it is opened.</li>
     </ul>
     <p>Purpose and legal basis: redeeming invitations without typing. For your online account this is based on Art. 6(1)(b) GDPR, otherwise on our legitimate interest in invitations that work easily (Art. 6(1)(f) GDPR). Access to the referrer serves this function only (§ 25(2) no. 2 of the German TDDDG).</p>
     <p>Storage period: if you do not have an account yet, the app remembers a friend code only on your phone until you create an account or delete the app data. It keeps codes for duels and live rooms at most until you close the app. It also remembers that the referrer has already been read. A friendship is stored until one of you removes it or deletes their account.</p>
     <h2>8. Sign in with Google (optional)</h2>
-    <p>You can link your online account to Google (“Sign in with Google” or “Secure account with Google”) to restore it on another phone. You then sign in with Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google then sends us your Google ID, your e-mail address, your name and, if applicable, the link to your profile picture. We only use this information for signing in; leaderboards continue to show only your player name. Google’s privacy policy applies to signing in with Google. Legal basis: Art. 6(1)(b) GDPR.</p>
+    <p>You can link your online account to Google (“Sign in with Google” or “Secure account with Google”) to restore it on another phone. You then sign in with Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google then sends us your Google ID, your e-mail address, your name and, if applicable, the link to your profile picture. We only use this information for signing in; leaderboards continue to show only your username. Google’s privacy policy applies to signing in with Google. Legal basis: Art. 6(1)(b) GDPR.</p>
     <h2>9. Service providers and transfers to third countries</h2>
     <p>We use Supabase as processor (Art. 28 GDPR) for the server and the online account. Provider: Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513. The data is stored encrypted in a data centre in Ireland (EU, region eu-west-1). The data processing agreement (Data Processing Addendum) is part of Supabase’s terms.</p>
     <p>Supabase is based in Singapore and uses further service providers (list at supabase.com/legal/customer-resources/subprocessor-list), some of them in the USA. Access from outside the EU can therefore not be ruled out. Such transfers are safeguarded by the EU standard contractual clauses (Art. 46(2)(c) GDPR), which are part of the data processing agreement.</p>
@@ -153,7 +164,7 @@
     <p>You have the right to:</p>
     <ul>
       <li>access to your stored data (Art. 15 GDPR),</li>
-      <li>rectification (Art. 16 GDPR) – you can change your player name directly in the app,</li>
+      <li>rectification (Art. 16 GDPR) – you can change your username directly in the app (every 14 days; if it is urgent, write to us),</li>
       <li>erasure (Art. 17 GDPR) – in the app under Settings → Online → “Delete online account” or at planer-apps.github.io/schaetzmeister/en/konto-loeschen.html,</li>
       <li>restriction of processing (Art. 18 GDPR),</li>
       <li>data portability (Art. 20 GDPR),</li>

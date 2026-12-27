@@ -190,3 +190,7 @@ img.pa-swap-wait { animation: pa-wait 1s ease-in-out infinite; }
 @media (hover: hover) and (pointer: fine) { .schritte .btn:hover { filter: brightness(1.1); } }
 main .dl .alter { margin: 12px auto 0; font-weight: 700; color: var(--text); }
 @media (max-width: 820px) { .schritte { grid-template-columns: 1fr; } }
+
+.bildnw { display: block; margin: 14px 0 0; font-size: 13px; line-height: 1.5; font-style: normal; color: var(--text-2, #9AA8BA); }
+.bildnw b { font-weight: 600; } .bildnw a { color: inherit; text-decoration: underline; text-underline-offset: 2px; } .bildnw a:hover { color: var(--text, #fff); }
+.bildnw.mitte { text-align: center; }

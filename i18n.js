@@ -249,7 +249,8 @@ window.PA_EN = {
   "Der Schätzmeister ist jetzt bei Google Play": "Estimaster is now on Google Play",
   "Über 3.000 Fragen": "3,000+ questions",
   "Über 3.000 Fragen mit Bild": "3,000+ questions with pictures",
-  "Neue Spielmodi & Bilder-Modus": "New game modes & picture mode",
+  "Viele Spielmodi & Bilder-Modus": "Many game modes & picture mode",
+  "Foto:": "Photo:",
   "Live-Duell in Echtzeit": "Live duel in real time",
   "Partymodus an einem Handy": "Party mode on one phone",
 

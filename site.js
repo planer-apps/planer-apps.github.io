@@ -19,8 +19,9 @@
 
   var own = root.getAttribute('data-pa-pagelang');
   var NAMEN = /^(Planer-Apps|Schätzmeister|Estimaster|AzubiPlaner|SchulPlaner|Scanuro|Deutsch|[\w.-]+@[\w.]+|[\w-]+\.example)$/;
+  var NACHWEIS = /Gerd Eichmann|Tuxyso|Luca Galuzzi \(Lucag\)|CC BY-SA [\d.]+|Wikimedia Commons/g;
   function fehlt(k) {
-    if (NAMEN.test(k)) return false;
+    if (NAMEN.test(k) || !/[a-zA-Z]{3}/.test(k.replace(NACHWEIS, '')) && k.search(NACHWEIS) >= 0) return false;
     if (lang === 'en') return !own && !EN[k] && /[äöüßÄÖÜ]|\b(und|der|die|das|mit|für|ist|du|dein|deine|ohne|oder)\b/.test(k);
     return EN[k] ? !X[EN[k]] : /[a-zA-Zäöüß]{3}/.test(k) && !X[k];
   }

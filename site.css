@@ -194,3 +194,7 @@ main .dl .alter { margin: 12px auto 0; font-weight: 700; color: var(--text); }
 .bildnw { display: block; margin: 14px 0 0; font-size: 13px; line-height: 1.5; font-style: normal; color: var(--text-2, #9AA8BA); }
 .bildnw b { font-weight: 600; } .bildnw a { color: inherit; text-decoration: underline; text-underline-offset: 2px; } .bildnw a:hover { color: var(--text, #fff); }
 .bildnw.mitte { text-align: center; }
+
+.smd-vals div, .smd-sus { min-width: 0; overflow-wrap: anywhere; }
+
+footer a { padding-top: 4px; padding-bottom: 4px; }

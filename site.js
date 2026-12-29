@@ -121,16 +121,23 @@
     if (b.getAttribute('data-lang') === lang) b.setAttribute('aria-current', 'true');
     b.addEventListener('click', function () {
       var l = b.getAttribute('data-lang');
-      try { localStorage.setItem('pa_lang', l); } catch (e) {}
+      try { localStorage.setItem('pa_lang', l); } catch (e) { window.name = 'pa_lang=' + l; }
       if (l !== lang) location.reload();
     });
+  });
+
+  var MARKEN = [['probieren', 'try'], ['funktionen', 'features'], ['datenschutz', 'privacy'], ['vorschau', 'preview'], ['fragen', 'faq'], ['bald', 'soon']];
+  var marke = location.hash.slice(1);
+  if (own && marke && !document.getElementById(marke)) MARKEN.forEach(function (m) {
+    var i = m.indexOf(marke), z = i >= 0 && document.getElementById(m[1 - i]);
+    if (z) location.replace('#' + z.id);
   });
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[lang]');
     if (!a || a.closest('.pa-bar')) return;
     var l = a.getAttribute('lang');
-    if (l === 'de' || (l === 'en' && lang === 'de')) try { localStorage.setItem('pa_lang', l); } catch (er) {}
+    if (l === 'de' || (l === 'en' && lang === 'de')) try { localStorage.setItem('pa_lang', l); } catch (er) { window.name = 'pa_lang=' + l; }
   });
 
   var menus = document.querySelectorAll('.pa-bar details');
@@ -158,6 +165,7 @@
       m.open = true; setOrigin(m);
     });
   });
+  document.querySelectorAll('.pa-menu a').forEach(function (a) { a.addEventListener('click', function () { closeMenu(a.closest('details')); }); });
   document.addEventListener('click', function (e) { menus.forEach(function (m) { if (m.open && !m.contains(e.target)) closeMenu(m); }); });
   document.addEventListener('keydown', function (e) { 
     if (e.key !== 'Escape') return;

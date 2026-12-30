@@ -174,7 +174,7 @@
 
     .stats { position: relative; z-index: 2; margin-top: 6px; }   
     .stats .row { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); }
-    .stat { padding: 22px 24px; border-left: 1px solid var(--border); }
+    .stat { padding: 22px 24px; text-align: center; border-left: 1px solid var(--border); }
     .stat:first-child { border-left: 0; }
     .stat b { display: block; font-size: 34px; letter-spacing: -.03em; line-height: 1.1; }
     .stat span { display: block; margin-top: 4px; color: var(--text-2); font-size: 14px; line-height: 1.4; font-weight: 600; text-wrap: balance; }
@@ -182,7 +182,9 @@
 
     section.wrap { padding-top: 96px; }
     @media (max-width: 600px) { section.wrap { padding-top: 64px; } }
-    .head { margin-bottom: 40px; }
+    .head { margin-bottom: 40px; text-align: center; }
+    .head h2, .head .lead { text-wrap: balance; }
+    .head .lead { margin-left: auto; margin-right: auto; }
     .app { --c: var(--teal-bright); position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 28px; border-radius: 30px; overflow: hidden;
       background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
     .app.flip .info { order: 2; }

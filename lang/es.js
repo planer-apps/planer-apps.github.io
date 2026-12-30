@@ -477,7 +477,7 @@ window.PA_L = {
 "Your progress": "Tu progreso",
 "Your progress is stored on your phone. With an online account it is also backed up, and once linked to Google it comes with you to a new phone.": "Tu progreso se guarda en tu móvil. Con una cuenta en línea se guarda además una copia y, si la vinculas a Google, te acompaña a un móvil nuevo.",
 "Online account (16+):": "Cuenta en línea (desde 16 años):",
-"just a username, no email and no password. The servers are in the EU.": "solo un nombre de usuario, sin correo ni contraseña. Los servidores están en la UE.",
+"A username is all you need to create one. Only if you link it to Google do we also receive your email address and your name from Google. The servers are in the EU.": "Para crearla basta con un nombre de usuario. Solo si la vinculas a Google recibimos también de Google tu correo electrónico y tu nombre. Los servidores están en la UE.",
 "Your profile:": "Tu perfil:",
 "After the duel you can play another round right away.": "Después del duelo podéis jugar otra ronda enseguida.",
 "Live duel": "Duelo en directo",

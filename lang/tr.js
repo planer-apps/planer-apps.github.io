@@ -477,7 +477,7 @@ window.PA_L = {
 "Your progress": "İlerlemen",
 "Your progress is stored on your phone. With an online account it is also backed up, and once linked to Google it comes with you to a new phone.": "İlerlemen telefonunda saklanır. Çevrimiçi hesapla ayrıca yedeklenir, hesabını Google’a bağlarsan yeni telefonuna da seninle gelir.",
 "Online account (16+):": "Çevrimiçi hesap (16+):",
-"just a username, no email and no password. The servers are in the EU.": "yalnızca bir kullanıcı adı, e-posta ve şifre yok. Sunucular AB’de.",
+"A username is all you need to create one. Only if you link it to Google do we also receive your email address and your name from Google. The servers are in the EU.": "Oluşturmak için bir kullanıcı adı yeterli. Yalnızca Google’a bağlarsan Google’dan e-posta adresini ve adını da alırız. Sunucular AB’de.",
 "Your profile:": "Profilin:",
 "After the duel you can play another round right away.": "Düellodan sonra hemen bir tur daha oynayabilirsiniz.",
 "Live duel": "Canlı düello",

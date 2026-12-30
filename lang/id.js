@@ -477,7 +477,7 @@ window.PA_L = {
 "Your progress": "Kemajuanmu",
 "Your progress is stored on your phone. With an online account it is also backed up, and once linked to Google it comes with you to a new phone.": "Kemajuanmu tersimpan di ponselmu. Dengan akun online, kemajuanmu juga dicadangkan, dan jika akun itu terhubung ke Google, kemajuanmu ikut pindah ke ponsel baru.",
 "Online account (16+):": "Akun online (16+):",
-"just a username, no email and no password. The servers are in the EU.": "cukup nama pengguna, tanpa email dan tanpa kata sandi. Servernya ada di Uni Eropa.",
+"A username is all you need to create one. Only if you link it to Google do we also receive your email address and your name from Google. The servers are in the EU.": "Untuk membuatnya cukup nama pengguna. Hanya jika kamu menghubungkannya ke Google, kami juga menerima alamat email dan namamu dari Google. Servernya ada di Uni Eropa.",
 "Your profile:": "Profilmu:",
 "After the duel you can play another round right away.": "Setelah duel, kalian bisa langsung bermain satu ronde lagi.",
 "Live duel": "Duel langsung",

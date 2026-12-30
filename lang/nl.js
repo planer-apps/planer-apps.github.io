@@ -477,7 +477,7 @@ window.PA_L = {
 "Your progress": "Je voortgang",
 "Your progress is stored on your phone. With an online account it is also backed up, and once linked to Google it comes with you to a new phone.": "Je voortgang staat op je telefoon. Met een online-account wordt er ook een back-up van gemaakt, en als je dat aan Google koppelt, verhuist je voortgang mee naar een nieuwe telefoon.",
 "Online account (16+):": "Online-account (vanaf 16):",
-"just a username, no email and no password. The servers are in the EU.": "alleen een gebruikersnaam, geen e-mail en geen wachtwoord. De servers staan in de EU.",
+"A username is all you need to create one. Only if you link it to Google do we also receive your email address and your name from Google. The servers are in the EU.": "Om er een aan te maken is een gebruikersnaam genoeg. Alleen als je het aan Google koppelt, krijgen we van Google ook je e-mailadres en je naam. De servers staan in de EU.",
 "Your profile:": "Je profiel:",
 "After the duel you can play another round right away.": "Na het duel kunnen jullie meteen nog een ronde spelen.",
 "Live duel": "Liveduel",

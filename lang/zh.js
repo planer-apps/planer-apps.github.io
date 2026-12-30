@@ -476,7 +476,7 @@ window.PA_L = {
 "Your progress": "你的进度",
 "Your progress is stored on your phone. With an online account it is also backed up, and once linked to Google it comes with you to a new phone.": "你的进度保存在手机上。使用在线账号时还会额外备份；关联 Google 后，换新手机也能带走进度。",
 "Online account (16+):": "在线账号（16 岁以上）：",
-"just a username, no email and no password. The servers are in the EU.": "只需一个用户名，无需邮箱和密码。服务器位于欧盟。",
+"A username is all you need to create one. Only if you link it to Google do we also receive your email address and your name from Google. The servers are in the EU.": "创建时只需一个用户名。只有当你关联 Google 时，我们才会从 Google 获得你的邮箱地址和姓名。服务器位于欧盟。",
 "Your profile:": "你的个人资料：",
 "After the duel you can play another round right away.": "对决结束后，可以马上再来一局。",
 "Live duel": "实时对决",

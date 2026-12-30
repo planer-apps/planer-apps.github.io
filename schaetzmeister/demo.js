@@ -25,11 +25,10 @@
     geografie: ['Geografie', 'Geography'], wissen: ['Allgemeinwissen', 'General knowledge'], wohnen: ['Bauwerke & Wohnen', 'Buildings & living'],
     sport: ['Sport', 'Sports'], geschichte: ['Geschichte & Rekorde', 'History & records']
   };
-  var K = Math.log(1000 / 800) / Math.log(1.1);
-  function points(g, a) { if (!(g > 0) || !(a > 0)) return 0; return Math.min(1000, Math.round(1000 * Math.exp(-K * Math.abs(Math.log(g / a))))); }
+  function points(g, a) { if (!(g > 0) || !(a > 0)) return 0; return Math.min(1000, Math.round(1000 * Math.min(g / a, a / g))); }
   function verdict(p) {
-    var v = [[980, 'Volltreffer!', 'Direct hit!'], [900, 'Fast perfekt!', 'Almost perfect!'], [800, 'Treffer!', 'Hit!'],
-      [600, 'Gut geschätzt', 'Good estimate'], [400, 'Ganz ordentlich', 'Not bad'], [200, 'Daneben', 'Off the mark'], [0, 'Weit daneben', 'Way off']];
+    var v = [[980, 'Volltreffer!', 'Direct hit!'], [950, 'Fast perfekt!', 'Almost perfect!'], [900, 'Treffer!', 'Hit!'],
+      [750, 'Gut geschätzt', 'Good estimate'], [500, 'Ganz ordentlich', 'Not bad'], [250, 'Daneben', 'Off the mark'], [0, 'Weit daneben', 'Way off']];
     for (var i = 0; i < v.length; i++) if (p >= v[i][0]) return en ? P(v[i][2]) : v[i][1];
   }
   function message(t) {

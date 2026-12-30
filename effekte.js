@@ -140,7 +140,7 @@
     var fragen = [];
     wahl.forEach(function (w) { SM_DEMO.forEach(function (q) { if (q.q.de.indexOf(w[0]) === 0 && fragen.length < 5) fragen.push({ q: q, g: w[1] }); }); });
     if (!fragen.length) return;
-    var K = Math.log(1000 / 800) / Math.log(1.1), W = L !== 'de'
+    var W = L !== 'de'
       ? { k: T('How it works'), g: T('Your estimate'), p: T('points'), b: T('Bullseye!') } : { k: 'So läuft es in der App', g: 'Schätzung', p: 'Punkte', b: 'Punktlandung!' };
     var d = document.createElement('div');
     d.className = 'fx-rolle'; d.setAttribute('aria-hidden', 'true');
@@ -168,7 +168,7 @@
           z.style.transform = 'scale(' + (1 + .04 * Math.sin(p * 31) * (1 - p)).toFixed(3) + ')'; z.style.transformOrigin = 'left center';
           if (p < 1) { requestAnimationFrame(s); return; }
           z.classList.remove('ratter');
-          var pkt = Math.min(1000, Math.round(1000 * Math.exp(-K * Math.abs(Math.log(x.g / a)))));
+          var pkt = Math.min(1000, Math.round(1000 * Math.min(x.g / a, a / x.g)));
           b.textContent = (Math.abs(x.g - a) / a < .01 ? W.b + ' ' : '') + '+' + zahl(pkt) + ' ' + W.p;
           d.classList.add('zeigt');
           i++;

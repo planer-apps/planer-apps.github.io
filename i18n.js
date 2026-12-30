@@ -246,12 +246,14 @@ window.PA_EN = {
   "Weit daneben!": "Way off!",
   "Zur Startseite": "Go to home page",
 
-  "Der Schätzmeister ist jetzt bei Google Play": "Estimaster is now on Google Play",
+  "Gruppen und Duelle mit bis zu 20 Leuten": "Groups and duels with up to 20 people",
   "Über 3.000 Fragen": "3,000+ questions",
   "Über 3.000 Fragen mit Bild": "3,000+ questions with pictures",
   "Viele Spielmodi & Bilder-Modus": "Many game modes & picture mode",
   "Foto:": "Photo:",
-  "Live-Duell in Echtzeit": "Live duel in real time",
+  "Duelle mit bis zu 20 Leuten": "Duels with up to 20 people",
+  "Live-Duell für bis zu 8 Leute": "Live duel for up to 8 people",
+  "Gruppen mit eigener Rangliste": "Groups with their own leaderboard",
   "Partymodus an einem Handy": "Party mode on one phone",
 
   "Jetzt bei Google Play": "Get it on Google Play",

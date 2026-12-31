@@ -85,7 +85,7 @@ window.PA_L = {
 "Privacy SchulPlaner": "SchulPlaner 隐私政策",
 "Terms SchulPlaner": "SchulPlaner 使用条款",
 "Terms Estimaster": "Estimaster 使用条款",
-"© 2026 Planer-Apps · Google Play and the Google Play logo are trademarks of Google LLC.": "© 2026 Planer-Apps · Google Play 和 Google Play 徽标是 Google LLC 的商标。",
+"© Planer-Apps · Google Play and the Google Play logo are trademarks of Google LLC.": "© Planer-Apps · Google Play 和 Google Play 徽标是 Google LLC 的商标。",
 "Report book in AzubiPlaner": "AzubiPlaner 中的培训周报",
 "AzubiPlaner home screen": "AzubiPlaner 主屏幕",
 "An estimation question in Estimaster": "Estimaster 中的估算题",

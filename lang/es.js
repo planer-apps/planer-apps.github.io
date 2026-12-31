@@ -86,7 +86,7 @@ window.PA_L = {
 "Privacy SchulPlaner": "Privacidad SchulPlaner",
 "Terms SchulPlaner": "Condiciones SchulPlaner",
 "Terms Estimaster": "Condiciones Estimaster",
-"© 2026 Planer-Apps · Google Play and the Google Play logo are trademarks of Google LLC.": "© 2026 Planer-Apps · Google Play y el logotipo de Google Play son marcas de Google LLC.",
+"© Planer-Apps · Google Play and the Google Play logo are trademarks of Google LLC.": "© Planer-Apps · Google Play y el logotipo de Google Play son marcas de Google LLC.",
 "Report book in AzubiPlaner": "Cuaderno de prácticas en AzubiPlaner",
 "AzubiPlaner home screen": "Pantalla de inicio de AzubiPlaner",
 "An estimation question in Estimaster": "Una pregunta de estimación en Estimaster",

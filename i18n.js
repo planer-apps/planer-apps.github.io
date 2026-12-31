@@ -93,8 +93,8 @@ window.PA_EN = {
   "Datenschutz SchulPlaner": "Privacy SchulPlaner",
   "Bedingungen SchulPlaner": "Terms SchulPlaner",
   "Bedingungen Schätzmeister": "Terms Estimaster",
-  "© 2026 Planer-Apps · Google Play und das Google Play-Logo sind Marken von Google LLC.":
-    "© 2026 Planer-Apps · Google Play and the Google Play logo are trademarks of Google LLC.",
+  "© Planer-Apps · Google Play und das Google Play-Logo sind Marken von Google LLC.":
+    "© Planer-Apps · Google Play and the Google Play logo are trademarks of Google LLC.",
   "Berichtsheft im AzubiPlaner": "Report book in AzubiPlaner",
   "Startseite des AzubiPlaners": "AzubiPlaner home screen",
   "Eine Schätzfrage im Schätzmeister": "An estimation question in Estimaster",

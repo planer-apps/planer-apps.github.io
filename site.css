@@ -207,3 +207,6 @@ footer a { padding-top: 4px; padding-bottom: 4px; }
 @media (hover: hover) and (pointer: fine) { .cta.web:hover { transform: translateY(-2px); } }
 @media (max-width: 480px) { #bald .cta.web, #soon .cta.web { margin: 12px 0 0; } }
 @media (prefers-reduced-motion: reduce) { .cta.web, .cta.web:hover { transition: none; transform: none; } }
+
+main section h2 { line-height: 1.15; text-wrap: balance; }
+.cta-note { text-wrap: pretty; }

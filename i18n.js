@@ -379,6 +379,8 @@ window.PA_EN = {
   "← SchulPlaner": "← SchulPlaner",
   "Der SchulPlaner ist jetzt bei Google Play": "SchulPlaner is now on Google Play",
   "Kostenlos und ohne Werbung. Zurzeit nur für Android.": "Free and without ads. Android only for now.",
+  "Kostenlos und ohne Werbung. Für Android, im Browser auch für iPhone, iPad und PC.": "Free and without ads. For Android, and in your browser on iPhone, iPad and PC.",
+  "Im Browser spielen": "Play in your browser",
   "Hol dir den SchulPlaner im Google Play Store und hab deine Schule ab heute im Griff.": "Get SchulPlaner on Google Play and take control of school starting today.",
   "© SchulPlaner · Karte: Natural Earth (gemeinfrei) · Google Play und das Google Play-Logo sind Marken von Google LLC.": "© SchulPlaner · Map: Natural Earth (public domain) · Google Play and the Google Play logo are trademarks of Google LLC.",
 

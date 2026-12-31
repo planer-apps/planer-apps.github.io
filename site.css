@@ -201,3 +201,9 @@ main .dl .alter { margin: 12px auto 0; font-weight: 700; color: var(--text); }
 .smd-vals div, .smd-sus { min-width: 0; overflow-wrap: anywhere; }
 
 footer a { padding-top: 4px; padding-bottom: 4px; }
+
+.cta.web { min-height: 54px; padding: 0 22px; border-radius: 12px; transition: transform .15s; } .cta.web:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#bald .cta.web, #soon .cta.web { margin: 20px 0 0 10px; vertical-align: top; }
+@media (hover: hover) and (pointer: fine) { .cta.web:hover { transform: translateY(-2px); } }
+@media (max-width: 480px) { #bald .cta.web, #soon .cta.web { margin: 12px 0 0; } }
+@media (prefers-reduced-motion: reduce) { .cta.web, .cta.web:hover { transition: none; transform: none; } }

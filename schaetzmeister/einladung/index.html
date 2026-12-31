@@ -6,8 +6,9 @@
   <meta name="robots" content="noindex">
   <title>Einladung – Schätzmeister / Estimaster</title>
   <link rel="icon" href="../img/icon.png">
-  <!-- Einladungsseite: öffnet die App (estimaster://…) oder den Play Store mit dem Code als
-       „referrer“, damit die App den Freund nach der Installation automatisch hinzufügt.
+  <!-- Einladungsseite: öffnet auf Android die App (estimaster://…) oder den Play Store mit dem Code als
+       „referrer“, damit die App den Freund nach der Installation automatisch hinzufügt. Auf iPhone,
+       iPad und PC führt sie zur Web-App (planer-apps.github.io/estimaster/).
        Ohne externe Skripte, Schriften oder Tracker. -->
   <style>
     :root { --bg:#0B0A1A; --surface:#15132B; --muted:#1F1C3D; --border:#2E2A55; --text:#F4F2FF; --text-2:#9C97C3; --accent:#FFC53D; --accent-2:#FF9F1C; --on-accent:#1A1300; }
@@ -35,6 +36,7 @@
   <div class="code" id="code">······</div>
   <a class="btn primary" id="open" href="#">In der App öffnen</a>
   <a class="btn ghost" id="store" href="#">App im Play Store holen</a>
+  <a class="btn ghost" id="web" href="#">Ohne Installation im Browser spielen</a>
   <small id="hint">Noch nicht installiert? Nach der Installation wird die Einladung automatisch eingelöst.</small>
 </main>
 <script>
@@ -43,17 +45,20 @@
     var raw = (q.get('c') || q.get('d') || q.get('l') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
     var duel = !q.get('c') && (!!q.get('d') || !!q.get('l'));
     var live = !q.get('c') && !q.get('d') && !!q.get('l');
+    var android = /android/i.test(navigator.userAgent);
     var en = !/^de\b/i.test(navigator.language || 'de');
     var t = en ? {
       title: duel ? 'You have been challenged!' : 'You have been invited!',
       lead: duel ? 'Open Estimaster and accept the duel – who estimates better?' : 'Open Estimaster – you will be friends right away.',
-      open: 'Open in the app', store: 'Get the app on Google Play',
-      hint: 'Not installed yet? The invitation is redeemed automatically after installing.'
+      open: 'Open in the app', store: 'Get the app on Google Play', web: android ? 'Play in the browser' : 'Play now in the browser',
+      hint: android ? 'Not installed yet? The invitation is redeemed automatically after installing.'
+        : 'Already have Estimaster on your home screen? Then open it there and enter this code.'
     } : {
       title: duel ? 'Du wurdest herausgefordert!' : 'Du wurdest eingeladen!',
       lead: duel ? 'Öffne den Schätzmeister und nimm das Duell an – wer schätzt besser?' : 'Öffne den Schätzmeister – ihr seid dann direkt befreundet.',
-      open: 'In der App öffnen', store: 'App im Play Store holen',
-      hint: 'Noch nicht installiert? Nach der Installation wird die Einladung automatisch eingelöst.'
+      open: 'In der App öffnen', store: 'App im Play Store holen', web: android ? 'Im Browser spielen' : 'Jetzt im Browser spielen',
+      hint: android ? 'Noch nicht installiert? Nach der Installation wird die Einladung automatisch eingelöst.'
+        : 'Hast du den Schätzmeister schon auf dem Startbildschirm? Dann öffne ihn dort und gib diesen Code ein.'
     };
     document.documentElement.lang = en ? 'en' : 'de';
     for (var k in t) { var el = document.getElementById(k); if (el) el.textContent = t[k]; }
@@ -62,13 +67,21 @@
     var store = 'https://play.google.com/store/apps/details?id=de.schaetzmeister.app&referrer=' +
       encodeURIComponent(kind + '=' + raw);
     var app = 'estimaster://' + kind + '?c=' + raw;
-    var android = /android/i.test(navigator.userAgent);
     // Android: Intent-Link öffnet die App; ist sie nicht installiert, geht es in den Play Store.
     var intent = 'intent://' + kind + '?c=' + raw + '#Intent;scheme=estimaster;package=de.schaetzmeister.app;' +
       'S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
     var openEl = document.getElementById('open');
     openEl.href = android ? intent : app;
     document.getElementById('store').href = store;
+    var web = document.getElementById('web');
+    web.href = '../../estimaster/' + (raw ? '?' + (live ? 'l' : duel ? 'd' : 'c') + '=' + raw : '');
+    if (!android) { // iPhone, iPad und PC: die App gibt es dort nur im Browser
+      openEl.style.display = 'none';
+      web.className = 'btn primary';
+      web.parentNode.insertBefore(web, openEl);
+      if (/iphone|ipad/i.test(navigator.userAgent) || (/mac/i.test(navigator.platform) && navigator.maxTouchPoints > 1))
+        document.getElementById('store').style.display = 'none';
+    }
     if (!raw) { openEl.style.display = 'none'; }
     else if (android) { setTimeout(function () { location.href = intent; }, 400); }
   })();

@@ -470,6 +470,8 @@ window.PA_L = {
 "Unfamiliar word or unit? Tap “?” and the app explains it.": "Onbekend woord of onbekende eenheid? Tik op “?” en de app legt het uit.",
 "Streaks & achievements": "Reeksen en prestaties",
 "Keep going with daily streaks, streak protection, records and badges. A calendar shows your daily challenges, and every point brings you closer to one of the eight ranks.": "Blijf bezig met dagreeksen, reeksbescherming, records en badges. Een kalender toont je dagelijkse uitdagingen en met elk punt kom je dichter bij een van de acht rangen.",
+"Look back at past rounds": "Oude rondes terugkijken",
+"Tap a day in the calendar to look at your past rounds again. After every endless round, the app shows you all the questions with their answers.": "Tik op een dag in de kalender en bekijk je oude rondes nog eens. Na elke eindeloze ronde laat de app je alle vragen met het juiste antwoord zien.",
 "Share without spoilers": "Delen zonder spoilers",
 "Your result image never gives away the answers, so it’s safe for the group chat.": "De afbeelding met je resultaat verklapt nooit de antwoorden, dus je kunt hem gerust in de groep zetten.",
 "English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Bulgarian and Chinese.": "Engels, Duits, Frans, Spaans, Italiaans, Portugees, Nederlands, Pools, Turks, Oekraïens, Bulgaars en Chinees.",

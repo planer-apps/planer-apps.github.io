@@ -469,6 +469,8 @@ window.PA_L = {
 "Unfamiliar word or unit? Tap “?” and the app explains it.": "遇到陌生的词语或单位？点一下“?”，应用就会解释。",
 "Streaks & achievements": "连胜与成就",
 "Keep going with daily streaks, streak protection, records and badges. A calendar shows your daily challenges, and every point brings you closer to one of the eight ranks.": "用连续天数、连续保护、纪录和徽章坚持下去。日历会显示你的每日挑战，每得一分，你就离八个等级中的下一个更近一步。",
+"Look back at past rounds": "回看以往的对局",
+"Tap a day in the calendar to look at your past rounds again. After every endless round, the app shows you all the questions with their answers.": "在日历中点按某一天，即可再次查看以往的对局。每次无尽模式结束后，应用都会显示所有题目及答案。",
 "Share without spoilers": "分享不剧透",
 "Your result image never gives away the answers, so it’s safe for the group chat.": "你的成绩图片绝不会透露答案，可以放心发到群里。",
 "English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Bulgarian and Chinese.": "英语、德语、法语、西班牙语、意大利语、葡萄牙语、荷兰语、波兰语、土耳其语、乌克兰语、保加利亚语和中文。",

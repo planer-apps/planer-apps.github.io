@@ -470,6 +470,8 @@ window.PA_L = {
 "Unfamiliar word or unit? Tap “?” and the app explains it.": "¿Una palabra o unidad que no conoces? Toca «?» y la app te la explica.",
 "Streaks & achievements": "Rachas y logros",
 "Keep going with daily streaks, streak protection, records and badges. A calendar shows your daily challenges, and every point brings you closer to one of the eight ranks.": "No lo dejes gracias a las rachas diarias, la protección de racha, los récords y las insignias. Un calendario te muestra tus retos diarios y con cada punto te acercas a uno de los ocho rangos.",
+"Look back at past rounds": "Revisa tus rondas anteriores",
+"Tap a day in the calendar to look at your past rounds again. After every endless round, the app shows you all the questions with their answers.": "Toca un día en el calendario y vuelve a ver tus rondas anteriores. Después de cada ronda infinita, la app te muestra todas las preguntas con su solución.",
 "Share without spoilers": "Comparte sin spoilers",
 "Your result image never gives away the answers, so it’s safe for the group chat.": "La imagen de tu resultado nunca revela las respuestas, así que puedes compartirla en el grupo.",
 "English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Bulgarian and Chinese.": "Inglés, alemán, francés, español, italiano, portugués, neerlandés, polaco, turco, ucraniano, búlgaro y chino.",

@@ -470,6 +470,8 @@ window.PA_L = {
 "Unfamiliar word or unit? Tap “?” and the app explains it.": "Ada kata atau satuan yang asing? Ketuk “?” dan aplikasi menjelaskannya.",
 "Streaks & achievements": "Rentetan dan pencapaian",
 "Keep going with daily streaks, streak protection, records and badges. A calendar shows your daily challenges, and every point brings you closer to one of the eight ranks.": "Tetap semangat dengan rentetan harian, pelindung rentetan, rekor, dan lencana. Kalender menampilkan tantangan harianmu, dan setiap poin membawamu lebih dekat ke salah satu dari delapan pangkat.",
+"Look back at past rounds": "Lihat lagi ronde lama",
+"Tap a day in the calendar to look at your past rounds again. After every endless round, the app shows you all the questions with their answers.": "Ketuk satu hari di kalender untuk melihat lagi ronde lamamu. Setelah setiap ronde tanpa akhir, aplikasi menampilkan semua pertanyaan beserta jawabannya.",
 "Share without spoilers": "Bagikan tanpa bocoran",
 "Your result image never gives away the answers, so it’s safe for the group chat.": "Gambar hasilmu tidak pernah membocorkan jawaban, jadi aman dibagikan ke grup.",
 "English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Bulgarian and Chinese.": "Inggris, Jerman, Prancis, Spanyol, Italia, Portugis, Belanda, Polandia, Turki, Ukraina, Bulgaria, dan Tionghoa.",

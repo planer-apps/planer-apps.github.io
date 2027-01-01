@@ -470,6 +470,8 @@ window.PA_L = {
 "Unfamiliar word or unit? Tap “?” and the app explains it.": "Bilmediğin bir kelime ya da birim mi var? “?” işaretine dokun, uygulama açıklasın.",
 "Streaks & achievements": "Seriler ve başarılar",
 "Keep going with daily streaks, streak protection, records and badges. A calendar shows your daily challenges, and every point brings you closer to one of the eight ranks.": "Günlük seriler, seri koruması, rekorlar ve rozetlerle bırakma. Takvim günlük meydan okumalarını gösterir ve her puan seni sekiz rütbeden birine yaklaştırır.",
+"Look back at past rounds": "Eski turlara yeniden bak",
+"Tap a day in the calendar to look at your past rounds again. After every endless round, the app shows you all the questions with their answers.": "Takvimde bir güne dokun ve eski turlarına yeniden bak. Her sonsuz turdan sonra uygulama sana tüm soruları doğru yanıtlarıyla gösterir.",
 "Share without spoilers": "Spoiler vermeden paylaş",
 "Your result image never gives away the answers, so it’s safe for the group chat.": "Sonuç resmin cevapları asla ele vermez, gruba gönül rahatlığıyla atabilirsin.",
 "English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Bulgarian and Chinese.": "İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce, Felemenkçe, Lehçe, Türkçe, Ukraynaca, Bulgarca ve Çince.",

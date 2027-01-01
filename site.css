@@ -210,3 +210,7 @@ footer a { padding-top: 4px; padding-bottom: 4px; }
 
 main section h2 { line-height: 1.15; text-wrap: balance; }
 .cta-note { text-wrap: pretty; }
+
+.grid .card.laender { grid-column: 1 / -1; display: flex; gap: 16px; align-items: flex-start; }
+.card.laender .ico { flex: none; margin: 0; }
+@media (max-width: 560px) { .grid .card.laender { display: block; } .card.laender .ico { margin-bottom: 12px; } }

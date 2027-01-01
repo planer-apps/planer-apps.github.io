@@ -45,7 +45,9 @@
     var raw = (q.get('c') || q.get('d') || q.get('l') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
     var duel = !q.get('c') && (!!q.get('d') || !!q.get('l'));
     var live = !q.get('c') && !q.get('d') && !!q.get('l');
-    var android = /android/i.test(navigator.userAgent);
+    // Neuere Huawei-Handys haben keinen Google Play Store: dort nicht von selbst weiterleiten, Browser zuerst anbieten
+    var huawei = /huawei|harmony|hmscore/i.test(navigator.userAgent);
+    var android = /android/i.test(navigator.userAgent) && !huawei;
     var en = !/^de\b/i.test(navigator.language || 'de');
     var t = en ? {
       title: duel ? 'You have been challenged!' : 'You have been invited!',
@@ -71,12 +73,12 @@
     var intent = 'intent://' + kind + '?c=' + raw + '#Intent;scheme=estimaster;package=de.schaetzmeister.app;' +
       'S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
     var openEl = document.getElementById('open');
-    openEl.href = android ? intent : app;
+    openEl.href = android || huawei ? intent : app;
     document.getElementById('store').href = store;
     var web = document.getElementById('web');
     web.href = '../../estimaster/' + (raw ? '?' + (live ? 'l' : duel ? 'd' : 'c') + '=' + raw : '');
     if (!android) { // iPhone, iPad und PC: die App gibt es dort nur im Browser
-      openEl.style.display = 'none';
+      if (huawei) openEl.className = 'btn ghost'; else openEl.style.display = 'none'; // ältere Huawei-Handys können die App haben
       web.className = 'btn primary';
       web.parentNode.insertBefore(web, openEl);
       if (/iphone|ipad/i.test(navigator.userAgent) || (/mac/i.test(navigator.platform) && navigator.maxTouchPoints > 1))

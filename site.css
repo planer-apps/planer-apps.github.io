@@ -64,7 +64,8 @@ html.pa-sc:root, html.pa-sc:root[data-theme] {
 .pa-menu img, .pa-menu .pa-all { grid-row: span 2; width: 40px; height: 40px; border-radius: 11px; }
 .pa-menu .pa-all { display: grid; place-items: center; background: linear-gradient(135deg, #2CC9B0, #0F9F8C); color: #0E1A2B; font-size: 18px; }
 .pa-menu small { color: #9AA8BA; font-weight: 500; font-size: 13px; }
-.pa-menu .pa-soon { margin-left: 6px; font-size: 12px; font-weight: 700; color: #FFC23D; background: rgba(255, 194, 61, .14); padding: 2px 7px; border-radius: 99px; vertical-align: 1px; }
+.pa-menu strong { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }   
+.pa-menu .pa-soon { white-space: nowrap; font-size: 12px; font-weight: 700; color: #FFC23D; background: rgba(255, 194, 61, .14); padding: 2px 7px; border-radius: 99px; }
 .pa-menu hr { border: 0; border-top: 1px solid #22354F; margin: 6px 4px; }
 .pa-right { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 header.top { top: 48px !important; }

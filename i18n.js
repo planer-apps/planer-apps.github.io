@@ -247,8 +247,8 @@ window.PA_EN = {
   "Zur Startseite": "Go to home page",
 
   "Gruppen und Duelle mit bis zu 20 Leuten": "Groups and duels with up to 20 people",
-  "Über 3.000 Fragen": "3,000+ questions",
-  "Über 3.000 Fragen mit Bild": "3,000+ questions with pictures",
+  "Über 9.000 Fragen": "9,000+ questions",
+  "Über 9.000 Fragen mit Bild": "9,000+ questions with pictures",
   "Viele Spielmodi & Bilder-Modus": "Many game modes & picture mode",
   "Foto:": "Photo:",
   "Duelle mit bis zu 20 Leuten": "Duels with up to 20 people",

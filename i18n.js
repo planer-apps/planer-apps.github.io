@@ -218,7 +218,7 @@ window.PA_EN = {
   "Schule und Arbeit im Wechsel, Blockunterricht oder Urlaub. Gleich für mehrere Wochen auf einmal.": "School and work in rotation, block teaching or vacation. For several weeks at once.",
   "Wiederhol, was dir schwerfällt. Die Lern-Serie hält dich dran.": "Review what you find hard. Your study streak keeps you going.",
   "Du entscheidest, welche Bereiche du siehst: nur Schule, nur Betrieb oder beides.": "You decide which areas you see: only school, only workplace or both.",
-  "Auf Wunsch landen alle Termine im Kalender deines Handys. Umgekehrt siehst du deine anderen Kalender in der App.": "If you like, all appointments go into your phone’s calendar. And your other calendars show up in the app.",
+  "Auf Wunsch landen deine Termine im Kalender deines Handys. Umgekehrt siehst du deine anderen Kalender in der App.": "If you like, your appointments go into your phone’s calendar. And your other calendars show up in the app.",
   "Einträge mit Vorschlägen, Abteilung und Stunden. Am Ende als fertiges PDF.": "Entries with suggestions, department and hours. Ready as a PDF at the end.",
   "Woche, Monat, Ausbildungsjahr oder die ganze Ausbildung. Auf Wunsch auch als PDF.": "Week, month, training year or the whole apprenticeship. Also as a PDF if you like.",
   "Im Querformat und auf großen Bildschirmen rutscht die Navigation an den Rand. So bleibt alles gut lesbar.": "In landscape and on large screens the navigation moves to the side, so everything stays easy to read.",

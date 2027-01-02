@@ -196,7 +196,7 @@ window.PA_L = {
 "School and work in rotation, block teaching or vacation. For several weeks at once.": "学校与企业轮换、集中授课或休假。一次安排好几周。",
 "Review what you find hard. Your study streak keeps you going.": "重点练习你觉得难的内容。连续学习天数会激励你坚持下去。",
 "You decide which areas you see: only school, only workplace or both.": "显示哪些部分由你决定：只看学校、只看企业，或两者都看。",
-"If you like, all appointments go into your phone’s calendar. And your other calendars show up in the app.": "你可以让所有日程进入手机日历，你的其他日历也会显示在应用中。",
+"If you like, your appointments go into your phone’s calendar. And your other calendars show up in the app.": "你可以让自己的日程进入手机日历，你的其他日历也会显示在应用中。",
 "Entries with suggestions, department and hours. Ready as a PDF at the end.": "带有建议、部门和工时的记录。最后以 PDF 形式完成。",
 "Week, month, training year or the whole apprenticeship. Also as a PDF if you like.": "一周、一个月、一个培训年度或整个培训期。也可以导出为 PDF。",
 "In landscape and on large screens the navigation moves to the side, so everything stays easy to read.": "在横屏和大屏幕上，导航栏会移到侧边，一切依然清晰易读。",

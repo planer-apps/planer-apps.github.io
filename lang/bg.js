@@ -197,7 +197,7 @@ window.PA_L = {
 "School and work in rotation, block teaching or vacation. For several weeks at once.": "Училище и фирма с редуване, блоково обучение или отпуск. За няколко седмици наведнъж.",
 "Review what you find hard. Your study streak keeps you going.": "Преговаряй това, което те затруднява. Серията ти на учене те мотивира да продължиш.",
 "You decide which areas you see: only school, only workplace or both.": "Ти решаваш кои раздели да виждаш: само училище, само фирма или и двете.",
-"If you like, all appointments go into your phone’s calendar. And your other calendars show up in the app.": "Ако искаш, всички ангажименти отиват в календара на телефона ти. А другите ти календари се виждат в приложението.",
+"If you like, your appointments go into your phone’s calendar. And your other calendars show up in the app.": "Ако искаш, ангажиментите ти отиват в календара на телефона ти. А другите ти календари се виждат в приложението.",
 "Entries with suggestions, department and hours. Ready as a PDF at the end.": "Записи с предложения, отдел и часове. Накрая всичко е готово като PDF.",
 "Week, month, training year or the whole apprenticeship. Also as a PDF if you like.": "Седмица, месец, година на обучение или цялото обучение. По желание и като PDF.",
 "In landscape and on large screens the navigation moves to the side, so everything stays easy to read.": "В хоризонтално положение и на големи екрани менюто минава отстрани, така че всичко се чете лесно.",

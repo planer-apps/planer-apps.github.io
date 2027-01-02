@@ -197,7 +197,7 @@ window.PA_L = {
 "School and work in rotation, block teaching or vacation. For several weeks at once.": "Dönüşümlü okul ve işyeri, blok ders veya izin. Birkaç hafta için tek seferde.",
 "Review what you find hard. Your study streak keeps you going.": "Zorlandığın konuları tekrar et. Çalışma serin seni motive eder.",
 "You decide which areas you see: only school, only workplace or both.": "Hangi bölümleri göreceğine sen karar verirsin: yalnızca okul, yalnızca işyeri veya ikisi birden.",
-"If you like, all appointments go into your phone’s calendar. And your other calendars show up in the app.": "İstersen tüm randevular telefonunun takvimine geçer. Diğer takvimlerin de uygulamada görünür.",
+"If you like, your appointments go into your phone’s calendar. And your other calendars show up in the app.": "İstersen randevuların telefonunun takvimine geçer. Diğer takvimlerin de uygulamada görünür.",
 "Entries with suggestions, department and hours. Ready as a PDF at the end.": "Öneriler, bölüm ve saatlerle kayıtlar. Sonunda PDF olarak hazır.",
 "Week, month, training year or the whole apprenticeship. Also as a PDF if you like.": "Hafta, ay, eğitim yılı veya tüm meslek eğitimi. İstersen PDF olarak da.",
 "In landscape and on large screens the navigation moves to the side, so everything stays easy to read.": "Yatay konumda ve büyük ekranlarda menü yana geçer, böylece her şey rahat okunur.",

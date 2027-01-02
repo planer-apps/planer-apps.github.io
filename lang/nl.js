@@ -197,7 +197,7 @@ window.PA_L = {
 "School and work in rotation, block teaching or vacation. For several weeks at once.": "School en bedrijf afwisselend, blokonderwijs of vakantie. Voor meerdere weken tegelijk.",
 "Review what you find hard. Your study streak keeps you going.": "Herhaal wat je lastig vindt. Je leerreeks houdt je gemotiveerd.",
 "You decide which areas you see: only school, only workplace or both.": "Jij bepaalt welke onderdelen je ziet: alleen school, alleen bedrijf of allebei.",
-"If you like, all appointments go into your phone’s calendar. And your other calendars show up in the app.": "Als je wilt, komen al je afspraken in de agenda van je telefoon. En je andere agenda’s zie je in de app.",
+"If you like, your appointments go into your phone’s calendar. And your other calendars show up in the app.": "Als je wilt, komen je afspraken in de agenda van je telefoon. En je andere agenda’s zie je in de app.",
 "Entries with suggestions, department and hours. Ready as a PDF at the end.": "Invullen met suggesties, afdeling en uren. Aan het eind klaar als pdf.",
 "Week, month, training year or the whole apprenticeship. Also as a PDF if you like.": "Week, maand, opleidingsjaar of de hele opleiding. Ook als pdf als je wilt.",
 "In landscape and on large screens the navigation moves to the side, so everything stays easy to read.": "Liggend en op grote schermen schuift de navigatie naar de zijkant, zodat alles goed leesbaar blijft.",

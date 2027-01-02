@@ -197,7 +197,7 @@ window.PA_L = {
 "School and work in rotation, block teaching or vacation. For several weeks at once.": "Escola e empresa alternadas, aulas em bloco ou férias. Para várias semanas de uma vez.",
 "Review what you find hard. Your study streak keeps you going.": "Revise o que acha difícil. Sua sequência de estudos mantém a motivação.",
 "You decide which areas you see: only school, only workplace or both.": "Você decide quais áreas quer ver: só escola, só empresa ou as duas.",
-"If you like, all appointments go into your phone’s calendar. And your other calendars show up in the app.": "Se quiser, todos os compromissos vão para o calendário do celular. E seus outros calendários aparecem no app.",
+"If you like, your appointments go into your phone’s calendar. And your other calendars show up in the app.": "Se quiser, seus compromissos vão para o calendário do celular. E seus outros calendários aparecem no app.",
 "Entries with suggestions, department and hours. Ready as a PDF at the end.": "Registros com sugestões, setor e horas. No fim, tudo pronto em PDF.",
 "Week, month, training year or the whole apprenticeship. Also as a PDF if you like.": "Semana, mês, ano de formação ou a formação inteira. Também em PDF, se quiser.",
 "In landscape and on large screens the navigation moves to the side, so everything stays easy to read.": "Na horizontal e em telas grandes, a navegação vai para o lado, e tudo continua fácil de ler.",

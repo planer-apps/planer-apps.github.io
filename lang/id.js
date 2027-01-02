@@ -197,7 +197,7 @@ window.PA_L = {
 "School and work in rotation, block teaching or vacation. For several weeks at once.": "Sekolah dan perusahaan bergantian, kelas blok, atau cuti. Untuk beberapa minggu sekaligus.",
 "Review what you find hard. Your study streak keeps you going.": "Ulangi yang sulit bagimu. Rentetan belajarmu membuatmu tetap semangat.",
 "You decide which areas you see: only school, only workplace or both.": "Kamu menentukan bagian mana yang tampil: hanya sekolah, hanya perusahaan, atau keduanya.",
-"If you like, all appointments go into your phone’s calendar. And your other calendars show up in the app.": "Jika mau, semua janji masuk ke kalender ponselmu. Kalendermu yang lain juga tampil di aplikasi.",
+"If you like, your appointments go into your phone’s calendar. And your other calendars show up in the app.": "Jika mau, janjimu masuk ke kalender ponselmu. Kalendermu yang lain juga tampil di aplikasi.",
 "Entries with suggestions, department and hours. Ready as a PDF at the end.": "Entri dengan saran, departemen, dan jam. Akhirnya siap sebagai PDF.",
 "Week, month, training year or the whole apprenticeship. Also as a PDF if you like.": "Minggu, bulan, tahun magang, atau seluruh masa magang. Jika mau, juga sebagai PDF.",
 "In landscape and on large screens the navigation moves to the side, so everything stays easy to read.": "Dalam posisi mendatar dan di layar besar, navigasi pindah ke samping sehingga semuanya tetap mudah dibaca.",
